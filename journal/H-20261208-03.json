@@ -1,0 +1,102 @@
+{
+  "id": "H-20261208-03",
+  "author": "validator",
+  "inputs": [
+    "data/raw/QQQ_1d.csv",
+    "strategies/H-20261208-03.py"
+  ],
+  "annual_sharpe": 0.2809,
+  "years": 20.89,
+  "sr_daily": 0.017695264789754205,
+  "n_trials_to_date": 4,
+  "gates": [
+    {
+      "gate": "no_lookahead",
+      "value": true,
+      "rule": "shift test",
+      "result": "PASS"
+    },
+    {
+      "gate": "sample_size",
+      "value": 171,
+      "rule": ">= 100 round trips",
+      "result": "PASS"
+    },
+    {
+      "gate": "costs_x2",
+      "value": 0.0553,
+      "rule": "> 0 total return",
+      "result": "PASS"
+    },
+    {
+      "gate": "unseen_data",
+      "value": 0.4502,
+      "rule": "Sharpe >= 0.5 on last 30%",
+      "result": "FAIL"
+    },
+    {
+      "gate": "walk_forward",
+      "value": 5,
+      "rule": "profitable in >= 5 of 6",
+      "result": "PASS"
+    },
+    {
+      "gate": "significance",
+      "value": 1.284,
+      "rule": "t > 3.0",
+      "result": "FAIL"
+    },
+    {
+      "gate": "selection_bias",
+      "value": 0.6917,
+      "rule": "DSR >= 0.95",
+      "result": "FAIL"
+    }
+  ],
+  "verdict": "REJECT",
+  "failed_gate": "unseen_data",
+  "ts": "2026-12-08T22:47:41Z",
+  "hypothesis": {
+    "id": "H-20261208-03",
+    "author": "alpha-researcher",
+    "ts": "2026-12-08T22:40:00Z",
+    "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-08T221407Z.json.",
+    "status": "hypothesis",
+    "priority": 3,
+    "idea": "Buy QQQ after a sharp two-day pullback (2-period RSI below 10) while it trades above its 200-day average, and sell on the first close back above its 5-day average.",
+    "signal_family": "mean reversion",
+    "family_note": "The 200-day condition is part of the published rule: a regime gate on when to buy dips, not a second alpha signal. This is one pre-specified rule and one trial. If the orchestrator counts the gate as a blend, drop this hypothesis rather than add a filter-less variant as an extra trial.",
+    "symbol": "QQQ",
+    "rule": "Inputs: bars['close'] only. Indicators, all including today's close: (1) sma200_t = mean of close_{t-199}..close_t. (2) sma5_t = mean of close_{t-4}..close_t. (3) rsi2_t = Wilder RSI with period 2: d_t = close_t - close_{t-1}; up_t = max(d_t, 0); dn_t = max(-d_t, 0); avg_up_t = 0.5 * avg_up_{t-1} + 0.5 * up_t and avg_dn_t = 0.5 * avg_dn_{t-1} + 0.5 * dn_t, each seeded with its first available value (pandas: up.ewm(alpha=0.5, adjust=False).mean(), same for dn); rsi2_t = 100 * avg_up_t / (avg_up_t + avg_dn_t), and rsi2_t = 50 if the denominator is 0. State machine, run bar by bar in date order, starting flat (pos = 0): (a) if sma200_t is NaN (first 199 bars): signal_t = 0 and pos stays 0. (b) else if pos == 1: if close_t > sma5_t then pos = 0 (exit), otherwise pos stays 1. (c) else (pos == 0): if rsi2_t < 10 and close_t > sma200_t then pos = 1 (enter). (d) signal_t = pos. A bar that exits does not re-enter on the same bar. While long, the 200-day condition is not re-checked and there is no stop: the only exit is close_t > sma5_t. Long/flat only: the signal takes only the values +1 and 0, never -1. The signal is decided at the close and research/backtest.py fills it at the next open.",
+    "parameters": {
+      "rsi_period": 2,
+      "rsi_smoothing": "Wilder (alpha = 1/2, adjust=False)",
+      "rsi_entry_below": 10,
+      "regime_sma_days": 200,
+      "exit_sma_days": 5,
+      "direction": "long/flat (+1 / 0)"
+    },
+    "prior_round_trips_estimate": "140-200 (researcher estimate, not measured). If the coded strategy is far outside this range, re-check the code; do not re-tune the parameters.",
+    "why_it_should_work": "(a) Mechanism. Short, sharp pullbacks inside an uptrend are often caused by temporary selling pressure (de-risking, hedging, redemptions) rather than by news about long-run value. Buyers who step in are paid for providing liquidity, and prices tend to recover within days. (b) Prior literature (external, not verified against data/). Connors and Alvarez (2008, 'Short Term Trading Strategies That Work') publish this rule: buy only above the 200-day average, on a 2-period RSI below 10 (they note that below 5 is stronger but rarer), exit on a close above the 5-day average, no stop. Nagel (2012, Review of Financial Studies, 'Evaporating Liquidity') shows that short-term reversal profits are compensation for liquidity provision and are larger when volatility is high. Lehmann (1990) and Jegadeesh (1990) document short-horizon reversal. (c) Parameters are taken from the book and none is tuned here. Entry below 10 is used instead of below 5 so that at least 100 round trips are plausible (gate 2 in .claude/skills/backtest-gates/SKILL.md). (d) Why QQQ. With a fixed cost of 20 bps per round trip (FEE=5, SLIP=5 per unit of turnover in research/gates.py), a more volatile index has larger pullbacks and rebounds per trade, so the edge is diluted less by costs. QQQ is the most volatile US large-cap index among the nine usable symbols.",
+    "how_it_could_fail": "(1) Next-open fills. Published results enter at the close of the signal day. Here the entry is at the next open (research/backtest.py), so the overnight part of the rebound is lost. (2) Fee drag. Roughly 7-10 trades a year at 20 bps (40 bps at 2x) against a gross edge per trade that published tests put well under 1%. (3) No stop. A trade entered just before a crash is held until the first close above the 5-day average, and a few such losses can sink a walk-forward window (gate 5); the 2006 to mid-2009 window is the weak spot. (4) Decay. The rule has been public since 2008 and short-term reversal in US indices is widely believed to have weakened. (5) Low time in market, so the significance gate is hard: t > 3 needs an annual Sharpe above about 0.66 (3 / sqrt(20.89 years), years from journal/BH-SPY.json) from a rule that is invested only a small share of days. (6) Hindsight and beta. Long-only dip buying on QQQ inherits the index's rise during the test period, which the researcher knows from general knowledge and not from any file in data/ or journal/. No buy-and-hold QQQ baseline exists in journal/ (only journal/BH-SPY.json). A pass should be compared with buy-and-hold QQQ scaled to the same time in market. (7) Researcher prior for passing all seven gates: roughly one in six. Most likely failure: significance (gate 6).",
+    "universe": "Single symbol: QQQ (data/universe.csv row 'QQQ,1999-03-10,,ETF': listed since 1999, no end date, so not delisted). data/universe.csv keeps delisted symbols with an end date; none of its ten rows has one. XLE is quarantined (journal/quarantine-2026-12-08T221407Z-XLE_1d.csv.json) and is not used.",
+    "data_needed": "data/raw/QQQ_1d.csv only (fetched in journal/data-2026-12-08T221407Z.json): split- and dividend-adjusted daily bars, UTC index, available_at = the 16:00 New York close. Columns used: close (signal) and open (fills and returns inside research/backtest.py). The validator should confirm the file is adjusted, as journal/BH-SPY.json does for SPY. No cross-asset data, fundamentals or news.",
+    "references": [
+      "Connors, L. and Alvarez, C. (2008). Short Term Trading Strategies That Work. TradingMarkets. Rule summary: https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2",
+      "Nagel, S. (2012). Evaporating Liquidity. Review of Financial Studies.",
+      "Lehmann, B. (1990). Fads, Martingales, and Market Efficiency. Quarterly Journal of Economics.",
+      "Jegadeesh, N. (1990). Evidence of Predictable Behavior of Security Returns. Journal of Finance."
+    ],
+    "repo_sources": [
+      "journal/BH-SPY.json",
+      "journal/data-2026-12-08T221407Z.json",
+      "journal/quarantine-2026-12-08T221407Z-XLE_1d.csv.json",
+      "data/universe.csv",
+      "data/raw/QQQ_1d.csv (header and first rows only, for the schema)",
+      "research/backtest.py",
+      "research/gates.py",
+      ".claude/skills/backtest-gates/SKILL.md"
+    ],
+    "handoff_note": "research/run_gates.py writes journal/<id>.json. If the verdict is written under this same id it overwrites this hypothesis text; keep this file or copy its fields into the verdict so the hypothesis stays logged."
+  }
+}

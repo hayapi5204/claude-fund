@@ -1,0 +1,100 @@
+{
+  "id": "H-20261208-01",
+  "author": "validator",
+  "inputs": [
+    "data/raw/SPY_1d.csv",
+    "strategies/H-20261208-01.py"
+  ],
+  "annual_sharpe": 0.528,
+  "years": 20.89,
+  "sr_daily": 0.03325972533369161,
+  "n_trials_to_date": 2,
+  "gates": [
+    {
+      "gate": "no_lookahead",
+      "value": true,
+      "rule": "shift test",
+      "result": "PASS"
+    },
+    {
+      "gate": "sample_size",
+      "value": 256,
+      "rule": ">= 100 round trips",
+      "result": "PASS"
+    },
+    {
+      "gate": "costs_x2",
+      "value": 0.6607,
+      "rule": "> 0 total return",
+      "result": "PASS"
+    },
+    {
+      "gate": "unseen_data",
+      "value": 0.2993,
+      "rule": "Sharpe >= 0.5 on last 30%",
+      "result": "FAIL"
+    },
+    {
+      "gate": "walk_forward",
+      "value": 5,
+      "rule": "profitable in >= 5 of 6",
+      "result": "PASS"
+    },
+    {
+      "gate": "significance",
+      "value": 2.4133,
+      "rule": "t > 3.0",
+      "result": "FAIL"
+    },
+    {
+      "gate": "selection_bias",
+      "value": 0.9866,
+      "rule": "DSR >= 0.95",
+      "result": "PASS"
+    }
+  ],
+  "verdict": "REJECT",
+  "failed_gate": "unseen_data",
+  "ts": "2026-12-08T22:47:24Z",
+  "hypothesis": {
+    "id": "H-20261208-01",
+    "author": "alpha-researcher",
+    "ts": "2026-12-08T22:40:00Z",
+    "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-08T221407Z.json.",
+    "status": "hypothesis",
+    "priority": 1,
+    "idea": "Hold SPY only while its own realized volatility over the past week is below a normal day's 1%, and sit in cash otherwise, so the equity premium is collected in calm markets and skipped in turbulent ones.",
+    "signal_family": "carry",
+    "family_note": "True carry (yield minus cash, roll-down) cannot be measured from one symbol's adjusted OHLCV. This is the closest codeable proxy: collect the premium paid for holding the asset and cut exposure when volatility is high, which is when carry-type positions crash. It is one signal (realized volatility), not a blend.",
+    "symbol": "SPY",
+    "rule": "Inputs: bars['close'] only. (1) r_t = ln(close_t / close_{t-1}). (2) rv5_t = sample standard deviation (ddof=1) of the 5 most recent values r_{t-4}..r_t (needs 6 closes); in pandas: np.log(close).diff().rolling(5).std(ddof=1). (3) signal_t = +1 if rv5_t < 0.01 (strictly less), else 0. Where rv5_t is NaN (first 5 bars) signal_t = 0. (4) Long/flat only: the signal takes only the values +1 and 0, never -1. No other filter, stop, band or state. The signal is decided at the close and research/backtest.py fills it at the next open.",
+    "parameters": {
+      "vol_window_days": 5,
+      "vol_threshold_daily": 0.01,
+      "return_type": "log close-to-close",
+      "std_ddof": 1,
+      "direction": "long/flat (+1 / 0)"
+    },
+    "prior_round_trips_estimate": "150-230 (researcher estimate, not measured). If the coded strategy is far outside this range, re-check the code; do not re-tune the parameters.",
+    "why_it_should_work": "(a) Mechanism. Volatility clusters: last week's realized volatility predicts next week's volatility far better than past returns predict future returns, and for equities volatility rises when prices fall. A volatility switch therefore removes exposure in the stretches where risk per unit of expected return is worst, without needing to forecast returns. (b) Prior literature (external, not verified against data/). Moreira and Muir (2017, Journal of Finance, 'Volatility-Managed Portfolios') scale exposure by the inverse of the previous month's realized variance and report an alpha of 4.86%/yr and a Sharpe ratio about 25% higher for the US market factor over 1926-2015, because expected return does not rise in step with variance. Corsi (2009) treats the 5-day realized-volatility component as a standard horizon. (c) Parameters, fixed before any test. 1% per day (about 16% a year) is the long-run typical daily volatility of US large caps, so the rule reads 'hold when the past week was calmer than a normal day'. The window is 5 days rather than Moreira and Muir's 22 because, in the researcher's estimate, a monthly window changes state too rarely to reach the 100 round trips of gate 2 (.claude/skills/backtest-gates/SKILL.md) in about 21 years on one symbol. That choice was made for trade count, not from test-period returns, which were not inspected. (d) Baseline context. journal/BH-SPY.json shows buy-and-hold SPY scores annual_sharpe 0.6387 and significance t=2.9192 over 20.89 years, failing only sample_size and significance. A rule that keeps most of the premium at clearly lower volatility needs only a modest Sharpe gain net of costs to clear t > 3, i.e. an annual Sharpe above about 0.66 (3 / sqrt(20.89)).",
+    "how_it_could_fail": "(1) Fees. A 5-observation volatility estimate is noisy, so the signal flips often. Each round trip costs 20 bps at the harness cost of 10 bps per unit of turnover (FEE=5, SLIP=5 in research/gates.py) and 40 bps at 2x, a drag of roughly 1.5-2%/yr at 1x on the estimated trade count. (2) It always takes the first shock, because the signal reacts only after a large move, and then sits out the rebound. Returns just after volatility spikes are often strongly positive, so the days skipped may earn enough to erase the Sharpe gain. (3) Cederburg, O'Doherty, Wang and Yan (2020, Journal of Financial Economics) find that real-time volatility-managed strategies do not reliably beat the unmanaged asset out of sample. (4) A fixed 1% threshold can leave the rule in cash through a long high-volatility recovery, producing a flat or losing walk-forward window (gate 5). (5) Beta, not skill. The gates test absolute Sharpe, and a long/flat SPY rule inherits the equity premium already visible in journal/BH-SPY.json. A pass should be compared with buy-and-hold SPY over the same dates before any promotion. (6) Exits fill at the next open, after the overnight gap. (7) Researcher prior for passing all seven gates: roughly one in three. Most likely failure: significance (gate 6).",
+    "universe": "Single symbol: SPY (data/universe.csv row 'SPY,1993-01-29,,ETF': listed since 1993, no end date, so not delisted). data/universe.csv keeps delisted symbols with an end date; none of its ten rows has one. XLE is quarantined (journal/quarantine-2026-12-08T221407Z-XLE_1d.csv.json) and is not used.",
+    "data_needed": "data/raw/SPY_1d.csv only: split- and dividend-adjusted daily bars (journal/BH-SPY.json note: 'SPY 2006-01-03..2026-12-07, 5265 rows, adjusted'), UTC index, available_at = the 16:00 New York close. Columns used: close (signal) and open (fills and returns inside research/backtest.py). No cross-asset data, fundamentals or news.",
+    "references": [
+      "Moreira, A. and Muir, T. (2017). Volatility-Managed Portfolios. Journal of Finance. https://www.nber.org/papers/w22208.pdf",
+      "Cederburg, S., O'Doherty, M., Wang, F. and Yan, X. (2020). On the Performance of Volatility-Managed Portfolios. Journal of Financial Economics.",
+      "Corsi, F. (2009). A Simple Approximate Long-Memory Model of Realized Volatility. Journal of Financial Econometrics."
+    ],
+    "repo_sources": [
+      "journal/BH-SPY.json",
+      "journal/data-2026-12-08T221407Z.json",
+      "journal/quarantine-2026-12-08T221407Z-XLE_1d.csv.json",
+      "data/universe.csv",
+      "data/raw/SPY_1d.csv (header and first rows only, for the schema)",
+      "research/backtest.py",
+      "research/gates.py",
+      ".claude/skills/backtest-gates/SKILL.md"
+    ],
+    "handoff_note": "research/run_gates.py writes journal/<id>.json. If the verdict is written under this same id it overwrites this hypothesis text; keep this file or copy its fields into the verdict so the hypothesis stays logged."
+  }
+}
