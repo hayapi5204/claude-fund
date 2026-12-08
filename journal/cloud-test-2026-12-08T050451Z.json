@@ -1,0 +1,11 @@
+{
+  "run_at_utc": "2026-12-08T050451Z",
+  "kind": "cloud-test-run",
+  "orders_placed": 0,
+  "step2_env": {"ALPACA_API_KEY": {"present": false, "length": 0}, "ALPACA_SECRET_KEY": {"present": false, "length": 0}},
+  "step3_pytest": "25 passed in 1.73s",
+  "step4_data": {"ok": false, "error": "curl_cffi ConnectionError: curl (7) CONNECT tunnel failed, response 403 (Yahoo Finance hosts blocked by the sandbox network policy); no JSON printed"},
+  "step5_paper_trader_dry_run": {"ok": false, "error": "KeyError: 'ALPACA_API_KEY' at research/paper_trader.py:32", "action": null, "equity": null, "orders": null, "rejected": null},
+  "step6_brief": {"ok": true, "file": "brief-latest.md", "equity": "unknown", "live_strategies": 0, "ideas_tested_24h": 1, "passed": 0, "top_reject": "sample_size (1)", "breaches": 0, "quarantined": [], "awaiting_signature": []},
+  "network_note": "paper-api.alpaca.markets also unreachable from this container (CONNECT failed)"
+}

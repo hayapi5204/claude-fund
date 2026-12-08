@@ -5,10 +5,10 @@
   "top_reject": "sample_size (1)",
   "live": {
     "strategies": 0,
-    "pnl_day": "+0.00%"
+    "pnl_day": null
   },
   "breaches": 0,
-  "data_age_bars": 0,
+  "data_age_bars": null,
   "quarantined": [],
   "awaiting_signature": []
 }
