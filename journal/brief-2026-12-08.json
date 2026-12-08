@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "ideas_tested": 1,
+  "approved": 0,
+  "top_reject": "sample_size (1)",
+  "live": {
+    "strategies": 0,
+    "pnl_day": "+0.00%"
+  },
+  "breaches": 0,
+  "data_age_bars": 0,
+  "quarantined": [],
+  "awaiting_signature": []
+}

@@ -1,0 +1,7 @@
+# risk/limits.toml — operator-only (the guard hook blocks every agent edit).
+max_strategy_weight = 0.30    # scale down
+max_gross_exposure  = 1.00    # reject order
+daily_loss_halt     = -0.02   # halt new orders
+max_drawdown        = -0.15   # flatten, alert operator
+max_data_age_bars   = 2       # block trading
+kill_switch_file    = "KILL"  # cancel all, stop

@@ -1,0 +1,5 @@
+[
+  {"id": "BASELINE-SPY", "symbol": "SPY", "strategy": "strategies/BH-SPY.py",
+   "enabled": true,
+   "note": "Plumbing test only. Did not pass the gates (journal/BH-SPY.json). Tests orders, fills and P&L logging on the paper account."}
+]
