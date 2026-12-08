@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "research"))
 from validate import check
-from data import add_available_at
+from data import add_available_at, drop_unfinished
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
@@ -57,3 +57,12 @@ def test_guard_blocks_risk_and_env():
     assert run("/repo/.env") == 2
     assert run("/repo/signatures/H-1.txt") == 2
     assert run("/repo/strategies/H-1.py") == 0
+
+
+def test_partial_bar_dropped_during_session():
+    idx = pd.DatetimeIndex(["2026-12-07", "2026-12-08"]).tz_localize("America/New_York")
+    df = pd.DataFrame({"close": [1.0, 2.0]}, index=idx)
+    during = pd.Timestamp("2026-12-08 09:47", tz="America/New_York")
+    after = pd.Timestamp("2026-12-08 16:30", tz="America/New_York")
+    assert len(drop_unfinished(df, during)) == 1
+    assert len(drop_unfinished(df, after)) == 2

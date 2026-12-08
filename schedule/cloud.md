@@ -10,7 +10,7 @@ Every run starts from a fresh clone, so every run ends with
 |---|---|
 | daily 07:13 | nightly research: data refresh, up to 5 hypotheses, code them |
 | daily 08:23 | validator gates every untested strategy |
-| Tue-Sat 09:47 | data refresh, paper orders (market-on-open), brief-latest.md |
+| Mon-Fri 09:47 New York (23:47 JST in winter, 22:47 in summer) | data refresh, paper market day orders after the open, brief-latest.md |
 | Tue-Sat 00:17, 03:17, 06:17 | risk-officer + ops-monitor during US trading hours |
 | Sunday 12:41 | re-test registry entries on new data |
 

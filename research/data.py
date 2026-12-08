@@ -28,12 +28,23 @@ def add_available_at(df):
     return df
 
 
+def drop_unfinished(df, now=None):
+    """Drop today's bar while the New York session is still open: during
+    trading hours the source returns a partial bar that must not feed a signal."""
+    now = now or pd.Timestamp.now(tz="America/New_York")
+    now = now.tz_convert("America/New_York")
+    if len(df) and df.index[-1].date() == now.date() and now.hour < 16:
+        return df.iloc[:-1]
+    return df
+
+
 def fetch(symbol, start, end=None):
     import yfinance as yf
     t = yf.Ticker(symbol)
     df = t.history(start=start, end=end, auto_adjust=True, actions=True)
     if df.empty:
         return None, None
+    df = drop_unfinished(df)
     df.index = df.index.tz_localize(None).tz_localize("UTC")
     df.index.name = "date"
     df.columns = [c.lower().replace(" ", "_") for c in df.columns]

@@ -6,7 +6,7 @@ Each run:
  3. For every target (registry entries with stage "paper" plus the
     plumbing-test baseline in schedule/baseline.json), computes the signal
     at the last close and sizes it with eq. (12) (research/sizing.py).
- 4. Sends market-on-open orders (time_in_force "opg") for the difference
+ 4. Sends market day orders, run shortly after the 09:30 New York open, for the difference
     between target and current shares, each one through the pre-trade check
     of Listing 9 (same rules as engine/src/lib.rs).
  5. Writes journal/trades-<ts>.json.
@@ -46,7 +46,7 @@ class Paper:
     def open_orders(self): return self._req("GET", "/v2/orders?status=open")
     def order(self, symbol, qty, side):
         return self._req("POST", "/v2/orders", {"symbol": symbol, "qty": str(qty),
-                         "side": side, "type": "market", "time_in_force": "opg"})
+                         "side": side, "type": "market", "time_in_force": "day"})
 
 
 def load_limits():
