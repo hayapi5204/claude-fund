@@ -1,0 +1,18 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-08T201733Z",
+  "as_of_date_utc": "2026-12-08",
+  "inputs": ["risk/limits.toml", "journal/risk-2026-12-08T201733Z.json", "journal/risk-2026-12-08T151754Z.json", "journal/ops-2026-12-08T151831Z.json", "data/raw/SPY_1d.csv", "data/universe.csv"],
+  "checks": {
+    "engine_alive": {"result": "not_verified", "detail": "No read-only liveness probe defined for this run. Only evidence is the 20:17Z risk run, which reports broker_api pass. The broker was not called (ops rule)."},
+    "data_freshness": {"result": "pass", "detail": "research/data.py refreshed SPY (fetched SPY, quarantined {}, unavailable []). Latest SPY bar in data/raw/SPY_1d.csv is 2026-12-07 (available_at 2026-12-07T21:00:00Z). The 2026-12-08 bar is not yet available (21:00Z), so it is 1 bar behind, within max_data_age_bars=2."},
+    "live_returns_vs_backtest": {"result": "not_verified", "detail": "No backtest predicted return range was read for this run. The 20:17Z risk file shows daily_loss -0.03% and drawdown -0.03% (equity 99967.20 vs peak 100000.0), both inside limits (-2% and -15%)."},
+    "risk_limits_this_run": {"result": "pass", "detail": "journal/risk-2026-12-08T201733Z.json: 0 breaches, all 7 checks pass."},
+    "risk_limits_prior_run": {"result": "pass", "detail": "journal/risk-2026-12-08T151754Z.json: 0 breaches, all 7 checks pass."}
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {"created": false, "reason": "No check failed in this run, so the two-consecutive-failure rule is not met. engine_alive and live_returns_vs_backtest are not_verified, which is not a failure. Data is fresh (1 bar behind, limit 2) and both risk runs had 0 breaches."},
+  "notes": "data/raw/SPY_1d.csv and SPY_actions.csv were written by research/data.py, the only permitted writer. data/quarantine/ does not exist, so nothing was quarantined. No files in risk/, signatures/, or .env were touched. No broker calls. KILL not created. Nothing committed or pushed."
+}

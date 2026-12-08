@@ -1,0 +1,41 @@
+{
+  "ts": "2026-12-08T201733Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "journal/trades-2026-12-08T145354Z.json",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 99967.2,
+    "last_equity": 100000.0,
+    "peak": 100000.0,
+    "positions": [
+      {"symbol": "SPY", "qty": 41, "market_value": 29722.54, "unrealized_pl": -32.8}
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {"value": 0.3, "observed": 0.297323, "headroom": 0.002677, "action_if_breached": "scale down"},
+    "max_gross_exposure": {"value": 1.0, "observed": 0.297323, "headroom": 0.702677, "action_if_breached": "reject order"},
+    "daily_loss_halt": {"value": -0.02, "observed": -0.000328, "headroom": 0.019672, "action_if_breached": "halt new orders"},
+    "max_drawdown": {"value": -0.15, "observed": -0.000328, "headroom": 0.149672, "action_if_breached": "flatten, alert operator"},
+    "max_data_age_bars": {"value": 2, "observed": 0, "headroom": 2, "action_if_breached": "block trading"},
+    "kill_switch_file": {"value": "KILL", "observed": "absent", "headroom": null, "action_if_breached": "cancel all, stop"}
+  },
+  "notes": {
+    "data_age_bars_source": "journal/trades-2026-12-08T145354Z.json data_age_bars=0 (data/raw/SPY_1d.csv not present; not independently verified)",
+    "strategy_weight": "single position SPY (BASELINE-SPY) treated as the strategy; weight = market_value/equity",
+    "peak": "equity below stored peak 100000.0; equity_peak.json not modified"
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "pass",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": []
+}
