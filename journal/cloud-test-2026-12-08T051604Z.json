@@ -1,0 +1,10 @@
+{
+  "id": "cloud-test-2",
+  "author": "cloud-session",
+  "ts": "2026-12-08T05:16:04Z",
+  "env": {"ALPACA_API_KEY": {"present": true, "length": 26}, "ALPACA_SECRET_KEY": {"present": true, "length": 44}, "ALPACA_PAPER_TRADE": {"present": false}},
+  "pytest": "25 passed in 3.42s",
+  "data": {"fetched": ["SPY"], "quarantined": {}, "unavailable": [], "journal": "journal/data-2026-12-08T051549Z.json"},
+  "paper_trader_dry_run": {"action": "trade", "equity": 100000.0, "orders": [], "rejected": [{"symbol": "SPY", "reason": "OpenOrderPending"}], "target_notional_SPY": 30000.0, "journal": "journal/trades-2026-12-08T051554Z-dry.json", "note": "pending SPY buy 41 OPG from journal/trades-2026-12-08T041340Z.json"},
+  "brief": {"file": "brief-latest.md", "equity": 100000.0, "since_start": "+0.00%", "strategies": 0, "ideas_tested_24h": 1, "passed": 0, "breaches": 0, "data_age_bars": 0, "quarantined": [], "awaiting_signature": []}
+}
