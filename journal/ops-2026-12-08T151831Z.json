@@ -1,0 +1,16 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-08T151831Z",
+  "as_of_date_utc": "2026-12-08",
+  "inputs": ["risk/limits.toml", "journal/risk-2026-12-08T151754Z.json", "journal/data-2026-12-08T151819Z.json", "data/raw/SPY_1d.csv", "data/universe.csv"],
+  "checks": {
+    "engine_alive": {"result": "not_verified", "detail": "No read-only liveness probe defined for this run. Only evidence is the 15:17Z risk run, which reports broker_api pass. The broker was not called (ops rule)."},
+    "data_freshness": {"result": "pass", "detail": "Latest SPY bar 2026-12-07 (available_at 2026-12-07T21:00:00Z). Business days from 2026-12-07 to 2026-12-08 = 1, which is within max_data_age_bars=2. Data refresh fetched SPY with no quarantine."},
+    "live_returns_vs_backtest": {"result": "not_verified", "detail": "No backtest predicted return range was read for this run. The 15:17Z risk file shows daily_loss -0.11% and drawdown -0.11%, both inside limits (-2% and -15%)."},
+    "risk_limits_prior_run": {"result": "pass", "detail": "journal/risk-2026-12-08T151754Z.json: 0 breaches, all 7 checks pass."}
+  },
+  "failed_checks_this_run": [],
+  "kill_decision": {"created": false, "reason": "No check failed in this run, so the two-consecutive-failure rule is not met. Data is fresh and the prior risk run had 0 breaches."},
+  "notes": "data/raw/SPY_1d.csv was written by research/data.py, which is the only permitted writer. No files in risk/, signatures/, or .env were touched. No broker calls."
+}
