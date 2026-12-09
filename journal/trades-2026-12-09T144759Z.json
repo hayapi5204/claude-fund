@@ -1,0 +1,25 @@
+{
+  "id": "paper-trade",
+  "author": "paper-trader",
+  "ts": "2026-12-09T14:47:59Z",
+  "dry_run": false,
+  "orders": [],
+  "rejected": [],
+  "action": "trade",
+  "equity": 100013.32,
+  "daily_return": 0.0007,
+  "drawdown": 0.0,
+  "data_age_bars": 0,
+  "targets": [
+    {
+      "id": "BASELINE-SPY",
+      "symbol": "SPY",
+      "signal": 1.0,
+      "sigma": 0.2127,
+      "mu": 0.1187,
+      "weight": 0.3,
+      "target_notional": 30004.0,
+      "last_close": 724.3599853515625
+    }
+  ]
+}

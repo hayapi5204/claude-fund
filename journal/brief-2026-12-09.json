@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-09",
+  "ideas_tested": 4,
+  "approved": 0,
+  "top_reject": "unseen_data (2)",
+  "live": {
+    "strategies": 0,
+    "pnl_day": "+0.05%",
+    "equity": 99995.89,
+    "since_start": "-0.00%"
+  },
+  "breaches": 0,
+  "data_age_bars": 0,
+  "quarantined": [
+    "quarantine-2026-12-08T221407Z-XLE_1d.csv.json",
+    "quarantine-2026-12-09T144754Z-XLE_1d.csv.json"
+  ],
+  "awaiting_signature": []
+}
