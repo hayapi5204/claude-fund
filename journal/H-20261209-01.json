@@ -1,0 +1,140 @@
+{
+  "id": "H-20261209-01",
+  "author": "validator",
+  "inputs": [
+    "data/raw/GLD_1d.csv",
+    "strategies/H-20261209-01.py"
+  ],
+  "annual_sharpe": 0.4505,
+  "years": 20.9,
+  "sr_daily": 0.02837907510026439,
+  "n_trials_to_date": 6,
+  "gates": [
+    {
+      "gate": "no_lookahead",
+      "value": true,
+      "rule": "shift test",
+      "result": "PASS"
+    },
+    {
+      "gate": "sample_size",
+      "value": 129,
+      "rule": ">= 100 round trips",
+      "result": "PASS"
+    },
+    {
+      "gate": "costs_x2",
+      "value": 1.3757,
+      "rule": "> 0 total return",
+      "result": "PASS"
+    },
+    {
+      "gate": "unseen_data",
+      "value": 0.6066,
+      "rule": "Sharpe >= 0.5 on last 30%",
+      "result": "PASS"
+    },
+    {
+      "gate": "walk_forward",
+      "value": 5,
+      "rule": "profitable in >= 5 of 6",
+      "result": "PASS"
+    },
+    {
+      "gate": "significance",
+      "value": 2.0594,
+      "rule": "t > 3.0",
+      "result": "FAIL"
+    },
+    {
+      "gate": "selection_bias",
+      "value": 0.8556,
+      "rule": "DSR >= 0.95",
+      "result": "FAIL"
+    }
+  ],
+  "verdict": "REJECT",
+  "failed_gate": "significance",
+  "ts": "2026-12-09T22:46:44Z",
+  "validator_notes": {
+    "noted_at": "2026-12-09T22:54:07Z",
+    "result": "REJECT stands. No look-ahead or alignment fault found; the strategy fails on its own numbers.",
+    "why_it_failed": "Gate 6: annual Sharpe 0.4505 over 20.90 years gives t = 2.0594; t > 3 needs 0.6563. Gate 7 also fails (DSR 0.8556 < 0.95). Gates 1 to 5 pass. First failing gate: significance, the failure hypothesis.researcher_prior named as most likely.",
+    "replication": "Every gate value in this file was recomputed with a separate loop backtest and a rule re-written from hypothesis.rule (neither calls research/backtest.py or research/gates.py) on data/raw/GLD_1d.csv: all seven match to four decimals, and the 5,266 daily returns equal research/backtest.py's exactly at 1x and 2x costs. N = 6: five earlier trials carry sr_daily (journal/BH-SPY.json, journal/H-20261208-01.json to journal/H-20261208-04.json) plus this one. strategies/H-20261209-01.py equals hypothesis.rule on all 5,267 bars (0 differ); the cached bytecode in strategies/__pycache__ matches the source.",
+    "look_ahead": "PASS on stronger tests than the harness runs (research/gates.py samples 20 truncation points). (1) Truncation at every one of 5,267 bars: 0 mismatches. (2) Prices after t multiplied by random factors at 200 cut points: signal up to t unchanged, 0 mismatches. (3) Replacing open/high/low with noise does not change the signal (close only). (4) available_at of the deciding bar is earlier than the next bar's 09:30 New York open on every bar of data/raw/GLD_1d.csv; shortest lead 17h30m. (5) Shift test at 1x costs: signal moved one bar earlier (a deliberate peek) gives annual Sharpe 0.8206; as coded 0.4505; one extra bar of delay 0.4431; two extra bars 0.3852. The coded result sits with the delayed versions and far from the peeking one, which is what a clean next-open fill looks like.",
+    "alignment": "PASS. First trade by hand from data/raw/GLD_1d.csv: bar 63 (2006-04-04) is the first with a 63-bar return; signal +1 at that close, filled at the open of 2006-04-05 at 58.64; signal 0 at the close of 2006-07-21, sold at the open of 2006-07-24 at 60.63; gross +3.394%, +3.187% after 10 bps each way. 129 entries, 129 exits, flat at the end, long on 60.5% of days, mean hold 24.7 sessions; 258 units of turnover = 1.23%/yr at 1x costs. Total return +298.1% before costs, +207.6% at 1x, +137.6% at 2x.",
+    "adjustment_check": "Confirmed, as hypothesis.data_needed asked. data/raw/GLD_actions.csv has a header and no rows, and the stored opens and closes in data/raw/GLD_1d.csv sit on whole cents (mean distance 0.0003 cent), so adjusted and unadjusted prices coincide. validate.check() run in memory against the SPY calendar reports no problems; same 5,267 sessions as data/raw/SPY_1d.csv.",
+    "suspicious": [
+      "The passes on gates 3, 4 and 5 are mostly the asset's own rise, not timing. data/raw/GLD_1d.csv: open 52.29 on 2006-01-03 to 346.72 on 2026-12-09 = +563.1%, against +207.6% for the rule at 1x costs. By walk-forward window, rule versus GLD open-to-open price change: +6.9% vs +75.7%; +59.7% vs +75.2%; -26.6% vs -24.4%; +19.7% vs +14.4%; +15.1% vs +30.6%; +78.2% vs +90.7%. In the one falling window (2012-12-24 to 2016-06-20) the rule lost slightly more than the asset, so it did not step aside from the decline as hypothesis.idea expected. The gates measure absolute Sharpe with no benchmark (hypothesis.how_it_could_fail item 7).",
+      "Profit is concentrated in a few long trends: 129 round trips with mean gross +1.28% but median -0.16%, and 43.4% profitable (data/raw/GLD_1d.csv).",
+      "Harness, not strategy: research/gates.py labels gate 1 'shift test' but runs a 20-point truncation test. Both the full truncation test and a real shift test were run here and pass.",
+      "strategies/__pycache__ shows both of today's strategy modules were imported at 22:43:35Z, six seconds after the .py files were written and before this validation run (ts above). That fits the quant-developer running the shared backtester once. Parameters equal the ones fixed in hypothesis.parameters (63 bars, strict), so there is no sign of tuning and no extra trial was counted.",
+      "The last bar (2026-12-09) in data/raw/GLD_1d.csv is the only one whose volume is not a multiple of 100, so it looks like a same-day preliminary bar fetched after the close (journal/data-2026-12-09T221358Z.json). Only its open is used, as the final mark; no gate is affected."
+    ],
+    "diagnostics_not_logged_as_trials": "The shifted-signal runs (-1, +1, +2 bars) and the GLD price-change comparison were computed in memory for gate 1 and for context. None was written to journal/ with sr_daily, so N is unchanged. No other lookback was tried. A buy-and-hold GLD baseline was not run through the gates; if it is wanted it should be logged and counted as a trial like journal/BH-SPY.json."
+  },
+  "hypothesis": {
+    "id": "H-20261209-01",
+    "author": "alpha-researcher",
+    "ts": "2026-12-09T22:30:00Z",
+    "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-09T221358Z.json.",
+    "status": "hypothesis",
+    "priority": 1,
+    "test_recommendation": "Test first. Of today's two hypotheses this one has the lower chance of a near-zero or negative Sharpe, which matters for gate 7 (see run_notes.trial_budget).",
+    "idea": "Hold GLD only while its close is above its own close of three months (63 trading days) earlier, and sit in cash otherwise, to ride gold's long flow-driven advances and step aside from its long declines.",
+    "signal_family": "trend",
+    "family_note": "Same family as H-20261208-02 (QQQ close > 50-day average, rejected on significance) but not a re-test of it: a different asset class with different drivers, and a different estimator (the sign of the 3-month return, no moving average). One signal, not a blend.",
+    "symbol": "GLD",
+    "rule": "Inputs: bars['close'] only. (1) mom63_t = close_t / close_{t-63} - 1, where close_{t-63} is the close 63 bars before bar t; in pandas: close / close.shift(63) - 1. (2) signal_t = +1 if mom63_t > 0 (strictly greater, i.e. close_t > close_{t-63}), else 0. Where mom63_t is NaN (first 63 bars) signal_t = 0. (3) Long/flat only: the signal takes only the values +1 and 0, never -1. No band, no confirmation delay, no stop, no volatility scaling, no other state. The signal is decided at the close and research/backtest.py fills it at the next open.",
+    "parameters": {
+      "lookback_bars": 63,
+      "comparison": "close_t > close_{t-63} (strict)",
+      "return_type": "simple close-to-close return over 63 bars",
+      "warm_up_bars": 63,
+      "direction": "long/flat (+1 / 0)"
+    },
+    "prior_round_trips_estimate": "105-150 (researcher estimate, not measured). The 63-bar return of a driftless random walk changes sign about 14 times a year, i.e. about 7 round trips a year or roughly 147 over the 20.6 years after warm-up, and trending prices cross less often: H-20261208-02's 50-day average rule made 170 round trips (journal/H-20261208-02.json) where the same arithmetic gives about 205. The estimate sits close to the 100 floor of gate 2. If the coded strategy gives fewer than 100 it fails gate 2 and the lookback must not be re-tuned.",
+    "researcher_prior": "About 1 in 10 for passing all seven gates. Expected net annual Sharpe about 0.5 (plausible range 0.3 to 0.7) against the 0.656 needed. Most likely failures: significance (gate 6), then walk-forward (gate 5), then sample size (gate 2).",
+    "why_it_should_work": "(a) Mechanism. Gold pays no cash flow, so nothing anchors its price to a valuation. It is moved by flows that change slowly and persist for quarters: central-bank reserve buying, ETF creations and redemptions, real-interest-rate and dollar cycles. Investors under-react to these at first and herd later, which produces runs in returns at horizons of one to twelve months. A rule that is long only after a positive three-month return holds gold during the runs and is in cash during the long declines. (b) Prior literature (external, not verified against data/). Moskowitz, Ooi and Pedersen (2012, Journal of Financial Economics) find that the sign of an instrument's own past return over 1 to 12 months predicts its next-month return in each of 58 futures markets, gold included. Hurst, Ooi and Pedersen (2017, Journal of Portfolio Management) use 1-, 3- and 12-month lookbacks and find trend following profitable in every decade since 1880. Baur, Dichtl, Drobetz and Wendt (2020, International Review of Financial Analysis) test moving-average and momentum rules on gold from 1990; the working-paper version reported that the best technical rules beat buy-and-hold mainly by leaving gold after prolonged declines (the published conclusion is more cautious, see how_it_could_fail). (c) Parameter, fixed before any test. 63 trading days is the 3-month horizon, the middle of the three standard lookbacks. The 12-month lookback changes sign too rarely to reach the 100 round trips of gate 2 (.claude/skills/backtest-gates/SKILL.md) in about 21 years on one symbol (researcher estimate 55-80), and the 1-month lookback makes about 12 round trips a year, a cost of roughly 2.4%/yr at 10 bps per unit of turnover (FEE=5, SLIP=5 in research/gates.py). The choice was made from the literature and this trade-count arithmetic, not from test-period returns, which were not inspected: only the header and first three rows of data/raw/GLD_1d.csv were read. (d) What the journal says about this family. H-20261208-02 (journal/H-20261208-02.json), a medium-speed long/flat trend rule, passed six of seven gates in this harness (170 round trips, +2.2539 total return at 2x costs, unseen-data Sharpe 0.5086, 6 of 6 walk-forward windows, DSR 0.994) and missed only significance, with t = 2.7569. Its own failure notes blamed whipsaw around V-shaped equity recoveries. This hypothesis asks whether the same family clears t > 3 on an asset whose declines are believed to be slower and whose recoveries are less V-shaped (researcher's general knowledge, not from any file in data/ or journal/). (e) Costs. At the estimated 105-150 round trips, each costing 20 bps (40 bps at 2x), the drag is about 1.0-1.4%/yr at 1x, less than H-20261208-02 paid on 170. (f) Long/flat only, because a short leg doubles turnover and, in the researcher's general knowledge, would pay away a positive long-run drift.",
+    "how_it_could_fail": "(1) Significance (gate 6). t > 3 needs an annual Sharpe above about 0.656 (3 / sqrt(20.89), years from journal/BH-SPY.json). A long/flat rule with no timing skill earns the buy-and-hold Sharpe times the square root of the share of days held, minus costs, so the 63-day signal must really separate good stretches from bad ones. The researcher expects a net Sharpe near 0.5, i.e. another near-miss like H-20261208-02 is the single most likely outcome. (2) Whipsaw. In sideways years the 63-day return hovers around zero and each false flip loses the adverse move plus 20 bps. The signal also flips when the price 63 bars ago drops out of the window, which is noise, not news. (3) Walk-forward (gate 5). research/gates.py splits the daily returns into six equal windows of about 3.5 years each. The third (roughly 2013 to mid-2016) covers a gold bear market (researcher's general knowledge), where a long/flat rule can at best sit in cash and will probably lose on failed rallies. That would use up the one losing window gate 5 allows; a second flat-to-negative window (the fourth and fifth are the candidates) fails the gate. (4) Sample size (gate 2). The round-trip estimate is close to 100, and a clean, persistent trend means fewer crossings: the better the rule works, the fewer trades it makes. (5) Tops. The rule is fully long at the end of a parabolic advance and exits only after the 3-month return turns negative, at the next open after any gap. (6) The published evidence is mixed. Baur et al. (2020) conclude that timing gains in gold do not survive data-snooping corrections and hold only in some periods. CXO Advisory finds that simple moving-average rules have not identified gold regimes well since 1990. A 3-month lookback is also faster than the rules that literature favours; it is used here only because slower ones cannot reach 100 round trips. (7) Hindsight and beta. The researcher knows from general knowledge, not from any file in data/ or journal/, that gold rose strongly over the test period and most of all in its last years, which also dominate the unseen-data gate. A long/flat rule inherits part of that rise, and the gates test absolute Sharpe with no benchmark. No buy-and-hold GLD baseline exists in journal/ (only journal/BH-SPY.json). A pass must be compared with buy-and-hold GLD over the same dates before any promotion. (8) Researcher prior for passing all seven gates: about one in ten. Most likely failure: significance (gate 6).",
+    "universe": "Single symbol: GLD (data/universe.csv row 'GLD,2004-11-18,,ETF': listed since 2004, no end date, so not delisted). data/universe.csv keeps delisted symbols with an end date; none of its ten rows has one. XLE is quarantined (journal/quarantine-2026-12-09T221357Z-XLE_1d.csv.json) and is not used.",
+    "data_needed": "data/raw/GLD_1d.csv only (listed as fetched in journal/data-2026-12-09T221358Z.json): daily bars from 2006-01-03, UTC index, available_at = the 16:00 New York close. Columns used: close (signal) and open (fills and returns inside research/backtest.py). data/raw/GLD_actions.csv has a header and no rows, i.e. no dividends or splits are recorded for GLD, so adjusted and raw prices should coincide; the validator should confirm. No cross-asset data, fundamentals or news.",
+    "references": [
+      "Moskowitz, T., Ooi, Y.H. and Pedersen, L.H. (2012). Time Series Momentum. Journal of Financial Economics 104(2), 228-250.",
+      "Hurst, B., Ooi, Y.H. and Pedersen, L.H. (2017). A Century of Evidence on Trend-Following Investing. Journal of Portfolio Management 44(1).",
+      "Baur, D.G., Dichtl, H., Drobetz, W. and Wendt, V.-S. (2020). Investing in gold - Market timing or buy-and-hold? International Review of Financial Analysis 71. https://ideas.repec.org/a/eee/finana/v71y2020ics1057521918306227.html",
+      "Quantpedia summary of the working-paper version of Baur et al. (data 1990-2015): https://quantpedia.com/an-extensive-test-of-market-timing-strategies-in-the-gold-market/",
+      "CXO Advisory. Use Standard SMAs to Identify Gold Market Regimes? (spot gold 1973-2016). https://www.cxoadvisory.com/technical-trading/use-standard-smas-to-identify-gold-market-regimes/"
+    ],
+    "repo_sources": [
+      "journal/BH-SPY.json",
+      "journal/H-20261208-01.json",
+      "journal/H-20261208-02.json",
+      "journal/H-20261208-03.json",
+      "journal/H-20261208-04.json",
+      "journal/data-2026-12-09T221358Z.json",
+      "journal/quarantine-2026-12-09T221357Z-XLE_1d.csv.json",
+      "data/universe.csv",
+      "data/raw/GLD_1d.csv (header and first three rows only, for the schema)",
+      "data/raw/GLD_actions.csv",
+      "research/backtest.py",
+      "research/gates.py",
+      "research/data.py",
+      ".claude/skills/backtest-gates/SKILL.md"
+    ],
+    "run_notes": {
+      "trial_budget": "Researcher's hand calculation from research/gates.py and research/backtest.py, not run. journal/ holds five trials (n_trials_to_date = 5 in journal/H-20261208-04.json) with per-day Sharpe 0.0402, 0.0333, 0.0380, 0.0177 and 0.0150 (journal/BH-SPY.json and journal/H-20261208-01.json to H-20261208-04.json), a cross-trial standard deviation of about 0.0117. With that spread the Deflated Sharpe gate needs an annual Sharpe of roughly 0.60 at trial 6 and overtakes the significance hurdle (0.656) at about trial 10-11. Because the hurdle scales with the spread of Sharpe across trials, one trial with an annual Sharpe below roughly 0.15 lifts it above 0.656 for every later trial (to about 0.75 after a trial at -0.08, about 0.86 after a trial at -0.32). Consequences: test in priority order, and do not spend trials on rules with a material chance of a near-zero or negative Sharpe (long/short rules on drifting assets, rules with 12 or more round trips a year). This is why only two hypotheses were written today.",
+      "screened_out_not_proposed": [
+        "Time-series momentum on TLT or IEF, long/flat or long/short: the researcher expects a net Sharpe far below 0.656 and, for the long/short form, a material chance of a negative Sharpe, which would raise gate 7's hurdle for later trials. IEF's low volatility makes the fixed 20 bps round trip (research/gates.py) proportionally heavier still.",
+        "Short-horizon reversal on IWM, EEM, EFA or XLU: H-20261208-03 earned +5.53% at 2x costs over 171 round trips (journal/H-20261208-03.json), about 0.43% gross per round trip. A rule invested as rarely as that one needs roughly three times as much per trade to reach an annual Sharpe of 0.656 (researcher's arithmetic), and entry at the next open (research/backtest.py) gives up the overnight part of any rebound.",
+        "Gap and overnight effects: research/backtest.py earns open-to-open, so the overnight leg cannot be held on its own, and a signal decided at the close cannot react to the next open's gap.",
+        "Long/short month cycle on TLT (short early in the month): the source paper behind H-20261209-02 finds returns near zero outside the last days of the month, so the short leg has no documented edge and doubles the cost.",
+        "Day-of-week, pre-holiday, options-expiry-week and FOMC-cycle rules: at least 12 round trips a year, i.e. 2.4%/yr at 1x and 4.8%/yr at 2x, the arithmetic that rejected H-20261208-04 (journal/H-20261208-04.json). The FOMC rules also need a calendar that is not in data/.",
+        "Slower or faster versions of rejected rules (other volatility windows on SPY or QQQ, other moving-average lengths, 52-week-high or channel breakouts on QQQ or SPY): excluded as re-tests of H-20261208-01 and H-20261208-02.",
+        "Rules that hold QQQ or SPY almost all the time with a few brief exits: the gates test absolute Sharpe with no benchmark (journal/BH-SPY.json scores t = 2.9192 with zero trades), so such a rule could pass mostly on market return. Deliberately not proposed.",
+        "True carry (yield minus cash rate): cannot be computed from one symbol's adjusted bars. It needs unadjusted prices or yields and a cash-rate series, none of which is in data/."
+      ]
+    },
+    "handoff_note": "research/run_gates.py writes journal/<id>.json. If the verdict is written under this same id it overwrites this hypothesis text; keep this file or copy its fields into the verdict so the hypothesis stays logged, as was done for journal/H-20261208-01.json to H-20261208-04.json. This file deliberately has no top-level sr_daily key, so research/gates.py does not count it as a trial until it is tested."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "H-20261209-02",
+  "author": "validator",
+  "inputs": [
+    "data/raw/TLT_1d.csv",
+    "strategies/H-20261209-02.py"
+  ],
+  "annual_sharpe": 0.2274,
+  "years": 20.9,
+  "sr_daily": 0.014326481066501086,
+  "n_trials_to_date": 7,
+  "gates": [
+    {
+      "gate": "no_lookahead",
+      "value": true,
+      "rule": "shift test",
+      "result": "PASS"
+    },
+    {
+      "gate": "sample_size",
+      "value": 251,
+      "rule": ">= 100 round trips",
+      "result": "PASS"
+    },
+    {
+      "gate": "costs_x2",
+      "value": -0.2213,
+      "rule": "> 0 total return",
+      "result": "FAIL"
+    },
+    {
+      "gate": "unseen_data",
+      "value": -0.1768,
+      "rule": "Sharpe >= 0.5 on last 30%",
+      "result": "FAIL"
+    },
+    {
+      "gate": "walk_forward",
+      "value": 4,
+      "rule": "profitable in >= 5 of 6",
+      "result": "FAIL"
+    },
+    {
+      "gate": "significance",
+      "value": 1.0396,
+      "rule": "t > 3.0",
+      "result": "FAIL"
+    },
+    {
+      "gate": "selection_bias",
+      "value": 0.4725,
+      "rule": "DSR >= 0.95",
+      "result": "FAIL"
+    }
+  ],
+  "verdict": "REJECT",
+  "failed_gate": "costs_x2",
+  "ts": "2026-12-09T22:48:16Z",
+  "validator_notes": {
+    "noted_at": "2026-12-09T22:54:07Z",
+    "result": "REJECT stands. No look-ahead or alignment fault found. The dividend-adjustment hand check passes, so the result can be trusted; two missing dividend rows are flagged below and cannot change any gate.",
+    "dividend_adjustment_hand_check": {
+      "result": "PASS. The opens in data/raw/TLT_1d.csv are dividend-adjusted; there is no unexplained drop equal to the dividend.",
+      "one_ex_date_by_hand": "Ex-date 2006-02-01, dividend 0.321 (data/raw/TLT_actions.csv). Stored adjusted prices: close 2006-01-31 46.3563 -> open 2006-02-01 46.2542, a change of -0.220%. Undoing the adjustment gives unadjusted 90.67 -> 90.15, a drop of 0.52 (-0.573%), of which the dividend is 0.321 (0.354% of 90.67). The stored change of -0.220% is exactly the remaining -0.199 in unadjusted dollars (-0.52 + 0.321): the dividend has been put back and only the market move is left. The adjustment factor steps from 0.511264 to 0.513080 across the date, a ratio of 0.996460 = 1 - 0.321/90.67. The leg the strategy earns on exit (open 2006-01-31 -> open 2006-02-01) is +0.133% in the file, -0.221% on unadjusted prices alone, and +0.134% on unadjusted prices plus the dividend.",
+      "how_the_unadjusted_prices_were_recovered": "No unadjusted file exists in data/, so they were rebuilt from data/raw/TLT_1d.csv and the 249 dividends in data/raw/TLT_actions.csv by reversing the back-adjustment (each bar before an ex-date is scaled by 1 - dividend / previous unadjusted close). The rebuilt opens and closes land on whole cents (mean distance 0.003 cent in 2006, against 0.26 cent for the stored values; pure noise would give 0.25), which only happens if open and close both carry exactly this adjustment. Cumulative factor on 2006-01-03 is 0.511264: stored close 46.9238 = unadjusted 91.78.",
+      "all_ex_dates": "Across all 249 ex-dates the overnight gap (previous close -> open) in the file averages -0.046% (t = -1.03), against +0.004% on the other 5,017 nights. In the rebuilt unadjusted prices it averages -0.315% (t = -7.01), against a mean dividend of 0.269% of price. One date alone cannot separate a 0.35% drop from overnight noise of 0.64%; the full set can, and it shows no drop.",
+      "why_it_matters_here": "229 of the 249 ex-dates fall on the first session of a month (the other 20 are the second December payment), and 224 of the strategy's 251 exits fill at the open of an ex-dividend session (data/raw/TLT_actions.csv, data/raw/TLT_1d.csv). hypothesis.how_it_could_fail item 8 was right that the result depends on this."
+    },
+    "why_it_failed": "Gate 3: total return at 2x costs is -22.13%. The 251 round trips earned a mean gross +0.315% each (median +0.424%, 59.4% positive), below the 0.40% a round trip costs at 2x (research/gates.py: 10 bps per unit of turnover, doubled). Total return +112.7% before costs, +28.7% at 1x, -22.1% at 2x; 502 units of turnover = 2.40%/yr at 1x. Gates 4, 5, 6 and 7 fail too: Sharpe on the last 30% (2020-08-25 to 2026-12-08) is -0.1768 with a total of -7.9%; 4 of 6 windows are profitable (+6.9%, +22.2%, +4.9%, -1.8%, +1.0%, -5.3% at 1x); t = 1.0396; DSR 0.4725. Only gates 1 and 2 pass. The edge is at the bottom of the range in hypothesis.why_it_should_work (0.33% to 0.52% a month) and gone in the held-out years.",
+    "replication": "Every gate value in this file was recomputed with a separate loop backtest and a rule re-written from hypothesis.rule with Python's calendar module (neither calls research/backtest.py, research/gates.py or numpy.busday_count) on data/raw/TLT_1d.csv: all seven match to four decimals, and the 5,266 daily returns equal research/backtest.py's exactly at 1x and 2x costs. N = 7: the six earlier trials with sr_daily (journal/BH-SPY.json, journal/H-20261208-01.json to journal/H-20261208-04.json, journal/H-20261209-01.json) plus this one. strategies/H-20261209-02.py equals hypothesis.rule on all 5,267 bars (0 differ); the cached bytecode in strategies/__pycache__ matches the source.",
+    "look_ahead": "PASS. The signal is a function of each bar's own date and of nothing else: replacing every price with noise leaves it unchanged, truncation at every one of 5,267 bars gives 0 mismatches, and scrambling prices after t at 200 cut points gives 0 mismatches. available_at of the deciding bar is earlier than the next bar's 09:30 New York open on every bar of data/raw/TLT_1d.csv (shortest lead 17h30m). No shifted-window version was run: each would be a different calendar rule and an unlogged trial.",
+    "alignment": "PASS. The index in data/raw/TLT_1d.csv is midnight UTC labelled with the New York session date, there are no weekend bars, and the sessions equal those of data/raw/SPY_1d.csv, so the date part is the session date. First trade by hand: signal +1 at the close of 2006-01-24, filled at the open of 2006-01-25 (the 5th-last weekday) at 46.7857; signal 0 at the close of 2006-01-31, sold at the open of 2006-02-01 at 46.2542; gross -1.136%. 251 entries, 251 exits, flat at the end, long on 22.6% of days. Trades held 5 sessions 189 times, 4 sessions 61 times and 3 sessions once (exchange holidays inside the window), and 5 exits slipped to the second session of the new month (2010-06-02, 2013-04-02, 2018-04-03, 2021-06-02, 2024-04-02), as hypothesis.rule says and accepts.",
+    "suspicious": [
+      "data/raw/TLT_actions.csv has no dividend row for 2012-11, while data/raw/IEF_actions.csv has one on 2012-11-01 (0.145) and TLT has 12 rows in every other full year (11 in 2012). If a November 2012 distribution was paid and the source dropped it, the exit leg into the open of 2012-11-01 is understated by about 0.2% (neighbouring dividends 0.245 to 0.272). The overnight gap that day is -0.478%, which neither confirms nor rules it out. Not verifiable from files in data/.",
+      "Neither data/raw/TLT_actions.csv nor data/raw/IEF_actions.csv has a row for December 2026, although the first December session was an ex-date in every year from 2006 to 2025. Stored TLT prices from 2026-11-02 on are unadjusted whole cents, and the gap into the open of 2026-12-01 is -1.239% (close 81.51 -> open 80.50). If TLT went ex-dividend on 2026-12-01 and the source had not posted it by the fetch (journal/data-2026-12-09T221358Z.json), the strategy's last exit leg (-1.081%) is understated by about 0.4%. It should correct itself on a later run of research/data.py.",
+      "Neither gap can change the verdict. Crediting a generous 0.45% to both exit legs moves costs_x2 from -0.2213 to -0.2142, unseen_data from -0.1768 to -0.1657, significance from 1.0396 to 1.0720, and leaves walk_forward at 4 of 6. Both errors, if real, run against the strategy.",
+      "The last bar (2026-12-09) in data/raw/TLT_1d.csv is the only one whose volume is not a multiple of 100 and its low has four decimals (80.6445), so it looks like a same-day preliminary bar fetched after the close. Only its open is used, as the final mark; no gate is affected.",
+      "See journal/H-20261209-01.json validator_notes for the two harness-level observations (gate 1 is a 20-point truncation test labelled 'shift test'; both strategy modules were imported once at 22:43:35Z before validation, with parameters equal to the pre-registered ones)."
+    ],
+    "trial_budget_effect": "hypothesis.how_it_could_fail item 9 feared a net annual Sharpe below 0.15; the result is 0.2274 (sr_daily 0.01433, next to 0.01770 in journal/H-20261208-03.json and 0.01498 in journal/H-20261208-04.json). Validator arithmetic from the seven logged sr_daily values: the annual Sharpe the next trial (N = 8) needs for DSR >= 0.95 is about 0.62, up from about 0.59 before today's two trials and about 0.58 after journal/H-20261209-01.json alone. Gate 6 (0.6563) is still the higher hurdle. Approximation: normal returns, 5,266 bars, the new trial's own Sharpe included in the cross-trial variance.",
+    "diagnostics_not_logged_as_trials": "The rebuilt unadjusted series, the 0.45% dividend-credit sensitivity and the gate-7 arithmetic were computed in memory. None was written to journal/ with sr_daily, so N is unchanged. No other window length or symbol was tried."
+  },
+  "hypothesis": {
+    "id": "H-20261209-02",
+    "author": "alpha-researcher",
+    "ts": "2026-12-09T22:30:00Z",
+    "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-09T221358Z.json.",
+    "status": "hypothesis",
+    "priority": 2,
+    "test_recommendation": "Optional. Test only after H-20261209-01, and only if the orchestrator accepts the trial-budget risk in how_it_could_fail (9): about a one-in-four chance (researcher estimate) that the net Sharpe lands below 0.15 and raises the Deflated Sharpe hurdle for later hypotheses.",
+    "idea": "Hold TLT only for the last five weekdays of each month, when index funds, insurers and other benchmarked holders must buy long Treasuries ahead of the month-end index rebalance, and stay in cash for the rest of the month.",
+    "signal_family": "event/text",
+    "family_note": "Calendar event defined from each bar's own date; no text or news feed is available to the harness. Same broad family as H-20261208-04 (SPY turn of the month, rejected on costs_x2) but not a re-test of it: a different asset class (long Treasuries), a different mechanism (month-end bond-index extension and window dressing, not equity cash needs), and a different window (the last five weekdays only, nothing in the new month). One signal, not a blend.",
+    "symbol": "TLT",
+    "rule": "Inputs: only the calendar date d of each bar (the date part of the bar's UTC index, which is the session date); no prices. For each bar: m1 = first calendar day of the month after d's month. (1) wd_left = number of Monday-to-Friday dates strictly after d and before m1 = numpy.busday_count(d + 1 day, m1), the same quantity strategies/H-20261208-04.py computes. (2) signal_d = +1 if 1 <= wd_left <= 5, else 0. In words: +1 on the 6th-last through the 2nd-last weekday of the month, 0 on the last weekday and on every earlier day. (3) Exchange holidays are deliberately ignored (default numpy weekmask, no holiday list), so the signal depends only on the bar's own date and never on later bars. Long/flat only: the signal takes only the values +1 and 0, never -1. Effect in research/backtest.py (fill at the next open): the position is opened at the open of the 5th-last weekday of the month, held through the month-end close, and closed at the open of the first session of the next month: 5 sessions and exactly one round trip per month. If the last weekday of a month is an exchange holiday there is no bar to carry the 0, and the exit slips to the open of the second session of the new month; this is accepted, not patched.",
+    "parameters": {
+      "signal_on_weekdays_left": "1 to 5",
+      "held_sessions": "the last 5 weekdays of the month (T-4 .. T, where T is the last weekday); exit at the first open of the next month",
+      "holiday_calendar": "none (weekdays only)",
+      "direction": "long/flat (+1 / 0)"
+    },
+    "prior_round_trips_estimate": "About 250, one per month (follows from the rule). If the coded strategy differs materially, re-check the code.",
+    "researcher_prior": "About 1 in 12 for passing all seven gates. Expected net annual Sharpe about 0.35 (plausible range 0.0 to 0.7) against the 0.656 needed. Gate 3 (2x costs) is close to a coin flip. Most likely failures: significance (gate 6), then costs_x2 (gate 3).",
+    "why_it_should_work": "(a) Mechanism. The main Treasury and aggregate bond indices are rebalanced at the close of the last business day of each month: bonds that have fallen under one year to maturity leave and the month's new issues enter, so index duration steps up. Index funds, insurers and other benchmarked holders have to buy duration at or just before that close, and funds dress portfolios for month-end reports. The demand is known in advance and carries no information, so dealers and fast money pre-position over the preceding days and prices are bid up into the month-end close, month after month. (b) Prior literature (external, not verified against data/). Hartley and Schwarz (2019, 'Predictable End-of-Month Treasury Returns', data 1990-2018) find that excess returns on coupon Treasuries are positive and highly significant over the last three to five trading days of the month and not different from zero on other days. Their cumulative return over the last five trading days is 0.28% per month for the 10-year note (annualized Sharpe 0.84 before costs) and 0.33% for 30-year futures; daily returns on the on-the-run 30-year bond over the five days before month-end sum to about 0.52%. The effect grows with maturity, life insurers' net purchases on the last day exceed those on all other days combined, and no significant structural break is found (10-year note, last five days: 0.12% in 2005-09, 0.42% in 2010-14, 0.28% in 2015-18). Dyer, Fleming and Shachar (2024, Federal Reserve Bank of New York) report that since 2020 Treasury trading volume is about 46% higher on the last trading day of the month, a pattern absent before 2015 that grew as Treasury ETF assets rose more than tenfold, so the forced flow is larger in the held-out part of the sample than in the published one. Practitioner test on the ETF itself: SentimenTrader reports that TLT (total return) held only on the last five trading days of each month turned $1 into $2.85 over 2002-2024 while all other days turned $1 into $0.83; that is about 0.39% per month by the researcher's arithmetic. (c) Parameters, fixed from those sources before any test. Five days is where the cumulative return peaks in the Hartley and Schwarz tables for both the 10-year note and 30-year futures, and with a fixed cost per round trip the longest window with positive drift is the right one. TLT is used because the effect grows with duration while the cost per round trip is fixed (10 bps per unit of turnover, FEE=5 and SLIP=5 in research/gates.py), and TLT is the longest-duration symbol among the nine usable ones (journal/data-2026-12-09T221358Z.json). Long only: Hartley and Schwarz find returns near zero on the other days, so a short leg early in the month has no documented edge and would double the cost. No test-period prices were inspected: only the header and first three rows of data/raw/TLT_1d.csv were read. (d) The lesson of H-20261208-04, applied. That rule made 252 round trips and lost 10.9% at 2x costs (journal/H-20261208-04.json), which works out to about 0.35% gross per round trip against the 40 bps a round trip costs at 2x. The published figures here, 0.33% to 0.52% per month, straddle the same 40 bps line, earned on five sessions instead of seven. That is a better starting point than H-20261208-04 had, not a comfortable one.",
+    "how_it_could_fail": "(1) Costs (gate 3). One round trip a month costs 2.4%/yr at 1x and 4.8%/yr at 2x (research/gates.py). Break-even at 2x is 0.40% gross per month and the published magnitudes are 0.33% to 0.52%, so this gate is close to a coin flip. It is the gate that rejected H-20261208-04. (2) Significance (gate 6). Net of 20 bps the expected edge is roughly 0.15% to 0.3% per month, earned on five sessions of long-bond volatility. The researcher expects a net annual Sharpe near 0.35, well under the 0.656 needed (3 / sqrt(20.89), years from journal/BH-SPY.json); the rule passes only if the 2006-2026 effect is at the top of the published range. (3) The edge is concentrated in the last one to three days (Hartley and Schwarz, on-the-run 30-year bond: 0.25%, 0.12%, 0.08%, 0.01%, 0.06% for days one to five before month-end). The first two held sessions may add volatility and little return. (4) Exit timing. The index flow is finished at the month-end close, but the harness can only exit at the next open (research/backtest.py), so any overnight give-back is borne. (5) Decay and regime. The paper has been public since 2019. If pre-positioning has moved earlier or been competed away, the held-out last 30% suffers, and that period also contains a deep bond bear market (researcher's general knowledge, not from data/ or journal/): the rule is long duration for about a quarter of all sessions with no trend filter. (6) Mixed evidence on TLT itself. CXO Advisory notes that its own TLT test since mid-2002 did not corroborate the paper, and a public notebook testing a long/short month-cycle variant on TLT over 2010-2025 lost money (it includes a short leg not proposed here). (7) Holidays. Weekday counting ignores exchange holidays, so in a few months the window is one session short or the exit slips by one session. (8) Adjustment dependence. TLT goes ex-dividend on the first business day of each month (data/raw/TLT_actions.csv: 2006-02-01, 2006-03-01, 2006-04-03, 2006-05-01), the very session at whose open this rule exits. The measured return is right only if open prices are dividend-adjusted across that date (research/data.py fetches with auto_adjust=True). A mis-adjusted open would add or remove about one monthly distribution per trade (0.321 per share in February 2006, same file), which in the researcher's estimate is of the same order as the effect being tested. The validator should check one ex-date by hand before trusting the result either way. (9) Trial-budget risk. If the net Sharpe comes in near zero it becomes an outlier in the cross-trial variance that gate 7 uses (journal_trials in research/gates.py) and raises the Deflated Sharpe hurdle for every later hypothesis; see run_notes.trial_budget in journal/H-20261209-01.json. Researcher estimate: about a one-in-four chance of a net Sharpe below 0.15. (10) Researcher prior for passing all seven gates: about one in twelve. Most likely failure: significance (gate 6), then costs_x2 (gate 3).",
+    "universe": "Single symbol: TLT (data/universe.csv row 'TLT,2002-07-30,,ETF': listed since 2002, no end date, so not delisted). data/universe.csv keeps delisted symbols with an end date; none of its ten rows has one. XLE is quarantined (journal/quarantine-2026-12-09T221357Z-XLE_1d.csv.json) and is not used.",
+    "data_needed": "data/raw/TLT_1d.csv only (listed as fetched in journal/data-2026-12-09T221358Z.json): split- and dividend-adjusted daily bars from 2006-01-03, UTC index, available_at = the 16:00 New York close. Used by the signal: the bar dates only. Used by research/backtest.py: open (fills and returns). data/raw/TLT_actions.csv is needed only for the validator's adjustment check in how_it_could_fail (8), not as a signal input. No holiday calendar, cross-asset data, fundamentals or news.",
+    "references": [
+      "Hartley, J. and Schwarz, K. (2019). Predictable End-of-Month Treasury Returns. Working paper, Wharton. https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+      "Dyer, H., Fleming, M. and Shachar, O. (2024). End-of-Month Liquidity in the Treasury Market. Liberty Street Economics, Federal Reserve Bank of New York, 24 September 2024. https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/",
+      "SentimenTrader. A Seasonal Strategy for Long-Term Treasuries (TLT total return, 2002-2024). https://sentimentrader.com/blog/a-seasonal-strategy-for-long-term-treasuries",
+      "CXO Advisory. Term Premium End-of-Month Effect (summary of Hartley and Schwarz; notes that TLT since mid-2002 did not corroborate). https://www.cxoadvisory.com/bonds/term-premium-end-of-month-effect/",
+      "Deepnote notebook. TLT month-based algorithmic trading strategy, 2010-2025 (long/short variant, lost money). https://deepnote.com/explore/tlt-month-based-algorithmic-trading-strategy-exploiting-calendar-anomalies-in-treasury-bond-etfs",
+      "Etula, E., Rinne, K., Suominen, M. and Vaittinen, L. (2020). Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs. Review of Financial Studies 33(1), 75-111 (the source behind H-20261208-04, cited here for contrast)."
+    ],
+    "repo_sources": [
+      "journal/BH-SPY.json",
+      "journal/H-20261208-04.json",
+      "journal/H-20261209-01.json (run_notes: trial budget and ideas screened out today)",
+      "journal/data-2026-12-09T221358Z.json",
+      "journal/quarantine-2026-12-09T221357Z-XLE_1d.csv.json",
+      "data/universe.csv",
+      "data/raw/TLT_1d.csv (header and first three rows only, for the schema)",
+      "data/raw/TLT_actions.csv (header and first four rows)",
+      "strategies/H-20261208-04.py (read only, for the wd_left convention)",
+      "research/backtest.py",
+      "research/gates.py",
+      "research/data.py",
+      ".claude/skills/backtest-gates/SKILL.md"
+    ],
+    "handoff_note": "research/run_gates.py writes journal/<id>.json. If the verdict is written under this same id it overwrites this hypothesis text; keep this file or copy its fields into the verdict so the hypothesis stays logged, as was done for journal/H-20261208-01.json to H-20261208-04.json. This file deliberately has no top-level sr_daily key, so research/gates.py does not count it as a trial until it is tested."
+  }
+}
