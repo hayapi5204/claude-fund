@@ -1,0 +1,18 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-09T151834Z",
+  "as_of_date_utc": "2026-12-09",
+  "inputs": ["risk/limits.toml", "journal/risk-2026-12-09T151758Z.json", "journal/risk-2026-12-08T201733Z.json", "journal/ops-2026-12-08T201733Z.json", "data/raw/SPY_1d.csv", "data/universe.csv", "journal/data-2026-12-09T144754Z.json", "journal/trades-2026-12-09T144759Z.json"],
+  "checks": {
+    "engine_alive": {"result": "not_verified", "detail": "No read-only liveness probe is defined for this run. Only evidence is the 15:17Z risk run, which reports broker_api pass. The broker was not called (ops rule)."},
+    "data_freshness": {"result": "pass", "detail": "research/data.py re-run this hour: fetched [SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM, XLU], quarantined XLE (1 price jump beyond 10 sd with no split/dividend, first 2020-03-09; moved to data/quarantine/XLE_1d.csv), unavailable []. Latest SPY bar in data/raw/SPY_1d.csv is 2026-12-08 (available_at 2026-12-08T21:00:00Z). The 2026-12-09 bar is not due until 21:00Z, so data age is 0 bars, within max_data_age_bars=2. Crumb fetch was rate-limited (HTTP 429) and continued without crumb."},
+    "live_returns_vs_backtest": {"result": "not_verified", "detail": "No backtest predicted return range was read for this run. The 15:17Z risk file shows daily_return +0.096% (equity 100039.35 vs last_equity 99943.41) and drawdown +0.026% (equity above stored peak 100013.32), both inside limits (daily_loss_halt -2%, max_drawdown -15%)."},
+    "risk_limits_this_run": {"result": "pass", "detail": "journal/risk-2026-12-09T151758Z.json: 0 breaches, all 7 checks pass."},
+    "risk_limits_prior_run": {"result": "pass", "detail": "journal/risk-2026-12-08T201733Z.json: 0 breaches, all 7 checks pass."}
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {"created": false, "reason": "No check failed in this run, so the two-consecutive-failure rule is not met. engine_alive and live_returns_vs_backtest are not_verified, which is not a failure. Data is fresh (0 bars age, limit 2) and both risk runs had 0 breaches."},
+  "notes": "data/raw was absent and was populated by research/data.py, the only permitted writer. XLE was quarantined (second consecutive refresh: see journal/quarantine-2026-12-08T221407Z-XLE_1d.csv.json and journal/quarantine-2026-12-09T144754Z-XLE_1d.csv.json); agents must not read data/quarantine/. No files in risk/, signatures/, or .env were touched. No broker calls. KILL not created. Nothing committed or pushed."
+}
