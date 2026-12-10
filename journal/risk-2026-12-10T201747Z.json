@@ -1,0 +1,78 @@
+{
+  "ts": "2026-12-10T201747Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "journal/trades-2026-12-10T144804Z.json",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 99155.39,
+    "last_equity": 99959.4,
+    "peak": 100013.32,
+    "positions": [
+      {
+        "symbol": "SPY",
+        "qty": 41,
+        "market_value": 28910.74,
+        "unrealized_pl": -844.6
+      }
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {
+      "value": 0.3,
+      "observed": 0.29157,
+      "headroom": 0.00843,
+      "action_if_breached": "scale down"
+    },
+    "max_gross_exposure": {
+      "value": 1.0,
+      "observed": 0.29157,
+      "headroom": 0.70843,
+      "action_if_breached": "reject order"
+    },
+    "daily_loss_halt": {
+      "value": -0.02,
+      "observed": -0.008043,
+      "headroom": 0.011957,
+      "action_if_breached": "halt new orders"
+    },
+    "max_drawdown": {
+      "value": -0.15,
+      "observed": -0.008578,
+      "headroom": 0.141422,
+      "action_if_breached": "flatten, alert operator"
+    },
+    "max_data_age_bars": {
+      "value": 2,
+      "observed": 0,
+      "headroom": 2,
+      "action_if_breached": "block trading"
+    },
+    "kill_switch_file": {
+      "value": "KILL",
+      "observed": "absent",
+      "headroom": null,
+      "action_if_breached": "cancel all, stop"
+    }
+  },
+  "notes": {
+    "data_age_bars_source": "journal/trades-2026-12-10T144804Z.json data_age_bars=0 (data/raw not present; not independently verified; trades file is ~5h old)",
+    "strategy_weight": "single position SPY (BASELINE-SPY) treated as the strategy; weight = market_value/equity. Gross exposure uses the same position (account long_market_value 28910.74 equals positions market_value)",
+    "peak": "equity below stored peak 100013.32 (equity_peak.json ts 2026-12-10T14:48:04Z); equity_peak.json not modified",
+    "broker_api": "account HTTP 200, positions HTTP 200 (GET only)",
+    "daily_loss": "equity/last_equity - 1; last_equity is the prior-close value reported by Alpaca"
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "pass",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": []
+}

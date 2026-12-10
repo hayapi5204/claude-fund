@@ -1,0 +1,18 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-10T201821Z",
+  "as_of_date_utc": "2026-12-10",
+  "inputs": ["risk/limits.toml", "journal/risk-2026-12-10T201747Z.json", "journal/risk-2026-12-10T151737Z.json", "journal/ops-2026-12-10T151821Z.json", "data/raw/SPY_1d.csv", "data/universe.csv"],
+  "checks": {
+    "engine_alive": {"result": "not_verified", "detail": "No read-only liveness probe defined for this run. Only evidence is the 20:17Z risk run, which reports broker_api pass (GET account and positions HTTP 200). The broker was not called by ops (ops rule)."},
+    "data_freshness": {"result": "pass", "detail": "research/data.py run this session (data/raw was absent in this fresh clone) fetched SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM, XLU; quarantined XLE (1 price jump beyond 10 sd with no split/dividend, first 2020-03-09); unavailable []. Latest SPY bar in data/raw/SPY_1d.csv is 2026-12-09 with available_at 2026-12-09T21:00:00Z, which is the latest bar available at 20:18Z on 2026-12-10. Today's 2026-12-10 bar becomes available at 21:00Z, so it is not expected yet. Data age = 0 bars, within max_data_age_bars=2. Verified from the CSV."},
+    "live_returns_vs_backtest": {"result": "not_verified", "detail": "No backtest predicted return range was read for this run. The 20:17Z risk file shows daily_loss -0.804% (equity 99155.39 vs last_equity 99959.4) and drawdown -0.858% (equity vs stored peak 100013.32), both inside limits (-2% and -15%)."},
+    "risk_limits_this_run": {"result": "pass", "detail": "journal/risk-2026-12-10T201747Z.json: 0 breaches, all 7 checks pass."},
+    "risk_limits_prior_run": {"result": "pass", "detail": "journal/risk-2026-12-10T151737Z.json: 0 breaches, all 7 checks pass."}
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {"created": false, "reason": "No check failed in this run and none failed in the previous ops run (ops-2026-12-10T151821Z), so the two-consecutive-failure rule is not met. engine_alive and live_returns_vs_backtest are not_verified, which is not a failure."},
+  "notes": "pip install of numpy, pandas, scipy, yfinance run; research/data.py run (only writer of data/raw). data/quarantine/ was not read. The 20:17Z risk file's data_age_bars_source cites the trades file; this run independently verified data age from data/raw/SPY_1d.csv. No files in risk/, signatures/, or .env were touched. No broker calls. KILL not created. Nothing committed or pushed."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "quarantine-XLE_1d.csv",
+  "author": "data-pipeline",
+  "inputs": [
+    "data/raw/XLE_1d.csv"
+  ],
+  "verdict": "QUARANTINED",
+  "problems": [
+    "1 price jumps beyond 10 sd with no split/dividend, first 2020-03-09"
+  ],
+  "ts": "2026-12-10T20:18:18Z"
+}
