@@ -1,0 +1,22 @@
+{
+  "id": "data-refresh",
+  "author": "data-pipeline",
+  "fetched": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "TLT",
+    "IEF",
+    "GLD",
+    "EFA",
+    "EEM",
+    "XLU"
+  ],
+  "quarantined": {
+    "XLE": [
+      "1 price jumps beyond 10 sd with no split/dividend, first 2020-03-09"
+    ]
+  },
+  "unavailable": [],
+  "ts": "2026-12-10T15:18:13Z"
+}

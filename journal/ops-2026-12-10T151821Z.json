@@ -1,0 +1,18 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-10T151821Z",
+  "as_of_date_utc": "2026-12-10",
+  "inputs": ["risk/limits.toml", "journal/risk-2026-12-10T151737Z.json", "journal/risk-2026-12-09T201735Z.json", "journal/ops-2026-12-09T201735Z.json", "data/raw/SPY_1d.csv", "data/universe.csv", "journal/data-2026-12-10T151813Z.json", "journal/quarantine-2026-12-10T151812Z-XLE_1d.csv.json"],
+  "checks": {
+    "engine_alive": {"result": "not_verified", "detail": "No read-only liveness probe defined for this run. Only evidence is the 15:17Z risk run, which reports broker_api pass (GET account and positions HTTP 200). The broker was not called by ops (ops rule)."},
+    "data_freshness": {"result": "pass", "detail": "research/data.py (run this session) fetched SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM, XLU; quarantined XLE; unavailable []. Latest SPY bar in data/raw/SPY_1d.csv is 2026-12-09 (available_at 2026-12-09T21:00:00Z). Today's 2026-12-10 bar is not available until 21:00Z, so the series is 1 bar behind at 15:18Z, within max_data_age_bars=2. Independently verified from the CSV, unlike the 0 carried in the trades file."},
+    "live_returns_vs_backtest": {"result": "not_verified", "detail": "No backtest predicted return range was read for this run. The 15:17Z risk file shows daily_loss -0.316% (equity 99643.29 vs last_equity 99959.4) and drawdown -0.37% (equity vs stored peak 100013.32), both inside limits (-2% and -15%)."},
+    "risk_limits_this_run": {"result": "pass", "detail": "journal/risk-2026-12-10T151737Z.json: 0 breaches, all 7 checks pass."},
+    "risk_limits_prior_run": {"result": "pass", "detail": "journal/risk-2026-12-09T201735Z.json: 0 breaches, all 7 checks pass."}
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {"created": false, "reason": "No check failed in this run, so the two-consecutive-failure rule is not met. engine_alive and live_returns_vs_backtest are not_verified, which is not a failure. Data is 1 bar behind (limit 2) and both risk runs had 0 breaches."},
+  "notes": "research/data.py run after pip install of numpy, pandas, scipy, yfinance; fetched 9 symbols, quarantined XLE at 2026-12-10T15:18:12Z (journal/quarantine-2026-12-10T151812Z-XLE_1d.csv.json). data/quarantine/ was not read. data/raw was written only by research/data.py. No files in risk/, signatures/, or .env were touched. No broker calls. KILL not created. Nothing committed or pushed."
+}
