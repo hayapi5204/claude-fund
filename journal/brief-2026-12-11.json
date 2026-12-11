@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-11",
+  "ideas_tested": 1,
+  "approved": 0,
+  "top_reject": "costs_x2 (1)",
+  "live": {
+    "strategies": 0,
+    "pnl_day": "+0.03%",
+    "equity": 99118.25,
+    "since_start": "-0.88%"
+  },
+  "breaches": 0,
+  "data_age_bars": 0,
+  "quarantined": [
+    "quarantine-2026-12-08T221407Z-XLE_1d.csv.json",
+    "quarantine-2026-12-10T201818Z-XLE_1d.csv.json",
+    "quarantine-2026-12-09T201831Z-XLE_1d.csv.json",
+    "quarantine-2026-12-10T151812Z-XLE_1d.csv.json",
+    "quarantine-2026-12-10T221351Z-XLE_1d.csv.json",
+    "quarantine-2026-12-09T221357Z-XLE_1d.csv.json",
+    "quarantine-2026-12-10T144757Z-XLE_1d.csv.json",
+    "quarantine-2026-12-11T144906Z-XLE_1d.csv.json",
+    "quarantine-2026-12-09T144754Z-XLE_1d.csv.json"
+  ],
+  "awaiting_signature": []
+}
