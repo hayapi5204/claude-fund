@@ -1,0 +1,24 @@
+{
+  "id": "research-2026-12-12",
+  "author": "alpha-researcher",
+  "ts": "2026-12-12T22:45:00Z",
+  "note": "Screen-only log. No hypothesis was written or backtested, so this file carries no sr_daily and does not change N (stays 10).",
+  "hypotheses_written": 0,
+  "reason": "With 10 trials logged, trial 11 needs annual Sharpe of about 0.73 for DSR and 0.656 for significance (journal/H-20261211-02.json validator_notes). No screened idea had a credible path there.",
+  "best_unwritten_candidate": {
+    "symbol": "TLT",
+    "signal_family": "trend",
+    "rule": "Each Wednesday close, +1 if close > last close on or before 28 calendar days earlier, else 0; state carries between Wednesdays.",
+    "researcher_estimate": "net Sharpe 0.25-0.35, about 1 in 60-80 to pass all gates; round trips may fall near 100",
+    "reference": "Sihvonen (2024), Yield curve momentum, Review of Finance 28(3)"
+  },
+  "screened_out": [
+    "Treasury auction cycle (Lou, Yan & Zhang 2013): gap below 2x cost, auction dates not in data/",
+    "High-volume return reversal (Campbell, Grossman & Wang 1993): next-day effect lost to next-open fill; weekly version is a refinement of H-20261211-02",
+    "Mid-month payday effect: edge below round-trip cost",
+    "EEM trend: evidence is cross-country portfolio; fourth trend symbol",
+    "GLD next-day reversal / weekly momentum: not significant or cross-sectional; GLD trend already tested (H-20261209-01)",
+    "Bond momentum long/short: short side earns about nothing"
+  ],
+  "data_gaps": ["multi-symbol signals", "event calendar (FOMC, CPI, payrolls, auctions, holidays)", "cash rate for excess Sharpe", "buy-and-hold baseline per symbol"]
+}
