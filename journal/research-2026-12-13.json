@@ -1,0 +1,70 @@
+{
+  "id": "research-2026-12-13",
+  "author": "alpha-researcher",
+  "ts": "2026-12-13T22:45:00Z",
+  "ts_note": "Approximate. Written after journal/data-2026-12-13T221352Z.json.",
+  "note": "Screen-only log. No hypothesis was written or backtested, so this file carries no sr_daily, gates or verdict key and does not change N (stays 10). research/gates.py journal_trials() counts only files with sr_daily, and research/brief.py counts only files with gates.",
+  "hypotheses_written": 0,
+  "reason": "Trial 11 needs a net annual Sharpe of about 0.73 for DSR >= 0.95 (journal/H-20261211-02.json validator_notes) and 0.656 for t > 3 over about 20.9 years. It must also make at least 100 round trips at 20 bps each (40 bps at 2x), using one symbol's bars and next-open fills. The best result in ten trials is 0.6387 for buy-and-hold SPY with zero trades (journal/BH-SPY.json). The best timing rule reached 0.6032 (journal/H-20261208-02.json), and the journal mean is about 0.37. No new idea screened tonight has an expected Sharpe near 0.73, even at its full published size. Every idea with a plausible path is a re-test of a journal entry: the same idea on another symbol, or another window or estimator of a rejected rule. Writing one would add to N and raise the hurdle for every later trial, for a pass chance the researcher puts under 1 in 50.",
+  "hurdle_arithmetic": {
+    "method": "Researcher's hand calculation with the formulas in research/backtest.py (deflated_sharpe) and research/gates.py (run_gates), normal approximation, about 5,267 daily returns. Not run.",
+    "inputs": "sr_daily of the 10 logged trials: journal/BH-SPY.json 0.04024, journal/H-20261208-01.json 0.03326, journal/H-20261208-02.json 0.03799, journal/H-20261208-03.json 0.01770, journal/H-20261208-04.json 0.01498, journal/H-20261209-01.json 0.02838, journal/H-20261209-02.json 0.01433, journal/H-20261210-01.json -0.00414, journal/H-20261211-01.json 0.02047, journal/H-20261211-02.json 0.03122. Mean 0.02344, cross-trial sd 0.01347 (ddof=1).",
+    "result": "At N = 11 the expected-max factor is about 1.62. Including the new trial's own Sharpe in the variance, DSR >= 0.95 needs a per-day Sharpe of about 0.0462, i.e. an annual Sharpe of about 0.73 (about 0.74 with fat tails and negative skew). This agrees with the validator's 0.73 in journal/H-20261211-02.json. Gate 6 needs 3 / sqrt(20.9) = 0.656.",
+    "what_a_wasted_trial_costs": "At N = 12 the expected-max factor rises from about 1.62 to about 1.66, about +2.6%. A trial far below the journal mean also widens the cross-trial spread, as journal/H-20261210-01.json validator_notes.trial_budget_effect showed when the hurdle rose from 0.62 to 0.75."
+  },
+  "duplicate_check": "All ten tested ideas were read in full (journal/BH-SPY.json, journal/H-20261208-01.json to journal/H-20261211-02.json), along with the screened-out lists in journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json and journal/H-20261211-02.json (run_notes) and journal/research-2026-12-12.json. Every idea below is either new to the screen lists or re-screened with new information, and none was proposed.",
+  "best_unwritten_candidate": {
+    "symbol": "TLT",
+    "signal_family": "trend",
+    "rule": "Unchanged from journal/research-2026-12-12.json: each Wednesday close, +1 if close > the last close on or before 28 calendar days earlier, else 0; the state carries between Wednesdays.",
+    "researcher_estimate": "Net Sharpe 0.25-0.35, about 1 in 60-80 to pass all gates. Unchanged: tonight's search found no single-market Treasury figures that raise it. The one new source read (EDHEC summary of Martellini, Rebonato and Maeso 2022) reports time-series momentum in US Treasuries as significant only for some look-back and holding periods, with no numbers, and finds duration-adjusted reversal stronger over a wider range of periods. If anything that lowers the prior.",
+    "reference": "Sihvonen (2024), Yield curve momentum, Review of Finance 28(3); Martellini, Rebonato and Maeso (2022), Journal of Fixed Income 31(3)"
+  },
+  "screened_out": [
+    "Volatility switch (the H-20261208-01 rule) on TLT, IEF or GLD. Same idea on another symbol, so a re-test of journal/H-20261208-01.json. Moreira and Muir (2017) give evidence for equity factors only, and tonight's search found no published single-asset support for bonds or gold.",
+    "Scheduled macro-announcement premium (Savor and Wilson 2013, researcher's recollection) on SPY, using employment-report Fridays computed from the date. The 08:30 ET release lands in the overnight gap before the next-open fill (research/backtest.py), so a one-session hold misses it, and a two-session hold adds a full session of noise. About 12 round trips a year is 2.4%/yr at 1x, the cost arithmetic that rejected journal/H-20261208-04.json and journal/H-20261209-02.json. The release dates are not in data/, and a calendar formula is wrong in shutdown-delayed months. FOMC dates cannot be computed from bar dates at all.",
+    "Leveraged-ETF and end-of-day rebalancing flows (Cheng and Madhavan 2009, researcher's recollection): the effect sits in the last half hour and the next morning, which daily bars with next-open fills cannot reach.",
+    "Country-ETF overreaction to US-hours moves on EFA or EEM (Levy and Lieberman 2013, researcher's recollection): it needs SPY's return as an input (multi-symbol), and the reversal arrives when the home markets next open, in the overnight gap the harness skips (same reason as the gap entry in journal/H-20261211-01.json run_notes).",
+    "Signals from the overnight/intraday split (Lou, Polk and Skouras 2019, researcher's recollection): one symbol's own open and close can build the signal, but research/backtest.py earns open-to-open, so the leg the literature predicts (the next overnight) cannot be held on its own.",
+    "Russell reconstitution on IWM, the S&P quarterly rebalance and triple witching: one to four events a year, at most about 84 round trips in the sample, so gate 2 fails by construction (same arithmetic as the quarterly entry in journal/H-20261211-01.json run_notes).",
+    "Weekly reversal (the H-20261211-02 rule) on QQQ, IWM, EFA or EEM, or a size-threshold or other-weekday version on SPY. The rule had 0.6731 before costs and 0.4955 net (journal/H-20261211-02.json validator_notes). Any variant would be chosen after seeing that result, which is tuning on test data and a re-test.",
+    "Slower moving-average or volatility rules on QQQ or SPY, and rules that hold QQQ or SPY almost all the time with brief exits. Not proposed, for the reasons in journal/H-20261211-01.json run_notes.not_proposed_on_purpose and journal/H-20261209-01.json run_notes: they are re-tests or would pass mainly on the asset's own return, since the gates have no benchmark. Whether the fund wants such strategies is the operator's decision.",
+    "Duration-adjusted Treasury reversal (Martellini, Rebonato and Maeso 2022): the summary describes a cross-sectional strategy across maturities. It needs several bond symbols at once, which the harness cannot pass to signal()."
+  ],
+  "data_gaps": [
+    "Multi-symbol signals: stock minus bond, country ETF against SPY, Treasury maturities against each other (journal/H-20261210-01.json run_notes.data_gap).",
+    "An event calendar in data/ written by research/data.py: FOMC, CPI, payrolls, auctions, exchange holidays.",
+    "A cash rate for excess Sharpe, and yields or unadjusted prices for true carry.",
+    "A buy-and-hold baseline per symbol, so long/flat results can be read against the asset's own return.",
+    "Close-to-close or close-to-open fills: several published effects live in the first night after the signal, which next-open fills skip."
+  ],
+  "references": [
+    "Moreira, A. and Muir, T. (2017). Volatility-Managed Portfolios. Journal of Finance. https://www.nber.org/papers/w22208.pdf (search result only, not re-read tonight).",
+    "Martellini, L., Rebonato, R. and Maeso, J.-M. (2022). Cross-sectional and time-series momentum in the US sovereign bond market. Journal of Fixed Income 31(3). Summary read at https://climateinstitute.edhec.edu/publications/cross-sectional-and-time-series-momentum-us-sovereign-bond-market",
+    "Sihvonen, M. (2024). Yield Curve Momentum. Review of Finance 28(3) (as cited in journal/research-2026-12-12.json; the VoxEU column was not retrievable tonight).",
+    "Researcher's recollection only, not re-read tonight: Savor, P. and Wilson, M. (2013), Journal of Financial and Quantitative Analysis 48(2); Cheng, M. and Madhavan, A. (2009), Journal of Investment Management 7(4); Levy, A. and Lieberman, O. (2013), Journal of Banking & Finance 37(5); Lou, D., Polk, C. and Skouras, S. (2019), Journal of Financial Economics 134(1)."
+  ],
+  "repo_sources": [
+    "CLAUDE.md",
+    ".claude/skills/backtest-gates/SKILL.md",
+    "research/backtest.py",
+    "research/gates.py",
+    "research/run_gates.py",
+    "research/brief.py",
+    "data/universe.csv",
+    "journal/BH-SPY.json",
+    "journal/H-20261208-01.json",
+    "journal/H-20261208-02.json",
+    "journal/H-20261208-03.json",
+    "journal/H-20261208-04.json",
+    "journal/H-20261209-01.json",
+    "journal/H-20261209-02.json",
+    "journal/H-20261210-01.json",
+    "journal/H-20261211-01.json",
+    "journal/H-20261211-02.json",
+    "journal/research-2026-12-12.json",
+    "journal/brief-2026-12-11.json",
+    "journal/data-2026-12-13T221352Z.json",
+    "journal/quarantine-2026-12-13T221352Z-XLE_1d.csv.json (XLE quarantined again today; nothing in data/quarantine/ was read)"
+  ]
+}
