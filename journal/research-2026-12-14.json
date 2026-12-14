@@ -1,0 +1,10 @@
+{
+  "id": "research-2026-12-14",
+  "author": "nightly-routine",
+  "ts": "2026-12-14T22:20:00Z",
+  "note": "Run log only. No hypothesis was written or backtested, so this file carries no sr_daily, gates or verdict key and does not change N (stays 10).",
+  "hypotheses_written": 0,
+  "reason": "The alpha-researcher subagent stopped before writing anything: its model (fable, per .claude/agents/alpha-researcher.md) returned a usage-limit error that resets 2027-01-01 00:00 UTC. The validator seat uses the same model (.claude/agents/validator.md). No hypothesis was written by another seat in its place.",
+  "data_run": "journal/data-2026-12-14T221347Z.json (9 symbols refreshed; XLE quarantined again, journal/quarantine-2026-12-14T221347Z-XLE_1d.csv.json)",
+  "carry_forward": "Best unwritten candidate is unchanged from journal/research-2026-12-13.json (TLT weekly trend, researcher pass estimate about 1 in 60-80)."
+}
