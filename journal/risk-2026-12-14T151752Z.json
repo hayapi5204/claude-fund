@@ -1,0 +1,47 @@
+{
+  "ts": "2026-12-14T151752Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "journal/trades-2026-12-14T144910Z.json",
+    "journal/data-2026-12-14T144905Z.json",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 99365.2,
+    "last_equity": 99163.6,
+    "peak": 100013.32,
+    "positions": [
+      {"symbol": "SPY", "qty": 42, "market_value": 29825.46, "unrealized_pl": -633.1}
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {"value": 0.3, "observed": 0.30016, "headroom": -0.00016, "action_if_breached": "scale down"},
+    "max_gross_exposure": {"value": 1.0, "observed": 0.30016, "headroom": 0.69984, "action_if_breached": "reject order"},
+    "daily_loss_halt": {"value": -0.02, "observed": 0.002033, "headroom": 0.022033, "action_if_breached": "halt new orders"},
+    "max_drawdown": {"value": -0.15, "observed": -0.00648, "headroom": 0.14352, "action_if_breached": "flatten, alert operator"},
+    "max_data_age_bars": {"value": 2, "observed": 0, "headroom": 2, "action_if_breached": "block trading"},
+    "kill_switch_file": {"value": "KILL", "observed": "absent", "headroom": null, "action_if_breached": "cancel all, stop"}
+  },
+  "notes": {
+    "data_age_bars_source": "journal/trades-2026-12-14T144910Z.json data_age_bars=0 (latest trades evidence, ~30 min old at write time; data/raw not independently verified). Latest data file journal/data-2026-12-14T144905Z.json: fetched 9 symbols incl. SPY, XLE quarantined (price jumps), not used by the SPY strategy.",
+    "strategy_weight": "BREACH: single position SPY (BASELINE-SPY) treated as the strategy; weight = positions market_value/equity = 29825.46/99365.2 = 0.300160, over the 0.30 cap by 0.000160 (about 15.90 USD of notional over 0.30*equity). Limits.toml defines the action as scale down. The trades file at 14:49:10Z set target weight 0.3 (target_notional 29824.11) with no orders; SPY drift since then pushed the weight over. This role does not place orders; operator/trader to act.",
+    "gross_exposure": "Uses the same position. Account long_market_value is 29823.78 (0.300143 of equity), slightly different from positions market_value 29825.46 (quote timing between the two GETs); both exceed 0.30 for weight, both far below 1.00 for gross.",
+    "peak": "equity below stored peak 100013.32 (equity_peak.json ts 2026-12-14T14:49:10Z); drawdown uses max(stored peak, equity); equity_peak.json not modified",
+    "broker_api": "account HTTP 200, positions HTTP 200 (GET only)",
+    "daily_loss": "equity/last_equity - 1; last_equity is the prior-close value reported by Alpaca"
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "FAIL",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": [
+    {"limit": "max_strategy_weight", "value": 0.3, "observed": 0.30016, "excess": 0.00016, "excess_notional_usd": 15.9, "action_if_breached": "scale down"}
+  ]
+}
