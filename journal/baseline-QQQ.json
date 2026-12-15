@@ -1,0 +1,18 @@
+{
+  "id": "baseline-QQQ",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/QQQ_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.7459,
+  "annual_sharpe_excess_cash": 0.667,
+  "t": 3.4109,
+  "total_return": 17.1456,
+  "max_drawdown": -0.5228,
+  "held_out_sharpe": 0.6848,
+  "ts": "2026-12-15T09:05:34Z"
+}

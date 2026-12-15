@@ -45,7 +45,30 @@ def journal_trials(journal_dir):
     return len(srs), srs
 
 
-def run_gates(strategy, bars, journal_dir):
+def load_cash_rate(root=None):
+    """Per-session cash return from data/raw/RATE_IRX_1d.csv, or None."""
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    p = os.path.join(root, "data", "raw", "RATE_IRX_1d.csv")
+    if not os.path.exists(p):
+        return None
+    r = pd.read_csv(p, index_col=0, parse_dates=True)["daily"]
+    r.index = r.index.normalize()
+    return r
+
+
+def excess_sharpe(daily, cash):
+    """Annual Sharpe of the return above cash. Reported only: the gates of
+    Table IV still use the plain Sharpe, so verdicts stay comparable."""
+    if cash is None or not len(daily):
+        return None
+    idx = pd.DatetimeIndex(daily.index).normalize()
+    c = cash.reindex(idx, method="ffill").fillna(0).values
+    return round(ann_sharpe(pd.Series(daily.values - c)), 4)
+
+
+def run_gates(strategy, bars, journal_dir, cash_rate="auto"):
+    if isinstance(cash_rate, str):
+        cash_rate = load_cash_rate()
     sig = strategy(bars)
     daily = backtest(bars, sig, FEE, SLIP)
     years = len(daily) / 252
@@ -66,6 +89,7 @@ def run_gates(strategy, bars, journal_dir):
     wins = sum(1 for w in windows if (1 + w).prod() > 1)
     t = sr * np.sqrt(years)
     rt = round_trips(sig)
+    sr_cash = excess_sharpe(daily, cash_rate)
 
     g = [
         ("no_lookahead", lookahead_ok(strategy, bars), "shift test"),
@@ -86,6 +110,7 @@ def run_gates(strategy, bars, journal_dir):
     failed = next((x["gate"] for x in gates if x["result"] == "FAIL"), None)
     return {
         "annual_sharpe": round(sr, 4), "years": round(years, 2),
+        "annual_sharpe_excess_cash": sr_cash,
         "sr_daily": sr_daily, "n_trials_to_date": n,
         "gates": gates,
         "verdict": "APPROVE" if failed is None else "REJECT",

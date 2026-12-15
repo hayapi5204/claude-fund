@@ -1,0 +1,18 @@
+{
+  "id": "baseline-GLD",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/GLD_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.5778,
+  "annual_sharpe_excess_cash": 0.4838,
+  "t": 2.6422,
+  "total_return": 5.3968,
+  "max_drawdown": -0.4532,
+  "held_out_sharpe": 0.6251,
+  "ts": "2026-12-15T09:05:34Z"
+}

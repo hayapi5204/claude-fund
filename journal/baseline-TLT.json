@@ -1,0 +1,18 @@
+{
+  "id": "baseline-TLT",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/TLT_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.2623,
+  "annual_sharpe_excess_cash": 0.1404,
+  "t": 1.1992,
+  "total_return": 0.7599,
+  "max_drawdown": -0.5019,
+  "held_out_sharpe": -0.4702,
+  "ts": "2026-12-15T09:05:34Z"
+}

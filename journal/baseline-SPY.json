@@ -1,0 +1,18 @@
+{
+  "id": "baseline-SPY",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/SPY_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.632,
+  "annual_sharpe_excess_cash": 0.5397,
+  "t": 2.89,
+  "total_return": 7.1345,
+  "max_drawdown": -0.5542,
+  "held_out_sharpe": 0.8284,
+  "ts": "2026-12-15T09:05:34Z"
+}
