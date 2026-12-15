@@ -1,0 +1,93 @@
+{
+  "id": "H-20261215-01",
+  "author": "validator",
+  "inputs": [
+    "data/raw/TLT_1d.csv",
+    "strategies/H-20261215-01.py"
+  ],
+  "annual_sharpe": 0.1039,
+  "years": 20.91,
+  "sr_daily": 0.006542759073601867,
+  "n_trials_to_date": 11,
+  "gates": [
+    {
+      "gate": "no_lookahead",
+      "value": true,
+      "rule": "shift test",
+      "result": "PASS"
+    },
+    {
+      "gate": "sample_size",
+      "value": 125,
+      "rule": ">= 100 round trips",
+      "result": "PASS"
+    },
+    {
+      "gate": "costs_x2",
+      "value": -0.1293,
+      "rule": "> 0 total return",
+      "result": "FAIL"
+    },
+    {
+      "gate": "unseen_data",
+      "value": -0.6757,
+      "rule": "Sharpe >= 0.5 on last 30%",
+      "result": "FAIL"
+    },
+    {
+      "gate": "walk_forward",
+      "value": 4,
+      "rule": "profitable in >= 5 of 6",
+      "result": "FAIL"
+    },
+    {
+      "gate": "significance",
+      "value": 0.4749,
+      "rule": "t > 3.0",
+      "result": "FAIL"
+    },
+    {
+      "gate": "selection_bias",
+      "value": 0.126,
+      "rule": "DSR >= 0.95",
+      "result": "FAIL"
+    }
+  ],
+  "verdict": "REJECT",
+  "failed_gate": "costs_x2",
+  "ts": "2026-12-15T09:03:45Z",
+  "hypothesis": {
+    "id": "H-20261215-01",
+    "author": "alpha-researcher",
+    "ts": "2026-12-15T09:10:00Z",
+    "ts_note": "Rule specified by the alpha-researcher screen of 2026-12-12 (journal/research-2026-12-12.json, best_unwritten_candidate); written to file on the operator's instruction to spend one trial on it.",
+    "status": "hypothesis",
+    "idea": "Hold TLT only while its 4-week return, sampled each Wednesday close, is positive, because Treasury yields keep drifting in the direction of the last month's move after policy-rate changes.",
+    "signal_family": "trend",
+    "family_note": "First bond trend rule in the journal. One signal, not a blend. Weekly sampling is part of the rule to keep turnover low; no daily or IEF variant is to be tested alongside it.",
+    "symbol": "TLT",
+    "rule": "Inputs: bars['close'] and bar dates only. d = date part of the bar's UTC index. Decision bars are bars with d.weekday() == 2 (Wednesday). On a decision bar: base = close of the most recent bar dated on or before d - 28 calendar days (undefined if none); r4 = close_d / base - 1. State starts at 0. On a decision bar, state = +1 if base is defined and r4 > 0 (strict), else 0. On other bars state carries. signal_t = state_t. Long/flat only. No threshold, stop, filter or scaling. Decided at the close; research/backtest.py fills at the next open.",
+    "parameters": {
+      "lookback_calendar_days": 28,
+      "sampling": "Wednesday close",
+      "comparison": "r4 > 0 strict",
+      "direction": "long/flat (+1 / 0)"
+    },
+    "prior_round_trips_estimate": "93-124 (researcher estimate, journal/research-2026-12-12.json). Below 100 fails gate 2; do not re-tune.",
+    "researcher_prior": "Net annual Sharpe about 0.25-0.35; roughly 1 in 60-80 to pass all seven gates. Trial 11 needs about 0.73 for DSR (journal/H-20261211-02.json validator_notes).",
+    "why_it_should_work": "Sihvonen (2024, Review of Finance 28(3), 'Yield curve momentum') finds only the 1-month lookback predicts Treasury returns; for the 10-year, Sharpe 0.64 after an up month and -0.12 after a down month over 1971-2019 (external, not verified against data/). Brooks, Katz and Lustig (NBER w25127) document post-FOMC drift in long yields.",
+    "how_it_could_fail": "(1) Sihvonen reports the effect falls clearly after the financial crisis, which is most of the 2006-2026 sample. (2) Round trips may fall short of 100 (gate 2). (3) The held-out last 30% (from about 2020) includes a deep bond bear market (general knowledge, not from data/), risking gate 4. (4) Next-open fills and 20 bps per round trip.",
+    "universe": "Single symbol: TLT (data/universe.csv row 'TLT,2002-07-30,,ETF', not delisted). XLE quarantined and unused.",
+    "data_needed": "data/raw/TLT_1d.csv only (adjusted daily bars, journal/data-2026-12-15 refresh or the latest data-*.json).",
+    "references": [
+      "Sihvonen, M. (2024). Yield Curve Momentum. Review of Finance 28(3).",
+      "Brooks, J., Katz, M. and Lustig, H. (2018). Post-FOMC Announcement Drift in U.S. Bond Markets. NBER w25127."
+    ],
+    "repo_sources": [
+      "journal/research-2026-12-12.json",
+      "journal/research-2026-12-13.json",
+      "journal/H-20261211-02.json",
+      "data/universe.csv"
+    ]
+  }
+}
