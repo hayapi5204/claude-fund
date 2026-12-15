@@ -1,0 +1,18 @@
+{
+  "id": "baseline-IWM",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/IWM_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.4418,
+  "annual_sharpe_excess_cash": 0.3715,
+  "t": 2.0202,
+  "total_return": 4.1114,
+  "max_drawdown": -0.5826,
+  "held_out_sharpe": 0.5314,
+  "ts": "2026-12-15T09:05:34Z"
+}

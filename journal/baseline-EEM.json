@@ -1,0 +1,18 @@
+{
+  "id": "baseline-EEM",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/EEM_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.3223,
+  "annual_sharpe_excess_cash": 0.2547,
+  "t": 1.474,
+  "total_return": 1.8192,
+  "max_drawdown": -0.6418,
+  "held_out_sharpe": 0.386,
+  "ts": "2026-12-15T09:05:34Z"
+}

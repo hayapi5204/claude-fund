@@ -1,0 +1,18 @@
+{
+  "id": "baseline-IEF",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/IEF_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.5007,
+  "annual_sharpe_excess_cash": 0.2409,
+  "t": 2.2896,
+  "total_return": 0.9087,
+  "max_drawdown": -0.2366,
+  "held_out_sharpe": -0.2189,
+  "ts": "2026-12-15T09:05:34Z"
+}
