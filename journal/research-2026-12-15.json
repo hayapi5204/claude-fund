@@ -1,0 +1,64 @@
+{
+  "id": "research-2026-12-15",
+  "author": "alpha-researcher",
+  "ts": "2026-12-15T22:30:00Z",
+  "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-15T221400Z.json (ts 2026-12-15T22:14:00Z).",
+  "note": "Screen-only log. No hypothesis was written: journal/H-20261215-02.json to journal/H-20261215-06.json were not created, and N stays 11. This file has no sr_daily, gates or verdict key, so research/gates.py journal_trials() does not count it as a trial and research/brief.py does not count it as tested.",
+  "hypotheses_written": 0,
+  "reason": "The orchestrator allowed up to five hypotheses and asked only for ideas with a real chance. With 11 trials logged, trial 12 needs a net annual Sharpe of about 0.76 for DSR >= 0.95 (see hurdle_arithmetic) and 0.656 for t > 3. It must also use one symbol's bars and dates, fill at the next open, pay 20 bps per round trip and make at least 100 round trips. That hurdle is above the buy-and-hold Sharpe of every symbol with a baseline in journal/: SPY 0.6387 (journal/BH-SPY.json); SPY 0.6304 and EFA 0.3555 with the harness's own fills (journal/H-20261211-02.json and journal/H-20261211-01.json validator_notes). So a long/flat rule must beat simply holding its asset by a wide margin. The best timing result so far is 0.6731 before costs and 0.4955 after (journal/H-20261211-02.json validator_notes). Every idea screened tonight falls into at least one of these groups: a re-test of a journal entry; not computable from one symbol's bars and dates; fails gate 2 by construction; or well short of 0.76 even at its full published size. The researcher puts the pass chance of the best of them below 1 in 50. A low result would also raise the hurdle for every later trial, as journal/H-20261215-01.json (sr_daily 0.00654) has just done.",
+  "hurdle_arithmetic": {
+    "method": "Researcher's hand calculation with deflated_sharpe in research/backtest.py and run_gates in research/gates.py. Normal approximation, about 5,268 daily returns. Not run.",
+    "inputs": "sr_daily of the 11 logged trials: journal/BH-SPY.json 0.04024, journal/H-20261208-01.json 0.03326, journal/H-20261208-02.json 0.03799, journal/H-20261208-03.json 0.01770, journal/H-20261208-04.json 0.01498, journal/H-20261209-01.json 0.02838, journal/H-20261209-02.json 0.01433, journal/H-20261210-01.json -0.00414, journal/H-20261211-01.json 0.02047, journal/H-20261211-02.json 0.03122, journal/H-20261215-01.json 0.00654. Mean 0.02191. Cross-trial sd 0.01375 (ddof=1), up from 0.01347 at N = 10 (journal/research-2026-12-13.json hurdle_arithmetic).",
+    "result": "At N = 12 the expected-max factor is about 1.665. With the new trial's own Sharpe included in the variance, DSR >= 0.95 needs a per-day Sharpe of about 0.0478, which is an annual Sharpe of about 0.76 (about 0.77 allowing for the fat tails and negative skew of daily equity returns). Gate 6 needs 3 / sqrt(20.91) = 0.656 (years from journal/H-20261215-01.json). Gate 7 is now the binding gate. Before H-20261215-01 its hurdle was about 0.73 (journal/H-20261211-02.json validator_notes).",
+    "event_rule_arithmetic": "For a calendar rule with k events a year, each held h sessions, gross edge e per event and daily volatility s, the net annual Sharpe is about sqrt(k) * (e - 0.002) / (s * sqrt(h)), at 20 bps per round trip (research/gates.py). With k = 12, h = 4 and s about 1.2% (SPY, researcher's estimate), 0.76 needs e of about 0.73% per event. With k = 12, h = 5 and s about 0.9% (TLT, researcher's estimate), it needs about 0.64%. With k = 9 and h = 1 to 2 (pre-holiday), it needs about 0.5% to 0.6%. The tested calendar rules earned about 0.35% gross per event (journal/H-20261208-04.json, arithmetic in journal/H-20261209-02.json) and 0.315% (journal/H-20261209-02.json validator_notes)."
+  },
+  "duplicate_check": "All 11 tested entries were read in full: journal/BH-SPY.json, journal/H-20261208-01.json to journal/H-20261211-02.json, and journal/H-20261215-01.json. So were the screened-out lists in journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json and journal/H-20261211-02.json (run_notes) and the logs journal/research-2026-12-12.json to journal/research-2026-12-14.json. Every entry below is either new to those lists or re-screened with new information.",
+  "best_unwritten_candidate": "None. The candidate carried forward from journal/research-2026-12-12.json (TLT weekly 4-week trend) has been tested and rejected (journal/H-20261215-01.json: annual Sharpe 0.1039, unseen-data Sharpe -0.6757). No idea screened tonight is recommended for a trial.",
+  "screened_out": [
+    "Turn of the month on GLD (event). GLD is the one usable asset with no calendar trial. The only source found tonight (Incrementum, In Gold We Trust nugget, GLD 11/2004 to 12/2023) gives no GLD magnitudes, reports the Day -3 and Day 3 averages as negative, and runs no significance tests. A monthly rule needs about 0.65% to 0.75% gross per event to reach 0.76 (hurdle_arithmetic.event_rule_arithmetic), and nothing suggests gold's turn of the month is anywhere near that large.",
+    "Monthly seasonality and the Halloween effect on GLD (event). From the same source: avoiding March to June returned 327.1% against 336.5% for buy-and-hold (12/2004 to 11/2023), and holding only November to April returned 263.9% against 324.7%. Neither beats holding, and both make one or two round trips a year, so they fail gate 2 (the Halloween entry in journal/H-20261211-01.json run_notes).",
+    "Avoiding Mondays in GLD (event). From the same source: Monday average -0.01%, Friday 0.11%. A weekly exit and re-entry makes 52 round trips a year, about 10%/yr at 1x costs (10 bps per unit of turnover, research/gates.py), to avoid a Monday drag of about 0.5%/yr.",
+    "Treasury auction cycle on TLT or IEF (Lou, Yan and Zhang 2013), re-screened. Still out. Treasury sets the auction dates by announcement, so they cannot be computed from a bar's date, and the rule would need data that is not in data/ (journal/research-2026-12-12.json).",
+    "Long TLT after a negative 4-week return (mean reversion). This is the long/flat complement of H-20261215-01: between them the two rules hold TLT on every day, so their gross returns add up to buy-and-hold TLT. Proposing it after seeing H-20261215-01 fail (unseen-data Sharpe -0.6757, journal/H-20261215-01.json) would be selection on test data. Researcher estimate 0.1 to 0.3.",
+    "Hold SPY or IWM for a fixed number of sessions after a close-to-close fall of 2% or more (mean reversion). This is a thresholded form of the daily reversal in Baltussen, van Bekkum and Da (2019), whose daily evidence is stronger than the weekly evidence behind H-20261211-02 (journal/H-20261211-02.json hypothesis.why_it_should_work). Four problems: it is a close variant of H-20261208-03 and H-20261211-02; it would be chosen after seeing H-20261211-02's result; it buys into crash clusters (H-20261211-02's worst trade lost 21.45%, entered 2008-10-02, journal/H-20261211-02.json validator_notes); and both the threshold and the hold length would be free parameters with no published value. Researcher estimate 0.3 to 0.4.",
+    "Pre-holiday sessions on SPY or IWM, with holidays computed from the fixed exchange-holiday rules (event). About 9 events a year held one or two sessions, which needs about 0.5% to 0.6% gross per event (hurdle_arithmetic.event_rule_arithmetic). The published figures are 0.2% to 0.5% and mostly from before 2006 (journal/H-20261211-01.json run_notes). Still out.",
+    "Trend or mean reversion on XLU, the only usable symbol no trial has used. The researcher knows no published single-sector timing source for utilities (journal/H-20261211-01.json run_notes). A trend rule would be the fifth trend trial, after QQQ, GLD, EFA and TLT (journal/H-20261208-02.json, journal/H-20261209-01.json, journal/H-20261211-01.json, journal/H-20261215-01.json).",
+    "Weekly reversal, turn of the month or the volatility switch on QQQ, IWM, EFA, EEM or XLU: re-tests (journal/research-2026-12-13.json screened_out)."
+  ],
+  "operator_decisions_flagged": [
+    "Mostly-long QQQ rules. From general knowledge, not from any file in data/ or journal/, buy-and-hold QQQ over 2006-2026 has an annual Sharpe near the 0.76 hurdle. A rule that holds QQQ most of the time with a few exits could therefore pass mainly on QQQ's own return, because the gates have no benchmark. Not proposed, as on earlier nights (journal/H-20261209-01.json run_notes; journal/H-20261211-01.json run_notes.not_proposed_on_purpose). Whether the fund wants strategies of this kind is the operator's decision. A buy-and-hold QQQ figure computed in memory as a descriptive diagnostic, not logged with sr_daily (as the validator did for SPY and EFA in journal/H-20261211-02.json and journal/H-20261211-01.json), would show how much of any QQQ result is the asset's own return.",
+    "Carry can only be tested through the volatility proxy of H-20261208-01 until yields or unadjusted prices and a cash rate are in data/ (journal/research-2026-12-13.json data_gaps).",
+    "Under the current harness the researcher sees no untested single-symbol idea with a pass chance above about 1 in 50. New candidates would most likely come from the data gaps listed in journal/research-2026-12-13.json: multi-symbol signals, an event calendar written by research/data.py, a cash rate, and close-to-close fills. Changing research/ or data/ is outside this seat."
+  ],
+  "universe_note": "data/universe.csv has ten rows and no end dates, so none of its symbols is delisted. XLE was quarantined again tonight (journal/data-2026-12-15T221400Z.json: price jump beyond 10 sd, first 2020-03-09); nothing in data/quarantine/ was read. No file in data/raw/ was opened tonight.",
+  "references": [
+    "Incrementum AG. Calendar Anomalies and the Gold Market. In Gold We Trust Nuggets (GLD, GDX and GDXJ, 2004 to 2023). https://ingoldwetrust.report/nuggets/calendar-anomalies-and-the-gold-market/?lang=en",
+    "Lou, D., Yan, H. and Zhang, J. (2013). Anticipated and Repeated Shocks in Liquid Markets. Review of Financial Studies 26(8), 1891-1912. https://econpapers.repec.org/RePEc:oup:rfinst:v:26:y:2013:i:8:p:1891-1912",
+    "Baltussen, G., van Bekkum, S. and Da, Z. (2019). Indexing and Stock Market Serial Dependence around the World. Journal of Financial Economics 132(1), 26-48 (as cited in journal/H-20261211-02.json; not re-read tonight)."
+  ],
+  "repo_sources": [
+    "CLAUDE.md",
+    ".claude/skills/backtest-gates/SKILL.md",
+    "research/backtest.py",
+    "research/gates.py",
+    "research/run_gates.py",
+    "research/brief.py",
+    "data/universe.csv",
+    "journal/BH-SPY.json",
+    "journal/H-20261208-01.json",
+    "journal/H-20261208-02.json",
+    "journal/H-20261208-03.json",
+    "journal/H-20261208-04.json",
+    "journal/H-20261209-01.json",
+    "journal/H-20261209-02.json",
+    "journal/H-20261210-01.json",
+    "journal/H-20261211-01.json",
+    "journal/H-20261211-02.json",
+    "journal/H-20261215-01.json",
+    "journal/research-2026-12-12.json",
+    "journal/research-2026-12-13.json",
+    "journal/research-2026-12-14.json",
+    "journal/brief-2026-12-15.json",
+    "journal/data-2026-12-15T221400Z.json"
+  ]
+}
