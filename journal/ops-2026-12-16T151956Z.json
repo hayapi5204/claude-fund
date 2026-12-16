@@ -1,0 +1,22 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-16T151956Z",
+  "as_of_date_utc": "2026-12-16",
+  "inputs": ["risk/limits.toml", "journal/risk-2026-12-16T151918Z.json", "journal/risk-2026-12-15T201738Z.json", "journal/ops-2026-12-15T201817Z.json", "data/raw/SPY_1d.csv", "data/universe.csv"],
+  "checks": {
+    "engine_alive": {"result": "not_verified", "detail": "No read-only liveness probe is defined for this run. The broker was not called (ops rule). The 15:19Z risk run reports broker_api pass (GET account and positions HTTP 200, account ACTIVE, trading_blocked false)."},
+    "data_freshness": {"result": "pass", "detail": "data/raw was absent in this fresh clone, so pip deps (numpy, pandas, scipy, yfinance) were installed and research/data.py was run. Fetched SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM, XLU. Quarantined: XLE (1 price jump beyond 10 sd with no split/dividend, first 2020-03-09). Unavailable []. Verified from data/raw/SPY_1d.csv: latest bar date 2026-12-15 (close 688.57), available_at 2026-12-15T21:00:00Z. Check time 2026-12-16T15:19Z (Wednesday, before the 16:00 New York close of 2026-12-16). Latest completed session is Tuesday 2026-12-15, which matches the latest bar. Data age = 0 completed sessions, within max_data_age_bars=2."},
+    "live_returns_vs_backtest": {"result": "not_verified", "detail": "No backtest predicted return range was read for this run. The 15:19Z risk file shows daily_loss +0.161% (equity 98620.12 vs last_equity 98461.36), inside the -2% halt, and drawdown -1.39% (equity vs stored peak 100013.32), inside -15%."},
+    "risk_limits_this_run": {"result": "pass", "detail": "journal/risk-2026-12-16T151918Z.json: 0 breaches, all 7 checks pass. max_strategy_weight observed 0.294885 vs 0.30 (headroom 0.005115)."},
+    "risk_limits_prior_run": {"result": "pass", "detail": "journal/risk-2026-12-15T201738Z.json: 0 breaches, all 7 checks pass. max_strategy_weight observed 0.295101 vs 0.30."}
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "comparison": {
+    "same_check_failed_in_both_runs": false,
+    "detail": "No check failed in this run and none failed in the previous ops run (journal/ops-2026-12-15T201817Z.json, failed_checks_this_run []). data_freshness passed in this run. The previous risk run journal/risk-2026-12-15T201738Z.json also had 0 breaches."
+  },
+  "kill_decision": {"created": false, "reason": "The rule requires the same check to fail in this run and the previous run. No check failed in this run, so the condition is not met. KILL not created."},
+  "notes": "pip install of numpy, pandas, scipy, yfinance run. research/data.py run (the only writer of data/raw); it wrote data/raw files and quarantined XLE per its rules. data/quarantine/ was not read. No broker calls. No files in risk/, signatures/, or .env were touched. No git commands run. No files written outside journal/ except the pip install and data/raw output from research/data.py. engine_alive and live_returns_vs_backtest remain not_verified, which is not counted as a failure."
+}
