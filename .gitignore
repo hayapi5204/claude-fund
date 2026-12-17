@@ -6,3 +6,5 @@ KILL
 data/raw/
 data/quarantine/
 engine/target/
+memebot/runtime/
+memebot/KILL
