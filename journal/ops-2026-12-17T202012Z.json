@@ -1,0 +1,42 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-17T202012Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-17T201945Z.json",
+    "journal/risk-2026-12-16T201945Z.json",
+    "journal/ops-2026-12-16T202000Z.json",
+    "data/raw/SPY_1d.csv"
+  ],
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "data/raw/SPY_1d.csv mtime 2026-12-17 20:19 UTC. Latest SPY bar 2026-12-16 (available_at 2026-12-16T21:00:00Z). The 2026-12-17 NY close (21:00Z) has not happened at 20:20Z, so age is 0 completed sessions (limit max_data_age_bars=2)."
+    },
+    "risk_limits_this_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-17T201945Z.json: max_strategy_weight observed 0.302536 vs value 0.30 (excess 0.002536, about 252.83 USD notional). Other checks pass. Defined action is scale down (operator action, not taken by this check)."
+    },
+    "risk_limits_prior_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-16T201945Z.json: all seven checks pass, 0 breaches, max_strategy_weight 0.296561 vs 0.30."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "No read-only liveness probe run this check; broker GETs in the 20:19Z risk run returned HTTP 200."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "No backtest return range read this run."
+    }
+  },
+  "failed_checks_this_run": [
+    "max_strategy_weight"
+  ],
+  "previous_run_failed_checks": [],
+  "kill_decision": {
+    "created": false,
+    "reason": "The same check did not fail in two consecutive runs. max_strategy_weight failed this run only; the previous run (2026-12-16T201945Z) had no failed checks. KILL was not created."
+  }
+}
