@@ -1,0 +1,41 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-17T151954Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-17T151954Z.json",
+    "journal/risk-2026-12-16T201945Z.json",
+    "journal/ops-2026-12-16T202000Z.json",
+    "journal/data-2026-12-17T151941Z.json",
+    "data/raw/SPY_1d.csv"
+  ],
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "Fresh clone: installed deps and ran research/data.py. Latest SPY bar 2026-12-16, age 0 completed sessions (limit 2). XLE quarantined again (1 price jump beyond 10 sd, first 2020-03-09)."
+    },
+    "risk_limits_this_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-17T151954Z.json: 1 breach, max_strategy_weight slightly over 0.30 (SPY rose; qty unchanged at 42)."
+    },
+    "risk_limits_prior_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-16T201945Z.json: 0 breaches, all checks pass."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "No read-only liveness probe defined; broker GETs returned 200."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "No backtest return range read this run."
+    }
+  },
+  "failed_checks_this_run": ["max_strategy_weight"],
+  "previous_run_failed_checks": [],
+  "kill_decision": {
+    "created": false,
+    "reason": "max_strategy_weight failed this run only; the previous risk file (journal/risk-2026-12-16T201945Z.json) passed every check, so no check failed twice in a row."
+  }
+}
