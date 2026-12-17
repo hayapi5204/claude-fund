@@ -1,0 +1,79 @@
+{
+  "id": "research-2026-12-17",
+  "author": "alpha-researcher",
+  "ts": "2026-12-17T22:40:00Z",
+  "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-17T221346Z.json (ts 2026-12-17T22:13:46Z).",
+  "note": "Screen-only log. No hypothesis was written: journal/H-20261217-01.json to journal/H-20261217-05.json were not created, and N stays 11. This file has no sr_daily, gates or verdict key, so research/gates.py journal_trials() does not count it as a trial and it is not counted as tested.",
+  "hypotheses_written": 0,
+  "reason": "The hurdle has not moved. Eleven files in journal/ carry sr_daily (BH-SPY and the ten H- files listed in hurdle_arithmetic), and no trial ran on 2026-12-17 (journal/brief-2026-12-17.json: ideas_tested 0). Trial 12 still needs a net annual Sharpe of about 0.76 for DSR >= 0.95 and 0.656 for t > 3 (journal/research-2026-12-15.json hurdle_arithmetic). It must also trade one symbol's daily bars with next-open fills, pay 20 bps per round trip and make at least 100 round trips (research/backtest.py, research/gates.py). Tonight's screen looked for ideas on no earlier list. It ran five web searches and read three sources (searches_run). Five ideas were new to the journal (pattern searches in duplicate_check). None comes near the hurdle. The one market-level flow effect found, dividend-reinvestment price pressure, is smaller per event than a round trip costs and needs payment-date data that is not in data/. The one 2026 single-ETF paper found trades the overnight and daytime legs separately, which open-to-open fills cannot do, and it loses money by 5 bps of cost. The other three are not computable from one symbol's bars, have no published magnitude, or re-test journal/H-20261208-01.json. Writing a hypothesis tonight would spend a trial with a pass chance the researcher puts well under 1 in 100.",
+  "hurdle_arithmetic": {
+    "method": "Carried forward from journal/research-2026-12-15.json and re-checked by hand tonight with deflated_sharpe in research/backtest.py and run_gates in research/gates.py. Normal approximation, about 5,268 daily returns. Not run.",
+    "inputs": "sr_daily of the 11 logged trials: journal/BH-SPY.json 0.04024, journal/H-20261208-01.json 0.03326, journal/H-20261208-02.json 0.03799, journal/H-20261208-03.json 0.01770, journal/H-20261208-04.json 0.01498, journal/H-20261209-01.json 0.02838, journal/H-20261209-02.json 0.01433, journal/H-20261210-01.json -0.00414, journal/H-20261211-01.json 0.02047, journal/H-20261211-02.json 0.03122, journal/H-20261215-01.json 0.00654. Mean 0.02191, cross-trial sd 0.01375 (ddof=1).",
+    "result": "At N = 12 the expected-max factor is about 1.665. If the new trial's own per-day Sharpe of about 0.0478 is added to the set, the cross-trial sd becomes about 0.0151 and SR0 about 0.0251. DSR >= 0.95 then needs about 0.0251 + 1.645 / sqrt(5,267), which is about 0.0478 a day or about 0.76 a year. This agrees with journal/research-2026-12-15.json. Gate 6 needs 3 / sqrt(20.91) = 0.656 (years from journal/H-20261215-01.json). Gate 7 is the binding gate.",
+    "one_session_event_arithmetic": "With the formula in journal/research-2026-12-15.json (net annual Sharpe about sqrt(k) * (e - 0.002) / (s * sqrt(h))), a rule with k = 5 one-session events a year on SPY (h = 1, s about 1.2%, researcher's estimate) needs a gross edge e of about 0.61% per event to reach 0.76. It makes about 105 round trips in 20.9 years, so gate 2 is also at the margin."
+  },
+  "duplicate_check": "Read in full tonight: the 11 tested entries (journal/BH-SPY.json, journal/H-20261208-01.json to journal/H-20261211-02.json, journal/H-20261215-01.json); the screened-out lists in their run_notes (journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json, journal/H-20261211-02.json); and the logs journal/research-2026-12-12.json to journal/research-2026-12-16.json, including their screened_out lists, best_unwritten_candidate and operator_decisions_flagged. Pattern searches of journal/ found no match for 'Hartzmark' outside the earnings-seasonality reference in journal/research-2026-12-16.json, and none for 'dividend payment', 'COMEX', 'Keloharju', 'Heston', 'Sadka', 'Gayed', 'Bilello', 'beta rotation', 'stock market tell', 'deleverag', 'vol-target', 'same calendar month', 'Salotra' or 'daytime'. Every entry in screened_out below is therefore new to the journal, except the last one, which is the standing re-test rule.",
+  "searches_run": [
+    "Hartzmark Solomon \"Predictable Price Pressure\" aggregate dividend payments market returns",
+    "Treasury coupon payment dates reinvestment predictable bond returns mid-month 15th",
+    "gold price behavior around COMEX options expiration days study returns decline before expiry",
+    "utilities sector index return predictability time series timing strategy study evidence",
+    "2026 working paper equity index ETF timing rule net of transaction costs out-of-sample Sharpe daily data new anomaly"
+  ],
+  "best_unwritten_candidate": {
+    "status": "No new candidate tonight. The only fixed rule on file is still the Guo and Wachter newsy-month rule (journal/research-2026-12-16.json best_unwritten_candidate). It is not recommended (about 1 in 100), it remains an operator decision with no answer in journal/, and per tonight's instructions it was not run or re-specified."
+  },
+  "screened_out": [
+    "Dividend-reinvestment price pressure on SPY (event; Hartzmark and Solomon, 'Predictable Price Pressure', American Economic Review 115(9), 2025). External, not verified against data/. As summarised by Alpha Architect, market returns are about 13 bps higher on the top 5 aggregate dividend-payment days and about 5 bps higher on the top 50; the effect is largest in the first quarter and muted in the fourth. The payment days are known about 40 days ahead from dividend announcements, but they cannot be computed from SPY's bar dates. data/raw/SPY_actions.csv holds SPY's own ex-dates, not the market's aggregate payment dates. Even with the dates, five one-session events a year at about 13 bps plus SPY's normal open-to-open drift of about 4.7 bps a day (journal/H-20261210-01.json validator_notes.suspicious) gross about 18 bps per event. That is below the 20 bps round trip, so the net Sharpe is negative, against the about 0.61% per event needed (hurdle_arithmetic.one_session_event_arithmetic). Out.",
+    "Treasury coupon-date reinvestment on TLT or IEF (event, mid-month). The search returned no study of returns around the mid-month coupon dates, only Hartley and Schwarz's month-end effect (already tested as journal/H-20261209-02.json) and Treasury reference pages. No published magnitude means nothing to set against the 0.64% per event a monthly TLT rule needs (journal/research-2026-12-15.json hurdle_arithmetic.event_rule_arithmetic), and a mid-month window on TLT would be a close variant of journal/H-20261209-02.json. Out.",
+    "COMEX gold options expiry on GLD (event). The search returned only practitioner commentary and market reports (goldseek.com, goldmoney.com, CME newsletters, TradingView), with no study and no return magnitudes. The expiry dates also follow the exchange's business-day rules, and the holiday calendar is not in data/ (journal/research-2026-12-13.json data_gaps). Same evidence position as the GLD turn-of-month idea in journal/research-2026-12-15.json. Out.",
+    "Utilities sector timing on XLU, the only usable symbol no trial has used (trend or mean reversion). (a) 'Time Series Predictability for Sector Investing' (Coventry University; daily data for 47 markets, 1999 to mid-2022) uses only past prices, gives no single-sector utilities rule and no Sharpe ratio, and reports that its single-sector strategy did not beat the market. (b) Using utilities as a lead indicator for the stock market (CXO Advisory 'Utilities Sector as Stock Market Tell', search result only; Bilello and Gayed 2014, 'An Intermarket Approach to Beta Rotation', researcher's recollection, not read tonight) needs XLU's return relative to SPY. That is a multi-symbol signal, and the harness passes one symbol's bars to signal() (journal/research-2026-12-13.json data_gaps). The finding in journal/research-2026-12-15.json, no published single-sector source for utilities, still holds. Out.",
+    "Overnight versus daytime legs on SPY or XLU (Salotra, Katikireddy, Anumolu and Pinsky 2026, 'A Comparative Analysis of Overnight vs. Daytime Static and Momentum Strategies Across Sector ETFs', Risks 14(4), 84; adjusted daily open and close, 1999-2025). External, not verified against data/. The best rule is long overnight plus a daytime reversal of the overnight move. It needs the close-to-open and open-to-close legs held separately. research/backtest.py earns open-to-open only, which is the gap entry in journal/H-20261209-01.json run_notes and journal/research-2026-12-13.json. The only net figure is a Sharpe of 0.40 on SPY at 1.5 bps, and the rule loses money by 5 bps, against the 10 bps per unit of turnover charged here (research/gates.py FEE=5, SLIP=5). The authors also report 0.61, 1.61 and 0.73 for the same SPY figure in different places. Out.",
+    "Same-calendar-month return seasonality on one ETF (event; Heston and Sadka 2008, Keloharju, Linnainmaa and Nyberg 2016, researcher's recollection, not read tonight). The evidence ranks assets against each other, which is cross-sectional and multi-symbol. A long/flat version on one symbol decides once a month, and journal/H-20261210-01.json run_notes.structural_notes shows that a monthly long/flat rule makes about 60 round trips, failing gate 2. Bars start in 2006 (journal/BH-SPY.json note), so each calendar month's seasonal estimate would rest on 1 to 20 past observations. Out.",
+    "Buying SPY after a realized-volatility spike (mean reversion; the volatility-targeting deleveraging story). It is the opposite side of the signal in journal/H-20261208-01.json (rv5 < 1% switch), so it re-tests that idea, and choosing it after that rejection would be selection on test data. Out.",
+    "Everything on the screened-out lists of journal/research-2026-12-12.json to journal/research-2026-12-16.json and in the run_notes of journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json and journal/H-20261211-02.json. No new information was found tonight, so none was re-opened. The Guo and Wachter rule and mostly-long QQQ rules were deliberately not screened again (operator_decisions_flagged)."
+  ],
+  "operator_decisions_flagged": [
+    "Mostly-long QQQ rules: still no answer in journal/. journal/brief-2026-12-17.json and journal/ops-2026-12-17T202012Z.json record no research decision. The question is the one first raised in journal/H-20261209-01.json run_notes and flagged again in journal/research-2026-12-15.json and journal/research-2026-12-16.json. Per tonight's instructions no such rule was screened or proposed. Under the current harness it is still the only class the researcher sees with a real chance of approval, and it would pass mainly on QQQ's own return because the gates have no benchmark.",
+    "Guo and Wachter newsy-month rule: still no answer in journal/. Per tonight's instructions it was neither run nor re-specified. The fixed rule remains in journal/research-2026-12-16.json best_unwritten_candidate.",
+    "Data gaps: unchanged from journal/research-2026-12-13.json data_gaps. Tonight adds two concrete examples. Dividend-reinvestment pressure would need an aggregate dividend payment-date series in data/. Utilities-led beta rotation would need multi-symbol signals. Neither source reports an effect large enough to promise a pass."
+  ],
+  "universe_note": "data/universe.csv has ten rows and no end dates, so none of its symbols is delisted. Usable symbols with bars refreshed tonight: SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM, XLU (journal/data-2026-12-17T221346Z.json). XLE was quarantined again (journal/quarantine-2026-12-17T221346Z-XLE_1d.csv.json: one price jump beyond 10 sd with no split or dividend, first 2020-03-09). Nothing in data/quarantine/ was read, and XLE is not proposed. No file in data/raw/ was opened tonight.",
+  "references": [
+    "Hartzmark, S. and Solomon, D. (2025). Predictable Price Pressure. American Economic Review 115(9), 3171-3213. https://www.aeaweb.org/doi/10.1257/aer.20231725 ; listing at https://econpapers.repec.org/RePEc:aea:aecrev:v:115:y:2025:i:9:p:3171-3213 ; NBER version https://nber.org/system/files/working_papers/w30688/w30688.pdf (search results only). Numbers read tonight from the summary at https://alphaarchitect.com/2022/03/25/can-investment-flows-affect-prices-yep/",
+    "Salotra, G., Katikireddy, T., Anumolu, Y. and Pinsky, E. (2026). A Comparative Analysis of Overnight vs. Daytime Static and Momentum Strategies Across Sector ETFs. Risks 14(4), 84. https://www.mdpi.com/2227-9091/14/4/84/htm (first 100,000 of 120,000 characters read through a fetch-and-summarise tool).",
+    "Time Series Predictability for Sector Investing. Coventry University repository. https://pure.coventry.ac.uk/ws/files/65345131/Time_Series_Predictability_for_Sector_Investing.pdf (read through a fetch-and-summarise tool; the utilities rows of Table 3 could not be extracted reliably).",
+    "CXO Advisory. Utilities Sector as Stock Market Tell. https://www.cxoadvisory.com/equity-premium/utilities-sector-as-stock-market-tell (search result only, not read).",
+    "COMEX gold options expiry search, practitioner sources only (search results, not read): https://goldseek.com/article/comex-gold-options-update ; https://www.goldmoney.com/research/market-report-options-expiry-passes-q2-next ; https://www.cmegroup.com/articles/2024/using-metals-weekly-options-to-hedge-event-risk.html",
+    "Hartley, J. and Schwarz, K. (2019). Predictable End-of-Month Treasury Returns. https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf (returned by the coupon-date search; already the source of journal/H-20261209-02.json; not re-read).",
+    "Researcher's recollection only, not read tonight: Bilello, C. and Gayed, M. (2014), An Intermarket Approach to Beta Rotation; Heston, S. and Sadka, R. (2008), Seasonality in the Cross-Section of Stock Returns, Journal of Financial Economics 87(2); Keloharju, M., Linnainmaa, J. and Nyberg, P. (2016), Return Seasonalities, Journal of Finance 71(4)."
+  ],
+  "repo_sources": [
+    "CLAUDE.md",
+    ".claude/agents/alpha-researcher.md",
+    ".claude/skills/backtest-gates/SKILL.md",
+    "research/backtest.py",
+    "research/gates.py",
+    "data/universe.csv",
+    "journal/BH-SPY.json",
+    "journal/H-20261208-01.json",
+    "journal/H-20261208-02.json",
+    "journal/H-20261208-03.json",
+    "journal/H-20261208-04.json",
+    "journal/H-20261209-01.json",
+    "journal/H-20261209-02.json",
+    "journal/H-20261210-01.json",
+    "journal/H-20261211-01.json",
+    "journal/H-20261211-02.json",
+    "journal/H-20261215-01.json",
+    "journal/research-2026-12-12.json",
+    "journal/research-2026-12-13.json",
+    "journal/research-2026-12-14.json",
+    "journal/research-2026-12-15.json",
+    "journal/research-2026-12-16.json",
+    "journal/brief-2026-12-17.json (ideas_tested 0; checked for an operator decision, none)",
+    "journal/data-2026-12-17T221346Z.json",
+    "journal/quarantine-2026-12-17T221346Z-XLE_1d.csv.json",
+    "journal/ops-2026-12-17T202012Z.json (checked for an operator decision, none)"
+  ]
+}
