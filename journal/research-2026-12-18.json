@@ -1,0 +1,80 @@
+{
+  "id": "research-2026-12-18",
+  "author": "alpha-researcher",
+  "ts": "2026-12-18T22:40:00Z",
+  "ts_note": "Approximate. The researcher seat has no clock tool; written after journal/data-2026-12-18T221357Z.json (ts 2026-12-18T22:13:57Z).",
+  "note": "Screen-only log. No hypothesis was written: journal/H-20261218-01.json to journal/H-20261218-05.json were not created, and N stays 11. This file has no sr_daily, gates or verdict key, so research/gates.py journal_trials() does not count it as a trial and it is not counted as tested.",
+  "hypotheses_written": 0,
+  "reason": "The hurdle has not moved. Eleven files in journal/ carry sr_daily (journal/BH-SPY.json and the ten H- files in hurdle_arithmetic; confirmed tonight by a key search of journal/), and no trial ran on 2026-12-18 (journal/brief-2026-12-18.json: ideas_tested 0). Trial 12 still needs a net annual Sharpe of about 0.76 for DSR >= 0.95 and 0.656 for t > 3 (journal/research-2026-12-15.json hurdle_arithmetic). It must also trade one symbol's daily bars, fill at the next open, pay 20 bps per round trip and make at least 100 round trips (research/backtest.py, research/gates.py; neither has changed). Tonight's screen looked for ideas on no earlier list. It ran five web searches and read four sources (searches_run, references). Five ideas were new to the journal (duplicate_check). None comes near the hurdle. One effect was not found at all: the buyback-blackout study finds no market effect. One is not computable from one ETF's daily bars: the skewness-dispersion predictor uses 5-minute returns on thousands of stocks. One has no study behind it, only commentary: GLD volume and flows. One is smaller than a round trip costs and sits mostly on Fridays, a day-of-week rule already screened: the payday effect. The last loses to buy-and-hold on Sharpe and makes too few trades for gate 2: buying the dip. Writing a hypothesis tonight would spend a trial with a pass chance the researcher puts well under 1 in 100.",
+  "hurdle_arithmetic": {
+    "method": "Carried forward, not recomputed. No trial has been added since journal/research-2026-12-15.json, so its inputs and result still hold (re-checked in journal/research-2026-12-17.json).",
+    "inputs": "sr_daily of the 11 logged trials: journal/BH-SPY.json 0.04024, journal/H-20261208-01.json 0.03326, journal/H-20261208-02.json 0.03799, journal/H-20261208-03.json 0.01770, journal/H-20261208-04.json 0.01498, journal/H-20261209-01.json 0.02838, journal/H-20261209-02.json 0.01433, journal/H-20261210-01.json -0.00414, journal/H-20261211-01.json 0.02047, journal/H-20261211-02.json 0.03122, journal/H-20261215-01.json 0.00654. Mean 0.02191, cross-trial sd 0.01375 (ddof=1).",
+    "result": "Trial 12 needs a per-day Sharpe of about 0.0478, an annual Sharpe of about 0.76, for DSR >= 0.95. Gate 6 needs 3 / sqrt(20.91) = 0.656 (years from journal/H-20261215-01.json). Gate 7 is the binding gate."
+  },
+  "duplicate_check": "Read in full tonight: the 11 tested entries (journal/BH-SPY.json, journal/H-20261208-01.json to journal/H-20261211-02.json, journal/H-20261215-01.json); the screened-out lists in their run_notes (journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json, journal/H-20261211-02.json); and the logs journal/research-2026-12-12.json to journal/research-2026-12-17.json, including their screened_out lists, best_unwritten_candidate and operator_decisions_flagged. A pattern search of journal/ found no match for 'blackout', 'buyback', 'semivariance', 'downside vol', 'skewness', 'Donchian', 'efficiency ratio', 'hysteresis', 'moving average distance', 'dividend month', 'tax-loss', 'Santa' or 'presidential'. 'breakout' appears only as the QQQ/SPY channel-breakout entry in journal/H-20261209-01.json run_notes. 'Payday' was screened in journal/research-2026-12-12.json and dip buying in journal/H-20261211-01.json run_notes and journal/research-2026-12-15.json; both are re-screened below only because tonight's searches returned new sources. Every entry in screened_out is new to the journal or re-screened with new information, except the last, which is the standing re-test rule.",
+  "searches_run": [
+    "buyback blackout window S&P 500 index returns study magnitude",
+    "realized skewness predicts aggregate stock market index returns time series daily data",
+    "gold ETF trading volume predicts future gold returns study GLD",
+    "Social Security payment Wednesday stock market returns flow effect study",
+    "S&P 500 returns after drawdown from 52-week high buy rule study forward returns time series 2025"
+  ],
+  "best_unwritten_candidate": {
+    "status": "No new candidate tonight. The only fixed rule on file is still the Guo and Wachter newsy-month rule (journal/research-2026-12-16.json best_unwritten_candidate). It is not recommended (about 1 in 100), the operator has still not decided on it in journal/, and it was not run or re-specified tonight."
+  },
+  "screened_out": [
+    "Buyback-blackout windows on SPY (event). External, not verified against data/. The Alpha Architect summary of a 1994-2018 study (monthly returns; an equal-weighted index of the 100 S&P 500 firms with the highest buyback ratios; months before, during and after heavy earnings-release activity) finds no significant alpha in any window. The pre-earnings alpha is positive, the opposite of what the blackout story predicts. The authors find no evidence that blackouts drive market declines. Even if the effect existed, the windows come about four times a year. A long/flat version therefore makes at most about 84 round trips in the sample and fails gate 2 by construction (the quarterly arithmetic in journal/H-20261211-01.json run_notes). A long/short version would short SPY on roughly 40% of days against a drift of about 4.7 bps a day (journal/H-20261210-01.json validator_notes.suspicious), with no evidence that blackout returns are negative. The windows also depend on company earnings dates, which are not in data/. Out.",
+    "Skewness dispersion as a market-timing signal on SPY (mean reversion / risk-premium timing; arXiv 2604.07870, 'Skewness Dispersion and Stock Market Returns'). External, not verified against data/. The predictor is the cross-sectional spread (75th minus 25th percentile) of daily realized skewness, computed from 5-minute returns of 6,770 US stocks and averaged over the last five days of each month (2000-2022). A one-month-rebalanced allocation reports a Sharpe ratio of 0.82 to 0.91 against 0.57 for buy-and-hold. It needs intraday data on individual stocks and cannot be computed from one ETF's daily bars. A one-index skewness from daily bars would measure something different and has no published support that the researcher found. It would also sit next to the volatility switch of journal/H-20261208-01.json. A monthly long/flat rule makes about 60 round trips and fails gate 2 (journal/H-20261210-01.json run_notes.structural_notes). Out.",
+    "GLD volume or flow signals (trend or mean reversion). The search returned commentary only (Yahoo Finance, Nasdaq, etf.com, Investing.com, WisdomTree, mining.com): no study and no return magnitudes. GLD's bullion inventory, the flow measure those pieces discuss, is not in data/raw/GLD_1d.csv. A volume-only filter is a stand-in for the volatility switch of journal/H-20261208-01.json (journal/H-20261211-01.json run_notes). Out.",
+    "Payday and benefit-payment flow days on SPY (event; re-screened with a new source). The one source found (payday-effect.pages.dev, an independent site with no stated peer review) reports +0.055% a day on the S&P 500 index over 1960-2026 (p = 0.019) on days about 7-8 sessions after semi-monthly paydays. It says every significant result disappears once Fridays are removed, and it has no Social Security results. That is below the 20 bps a round trip costs, it is in effect a day-of-week rule (screened in journal/H-20261209-01.json run_notes), and payday was already screened in journal/research-2026-12-12.json. Out.",
+    "Buying SPY after a drawdown and holding for a fixed period (mean reversion; re-screened with a new source). External, not verified against data/. Alpha Architect's summary of AQR's 'Hold the Dip' tests 196 variants on the S&P 500 over 1965 to September 2025: dips of 5% to 20%, measured over one week to one year, then held for one month to five years, in T-bills otherwise. The average Sharpe ratio is 0.04 below buy-and-hold over the full period and 0.27 below it from 1989. Only 16 of 196 variants have significant alpha. Deep dips with long holds make far fewer than 100 round trips in 20.9 years. Shallow dips with short holds are the dip-buying rules already screened (journal/H-20261211-01.json run_notes, journal/research-2026-12-15.json). Out.",
+    "Everything on the screened-out lists of journal/research-2026-12-12.json to journal/research-2026-12-17.json and in the run_notes of journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json and journal/H-20261211-02.json. No new information was found tonight, so none was re-opened. As before, these count as re-tests: any trend rule on a new symbol or with a new estimator, since trend has been tested on QQQ, GLD, EFA and TLT and rejected each time; the weekly-reversal, turn-of-month and volatility-switch rules on other symbols; and any variant of a rejected rule. The Guo and Wachter rule and mostly-long QQQ rules were deliberately not screened again (operator_decisions_flagged)."
+  ],
+  "operator_decisions_flagged": [
+    "Mostly-long QQQ rules: the operator has still not decided, per journal/. journal/brief-2026-12-18.json and journal/ops-2026-12-18T202008Z.json record no research decision. Under the current harness this is still the only class the researcher sees with a real chance of approval. It would pass mainly on QQQ's own return, because the gates have no benchmark (first raised in journal/H-20261209-01.json run_notes; flagged again in journal/research-2026-12-15.json to journal/research-2026-12-17.json).",
+    "Guo and Wachter newsy-month rule: no decision in journal/. The fixed rule remains in journal/research-2026-12-16.json best_unwritten_candidate, unchanged.",
+    "Data gaps: unchanged from journal/research-2026-12-13.json data_gaps (multi-symbol signals, an event calendar written by research/data.py, a cash rate, close-to-close or close-to-open fills). Tonight adds one concrete example. The skewness-dispersion signal would need intraday returns on individual stocks, which is a different data source, not a calendar or a second symbol."
+  ],
+  "universe_note": "data/universe.csv has ten rows and no end dates, so none of its symbols is delisted. Bars refreshed tonight for SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM and XLU (journal/data-2026-12-18T221357Z.json). XLE was quarantined again (journal/quarantine-2026-12-18T221356Z-XLE_1d.csv.json: one price jump beyond 10 sd with no split or dividend, first 2020-03-09). Nothing in data/quarantine/ was read, and XLE is not proposed. A file listing of data/ shows only bars, actions files and data/universe.csv; no calendar, yield or cash-rate file has been added. No file in data/raw/ was opened tonight.",
+  "references": [
+    "Alpha Architect (2019). Buyback Blackout Periods Do Not Negatively Impact Market Performance. https://alphaarchitect.com/buyback-blackout-periods-do-not-negatively-impact-market-performance/ (read through a fetch-and-summarise tool; the page reports excess returns of a buyback index, not S&P 500 returns by window).",
+    "Skewness Dispersion and Stock Market Returns. arXiv:2604.07870. https://arxiv.org/pdf/2604.07870 (first 100,000 of 120,000 characters read through a fetch-and-summarise tool).",
+    "payday-effect.pages.dev. Payday effect in the S&P 500, 1960-2026. https://payday-effect.pages.dev/payday-effect/ (independent site; no peer review stated).",
+    "Alpha Architect. Is Trend Following Better Than Buy the Dip? (summary of AQR, 'Hold the Dip'). https://alphaarchitect.com/is-trend-following-better-than-buy-the-dip/",
+    "GLD volume and flow search, commentary only (search results, not read): https://www.etf.com/node/129132.md ; https://www.investing.com/analysis/what-do-changes-in-gld’s-bullion-inventory-tell-us-about-the-future-gold-382396",
+    "Guo, H. and Wachter, J. (2026). Correlation Neglect in Asset Prices. NBER Working Paper 35753 (as cited in journal/research-2026-12-16.json; not re-read tonight)."
+  ],
+  "repo_sources": [
+    "CLAUDE.md",
+    ".claude/agents/alpha-researcher.md",
+    ".claude/skills/backtest-gates/SKILL.md",
+    "research/backtest.py",
+    "research/gates.py",
+    "data/universe.csv",
+    "data/ (file listing only)",
+    "journal/BH-SPY.json",
+    "journal/H-20261208-01.json",
+    "journal/H-20261208-02.json",
+    "journal/H-20261208-03.json",
+    "journal/H-20261208-04.json",
+    "journal/H-20261209-01.json",
+    "journal/H-20261209-02.json",
+    "journal/H-20261210-01.json",
+    "journal/H-20261211-01.json",
+    "journal/H-20261211-02.json",
+    "journal/H-20261215-01.json",
+    "journal/research-2026-12-12.json",
+    "journal/research-2026-12-13.json",
+    "journal/research-2026-12-14.json",
+    "journal/research-2026-12-15.json",
+    "journal/research-2026-12-16.json",
+    "journal/research-2026-12-17.json",
+    "journal/brief-2026-12-17.json",
+    "journal/brief-2026-12-18.json (ideas_tested 0; checked for an operator decision, none)",
+    "journal/data-2026-12-18T221357Z.json",
+    "journal/quarantine-2026-12-18T221356Z-XLE_1d.csv.json",
+    "journal/ops-2026-12-18T202008Z.json (checked for an operator decision, none)",
+    "journal/risk-2026-12-18T201923Z.json (checked for an operator decision, none)",
+    "journal/trades-2026-12-18T144915Z.json (checked for a new trial or decision, none)"
+  ]
+}
