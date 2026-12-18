@@ -1,0 +1,42 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-18T152007Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-18T151947Z.json",
+    "journal/risk-2026-12-17T201945Z.json",
+    "journal/ops-2026-12-17T202012Z.json",
+    "data/raw/SPY_1d.csv"
+  ],
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "data/raw/SPY_1d.csv latest bar 2026-12-17 (available_at 2026-12-17T21:00:00Z). The 2026-12-18 NY close (21:00Z) has not happened at 15:20Z, so the most recent completed NY session is 2026-12-17 and age is 0 completed sessions (limit max_data_age_bars=2 from risk/limits.toml)."
+    },
+    "risk_limits_this_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-18T151947Z.json: all seven checks pass, breaches empty. max_strategy_weight observed 0.295698 vs 0.30 (headroom 0.004302). data_age 0 vs 2. kill_switch_file absent."
+    },
+    "risk_limits_prior_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-17T201945Z.json: max_strategy_weight failed (observed 0.302536 vs 0.30, excess 0.002536, about 252.83 USD notional). Other checks passed."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "No independent liveness probe run by this check. The 15:19Z risk run recorded broker GET account and positions as HTTP 200 (per journal/risk-2026-12-18T151947Z.json), but this check did not call the broker."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "No backtest return range was read in this run. Same-day equity move per risk run: daily_loss +0.000129 vs halt -0.02, no loss."
+    }
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [
+    "max_strategy_weight"
+  ],
+  "kill_decision": {
+    "created": false,
+    "reason": "No check failed in this run, so no check can have failed in two consecutive runs. max_strategy_weight failed in the previous run (2026-12-17T201945Z) but passed in this run (2026-12-18T151947Z). The same-check-twice condition is not met. KILL was not created."
+  }
+}
