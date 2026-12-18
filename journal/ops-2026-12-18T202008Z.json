@@ -1,0 +1,40 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-18T202008Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-18T201923Z.json",
+    "journal/risk-2026-12-18T151947Z.json",
+    "journal/ops-2026-12-18T152007Z.json",
+    "data/raw/SPY_1d.csv"
+  ],
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "data/raw/SPY_1d.csv latest bar 2026-12-17 (available_at 2026-12-17T21:00:00Z). At 20:20Z on 2026-12-18 the 2026-12-18 NY close (21:00Z) has not yet occurred, so the most recent completed NY session is 2026-12-17 and age is 0 completed sessions (limit max_data_age_bars=2 from risk/limits.toml)."
+    },
+    "risk_limits_this_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-18T201923Z.json: all seven checks pass, breaches empty. max_strategy_weight observed 0.297721 vs 0.30 (headroom 0.002279, about 228 USD notional). max_data_age_bars observed 0 vs 2. kill_switch_file absent. daily_loss observed +0.003011 vs halt -0.02. max_drawdown observed 0.0 vs -0.15 (live equity 100045.62 exceeds stored peak 100013.32; journal/equity_peak.json not modified, so it is stale by 32.30)."
+    },
+    "risk_limits_previous_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-18T151947Z.json: all seven checks pass, breaches empty. max_strategy_weight observed 0.295698 vs 0.30."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "No independent liveness probe run by this check and the broker was not called. The 20:19Z risk run recorded broker GET account and positions as HTTP 200 (per journal/risk-2026-12-18T201923Z.json)."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "No backtest return range was read in this run. Same-day equity move per the 20:19Z risk run: daily_loss +0.003011 vs halt -0.02, no loss."
+    }
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {
+    "created": false,
+    "reason": "No check failed in this run (journal/risk-2026-12-18T201923Z.json) and none failed in the previous run (journal/risk-2026-12-18T151947Z.json). The same-check-failed-twice condition is not met, so KILL was not created."
+  }
+}

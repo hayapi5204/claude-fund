@@ -1,0 +1,43 @@
+{
+  "ts": "2026-12-18T201923Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "data/raw/SPY_1d.csv",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 100045.62,
+    "last_equity": 99745.3,
+    "peak": 100045.62,
+    "positions": [
+      {"symbol": "SPY", "qty": 41, "market_value": 29785.68, "unrealized_pl": 52.32379}
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {"value": 0.3, "observed": 0.297721, "headroom": 0.002279, "action_if_breached": "scale down"},
+    "max_gross_exposure": {"value": 1.0, "observed": 0.297721, "headroom": 0.702279, "action_if_breached": "reject order"},
+    "daily_loss_halt": {"value": -0.02, "observed": 0.003011, "headroom": 0.023011, "action_if_breached": "halt new orders"},
+    "max_drawdown": {"value": -0.15, "observed": 0.0, "headroom": 0.15, "action_if_breached": "flatten, alert operator"},
+    "max_data_age_bars": {"value": 2, "observed": 0, "headroom": 2, "action_if_breached": "block trading"},
+    "kill_switch_file": {"value": "KILL", "observed": "absent", "headroom": null, "action_if_breached": "cancel all, stop"}
+  },
+  "notes": {
+    "strategy_weight": "Single SPY position; weight 29785.68/100045.62 = 0.297721, under the 0.30 cap (about 228.01 USD notional headroom). No breach. Position unchanged at 41 shares; weight rose from 0.295698 at the 151947Z check as SPY price moved to 726.48.",
+    "daily_loss": "(equity - last_equity)/last_equity = (100045.62-99745.3)/99745.3 = +0.003011; no loss.",
+    "data_age": "data/raw was absent and regenerated via research/data.py. Latest SPY bar 2026-12-17 (available_at 2026-12-17T21:00:00Z); check at 20:19Z on 2026-12-18 is before the 12-18 New York close (21:00Z), so 0 completed sessions old. XLE quarantined (price jump check), not read by this check.",
+    "peak": "Live equity 100045.62 exceeds stored peak 100013.32 from journal/equity_peak.json, so effective peak = 100045.62 and drawdown = 0. journal/equity_peak.json was NOT modified (operator-protected); stored peak is stale by 32.30.",
+    "broker_api": "account HTTP 200, positions HTTP 200 (GET only). Status ACTIVE, trading_blocked false, account_blocked false."
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "pass",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": []
+}
