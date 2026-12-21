@@ -1,0 +1,40 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-21T202024Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-21T202010Z.json",
+    "journal/risk-2026-12-21T151915Z.json",
+    "journal/ops-2026-12-21T151955Z.json",
+    "data/raw/SPY_1d.csv"
+  ],
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "data/raw/SPY_1d.csv latest bar 2026-12-18 00:00:00+00:00 (available_at 2026-12-18T21:00:00Z, close 727.39). At 20:20Z on Monday 2026-12-21 the 2026-12-21 NY close (21:00Z) has not yet occurred, so the most recent completed NY session is Friday 2026-12-18 and age is 0 completed sessions (limit max_data_age_bars=2 from risk/limits.toml)."
+    },
+    "risk_limits_this_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-21T202010Z.json: all seven checks pass, breaches empty. max_strategy_weight observed 0.299063 vs 0.30 (headroom 0.000937, about 93.97 USD notional). max_data_age_bars observed 0 vs 2. kill_switch_file absent. daily_loss observed +0.001540 vs halt -0.02. max_drawdown observed 0.000000 vs -0.15 (live equity 100237.06 is above stored peak 100213.28; effective peak reset to 100237.06 in that run; journal/equity_peak.json not modified by this check)."
+    },
+    "risk_limits_previous_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-21T151915Z.json: all seven checks pass, breaches empty. max_strategy_weight observed 0.298812 vs 0.30."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "No independent liveness probe was run by this check; the broker was not called and no engine process was inspected. The 20:20Z risk run recorded broker GET account and positions as HTTP 200 (per journal/risk-2026-12-21T202010Z.json), which is that run's evidence, not this check's."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "No backtest return range was read in this run, so live returns were not compared to a predicted range. Same-day equity move per the 20:20Z risk run: daily_loss +0.001540 vs halt -0.02, no loss."
+    }
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {
+    "created": false,
+    "reason": "No check failed in this run (journal/risk-2026-12-21T202010Z.json) and none failed in the previous run (journal/risk-2026-12-21T151915Z.json). The same-check-failed-twice condition is not met, so KILL was not created."
+  }
+}

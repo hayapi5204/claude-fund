@@ -1,0 +1,78 @@
+{
+  "ts": "2026-12-21T202010Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "data/raw/SPY_1d.csv",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 100237.06,
+    "last_equity": 100082.9,
+    "peak": 100237.06,
+    "positions": [
+      {
+        "symbol": "SPY",
+        "qty": 41,
+        "market_value": 29977.15,
+        "unrealized_pl": 244.329988
+      }
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {
+      "value": 0.3,
+      "observed": 0.299063,
+      "headroom": 0.000937,
+      "action_if_breached": "scale down"
+    },
+    "max_gross_exposure": {
+      "value": 1.0,
+      "observed": 0.299063,
+      "headroom": 0.700937,
+      "action_if_breached": "reject order"
+    },
+    "daily_loss_halt": {
+      "value": -0.02,
+      "observed": 0.00154,
+      "headroom": 0.02154,
+      "action_if_breached": "halt new orders"
+    },
+    "max_drawdown": {
+      "value": -0.15,
+      "observed": 0.0,
+      "headroom": 0.15,
+      "action_if_breached": "flatten, alert operator"
+    },
+    "max_data_age_bars": {
+      "value": 2,
+      "observed": 0,
+      "headroom": 2,
+      "action_if_breached": "block trading"
+    },
+    "kill_switch_file": {
+      "value": "KILL",
+      "observed": "absent",
+      "headroom": null,
+      "action_if_breached": "cancel all, stop"
+    }
+  },
+  "notes": {
+    "strategy_weight": "Single SPY position; weight 29977.15/100237.06 = 0.299063 vs the 0.30 cap (93.97 USD notional headroom). Position 41 shares. A rise of about 0.45 percent in SPY, other holdings unchanged, would reach the cap.",
+    "daily_loss": "(equity - last_equity)/last_equity = (100237.06-100082.9)/100082.9 = +0.001540.",
+    "data_age": "Latest SPY bar 2026-12-18 (available_at 2026-12-18T21:00:00Z) in data/raw/SPY_1d.csv; check at 20:20Z on 2026-12-21 is before that day's New York close (21:00Z), so 0 completed sessions old. XLE quarantined (journal/quarantine-2026-12-21T201932Z-XLE_1d.csv.json), not read by this check.",
+    "peak": "Live equity 100237.06 is above stored peak 100213.28 (journal/equity_peak.json, ts 2026-12-21T14:49:07Z), so effective peak = 100237.06 and drawdown = 0.000000. journal/equity_peak.json was NOT modified.",
+    "broker_api": "account HTTP 200, positions HTTP 200 (GET only). Status ACTIVE, trading_blocked false, account_blocked false."
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "pass",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": []
+}
