@@ -1,0 +1,50 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-22T201955Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-22T201942Z.json",
+    "journal/risk-2026-12-22T152003Z.json",
+    "journal/ops-2026-12-22T152021Z.json",
+    "journal/data-2026-12-22T201922Z.json",
+    "journal/quarantine-2026-12-22T201922Z-XLE_1d.csv.json",
+    "data/raw/SPY_1d.csv",
+    "data/raw/QQQ_1d.csv",
+    "data/raw/IWM_1d.csv",
+    "data/raw/TLT_1d.csv",
+    "data/raw/IEF_1d.csv",
+    "data/raw/GLD_1d.csv",
+    "data/raw/EFA_1d.csv",
+    "data/raw/EEM_1d.csv",
+    "data/raw/XLU_1d.csv"
+  ],
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "Last bar in every data/raw/*_1d.csv (SPY, QQQ, IWM, TLT, IEF, GLD, EFA, EEM, XLU) is 2026-12-21 00:00:00+00:00, available_at 2026-12-21T21:00:00Z. Check ran at 20:19:55Z on Tuesday 2026-12-22; the 2026-12-22 NY close (21:00Z) has not yet occurred, so the most recent completed NY session is Monday 2026-12-21 and age is 0 completed sessions (limit max_data_age_bars=2 from risk/limits.toml). Data refresh journal/data-2026-12-22T201922Z.json at 20:19:22Z. XLE quarantined per journal/quarantine-2026-12-22T201922Z-XLE_1d.csv.json (known data-validation result, not a failed check); XLE was not read."
+    },
+    "risk_limits_this_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-22T201942Z.json: all seven checks pass (broker_api, max_strategy_weight, max_gross_exposure, daily_loss_halt, max_drawdown, max_data_age_bars, kill_switch_file), breaches empty. max_strategy_weight observed 0.297859 vs 0.30 (headroom 0.002141). max_gross_exposure observed 0.297859 vs 1.00. daily_loss observed -0.001849 vs halt -0.02. max_drawdown observed -0.001477 vs -0.15 (effective peak 100213.28 from journal/equity_peak.json; live equity 100065.27). max_data_age_bars observed 0 vs 2. kill_switch_file absent."
+    },
+    "risk_limits_previous_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-22T152003Z.json: all seven checks pass, breaches empty. max_strategy_weight observed 0.298211 vs 0.30. daily_loss observed -0.001366 vs -0.02. max_drawdown observed -0.000994 vs -0.15. max_data_age_bars observed 0 vs 2."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "No independent liveness probe was run by this check; the broker was not called and no engine process was inspected. The 20:19Z risk run recorded broker GET account and positions as HTTP 200 (per journal/risk-2026-12-22T201942Z.json), which is that run's evidence, not this check's."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "No backtest return range was read in this run, so live returns were not compared to a predicted range. Same-day equity move per the 20:19Z risk run: daily_loss -0.001849 vs halt -0.02, no halt."
+    }
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "kill_decision": {
+    "created": false,
+    "reason": "No check failed in this run (journal/risk-2026-12-22T201942Z.json) and none failed in the previous run (journal/risk-2026-12-22T152003Z.json). The same-check-failed-twice condition is not met, so KILL was not created."
+  }
+}
