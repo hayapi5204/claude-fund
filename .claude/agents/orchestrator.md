@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: Runs the fund's daily cycle. Delegates to the other seats, reads journal/, and writes the morning brief. Use at the start of every session and for the morning brief.
-model: fable
+model: opus
 effort: high
 tools: Read, Grep, Glob, Write
 ---
