@@ -1,0 +1,55 @@
+{
+  "id": "research-2026-12-22",
+  "author": "alpha-researcher",
+  "ts": "2026-12-22T22:45:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Written after journal/data-2026-12-22T221348Z.json. Project date 2026-12-23, UTC file date 2026-12-22.",
+  "model_note": "The seat is configured for fable (.claude/agents/alpha-researcher.md), which returned a usage-credit error tonight; this run used opus.",
+  "note": "Screen-only log. No journal/H-20261223-*.json was written, and N stays 11 (key search of journal/ tonight).",
+  "hypotheses_written": 0,
+  "reason": "One new idea was close enough to work through in full: price-path convexity on SPY (closest_call). It is computable from closes and makes enough round trips. But at its full published size the researcher estimates a net annual Sharpe of about 0.44, below the 0.6304 of holding SPY with the same fills (journal/H-20261211-02.json validator_notes) and below the hurdle of about 0.76 (journal/research-2026-12-15.json). A pass would need luck on top of a real effect. Trial cost was not the reason: by hand calculation, a result near 0.4 would leave the next hurdle at about 0.75. The other ideas fail on fills, on gate 2 by construction, on missing evidence, or need more than one symbol.",
+  "closest_call": {
+    "status": "Not recommended (about 1 in 100). The rule is fixed here, before any price was looked at, in case the orchestrator or operator disagrees.",
+    "idea": "Hold SPY only when its last month's price path was concave (gains slowing or losses deepening), because investors over-extrapolate accelerating paths, which are then followed by lower returns.",
+    "signal_family": "mean reversion",
+    "symbol": "SPY",
+    "rule": "Decision bars are Wednesdays (weekday() == 2) with at least 21 closes available. W = the last 21 adjusted closes including today. mid = (first of W + last of W) / 2. con = (mid - mean(W)) / mid. State = +1 if con < 0, else 0. The state starts at 0 and carries between decision bars. Long/flat, no other filter.",
+    "evidence": "Gulen and Woeppel (JFQA), S&P 500, July 1963 to December 2022, external and not verified against data/. A one-sd rise in one-month convexity is followed by a 0.40% lower next-month return (t 1.59; 0.59% and t 3.62 without March-April 2020). Out-of-sample R2 is 0.39% to 0.61%, 'not significant at conventional levels'. No index timing strategy, cost or sub-monthly index result was found in the text read.",
+    "arithmetic": "Hand calculation, not run. Inputs: SPY mean 4.72 bps a day (journal/H-20261210-01.json validator_notes) and daily sd about 1.19% (journal/research-2026-12-21.json). A sign rule earns about 0.8 x 0.40% = 0.32% a month extra while held, or 0.076% a week if spread evenly. Held weeks then average about 0.31%. Over 26 weeks that is 8.1% a year, less 2.1% for about 10.5 round trips (random-walk estimate, about 220 in all), at 13.6% volatility: about 0.44 net. It is about 0.51 on the ex-pandemic coefficient and about 0.30 with no effect at all.",
+    "other_problems": [
+      "Weekly sampling is the researcher's choice, made to reach 100 round trips. The published monthly version, long/flat, makes about 62 and fails gate 2. Long/short makes about 125 but nets only about 0.14, because expected returns stay positive after convex months.",
+      "Overlap: for a random walk the signal has a correlation of about 0.65 with the past week's return, so it would take the same side as the rejected journal/H-20261211-02.json in about 72% of weeks. It is not the same rule, but that trial's known result colours any view of this one."
+    ]
+  },
+  "screened_out": [
+    "Smoothed overnight return on SPY (mean reversion; Lou, Polk and Skouras, June 2026). The strongest single-symbol evidence found so far: a roughly ten-year average of overnight returns predicts next-quarter market returns (t -5.44, 1997-2023; -2.09 in the second half). It fails here by construction. Quarterly decisions allow at most about 83 position changes in 20.9 years, under the 100 of gate 2. The published timing Sharpe of 0.51 to 0.70 (always long: 0.39) uses scaled positions and is also under 0.76. Out.",
+    "Internal bar strength on equity ETFs (mean reversion), dropped on costs in journal/H-20261210-01.json run_notes and now checked against sources. arXiv:2306.12434 reports, for its top country-ETF basket, a Sharpe of 3.73 close-to-close but -0.25 open-to-open, the fill research/backtest.py uses. Its single S&P 500 ETF rule scores 0.20 before commissions. Out.",
+    "Month-of-quarter rules on SPY (event; Quantpedia, 1993 to October 2026, gross of costs). All 24 single rules score between -0.12 and 0.58, against 0.77 for buy-and-hold on the same basis. Each trades at most once a quarter, so gate 2 fails. The four composites 'assemble the survivors' of the same sample. Out.",
+    "Large-move reversal on TLT, Friday-to-Monday continuation on SPY, and GLD's overnight/daytime split. Search results only: no TLT event study with magnitudes; the weekend rule would make about 25 round trips a year, about 5% a year at 1x; the GLD split needs legs that open-to-open fills cannot separate (journal/H-20261209-01.json run_notes). Out.",
+    "Not single-symbol or not about an index: growth/defensive rotation (arXiv:2605.20636, two ETF baskets plus VIX and yields), Asymmetric Reversals (NBER w35840, individual stocks), overnight media sentiment (Gan 2019, individual Dow stocks). Out.",
+    "Earlier screened-out lists: re-opened only where stated above."
+  ],
+  "searches_run": [
+    "internal bar strength on equity ETFs with next-open entry and costs",
+    "cumulative overnight versus intraday returns as a market predictor",
+    "2026 work on short-term S&P 500 reversal after 2020",
+    "price-path shape or acceleration predicting index returns (plus one follow-up on Gulen and Woeppel)",
+    "GLD overnight versus intraday returns",
+    "Monday return conditional on Friday return",
+    "week-of-month macro news cycle in index returns",
+    "TLT reversal after large daily moves",
+    "single-ETF long-only timing rules net of 10 bps, 2025-2026"
+  ],
+  "duplicate_check": "All 11 tested entries, their run_notes and journal/research-2026-12-12.json to journal/research-2026-12-21.json were read in full. Pattern searches of the H- and research- files found no 'Gulen', 'curvature', 'clientele' or 'extrapolat'; 'convexity' appears only as mortgage convexity (journal/research-2026-12-20.json).",
+  "operator_decisions_flagged": [
+    "Guo and Wachter rule (journal/research-2026-12-16.json): still undecided, unchanged, not run. New information: Quantpedia tests its two arms on SPY, long-only. Month 1 held after a rising prior month 2 scores 0.50, against 0.38 after a falling one, the opposite of what the reversal arm needs (weak evidence, since the first is held in more months). The continuation arm agrees with the paper (0.46 against 0.15). That sample covers almost all of the fund's own, so any later test of the rule would no longer be blind.",
+    "Mostly-long QQQ rules: still undecided. No decision in journal/brief-2026-12-22.json, journal/ops-2026-12-22T201955Z.json, journal/risk-2026-12-22T201942Z.json or journal/trades-2026-12-22T145057Z.json.",
+    "Gate 2 rules out slow single-symbol predictors by construction, whatever their evidence; the overnight result above is the clearest case. This is an observation, not a request to change the gate."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-22T221348Z.json). XLE is quarantined and was not read. data/universe.csv has no end dates, so no delisted symbol was left out. No file in data/raw/ was opened.",
+  "references": [
+    "READ in part, through a fetch-and-summarise tool, so figures are as extracted: Gulen, H. and Woeppel, M., Price-Path Convexity and Short-Horizon Return Predictability, https://jfqa.org/wp-content/uploads/2025/05/25822_Price-path-convexity.pdf ; Lou, D., Polk, C. and Skouras, S. (3 June 2026), clientele perspective on the equity premium, https://personal.lse.ac.uk/POLK/research/LPS_ClientelePerspectiveOnEquityPremium_20260603.pdf ; Using Internal Bar Strength as a Key Indicator for Trading Country ETFs, https://arxiv.org/html/2306.12434v1 ; Quantpedia, Earnings-Calendar Seasonality in SPY, https://quantpedia.com/earnings-calendar-seasonality-in-spy-which-month-of-the-quarter-to-own/ ; Xiong, Z., https://arxiv.org/html/2605.20636 ; Gan, B., https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/294408/NZFM2019_BaoqingGan_UTS_Overnight_Sentiment_20190728.pdf",
+    "READ, also through that tool, but no figure used: https://jonathankinlay.com/?p=2199 (IBS, close fills) ; https://arxiv.org/html/2606.04153 (monthly S&P 500 sign model).",
+    "READ, abstract page only: Baldi-Lanfranchi, F., Collin-Dufresne, P. and Daniel, K. (2026), Asymmetric Reversals, https://www.nber.org/papers/w35840",
+    "SEARCH RESULTS ONLY, not read: https://link.springer.com/10.1007/s12197-017-9403-0 (gold day/overnight) ; https://sentimentrader.com/blog/tlt-smashed ; https://cxoadvisory.com/calendar-effects/any-recent-day-of-the-week-anomalies"
+  ]
+}
