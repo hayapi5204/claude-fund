@@ -1,0 +1,52 @@
+{
+  "id": "research-2026-12-23",
+  "author": "alpha-researcher",
+  "ts": "2026-12-23T22:50:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Written after journal/data-2026-12-23T221417Z.json. Project date 2026-12-24, UTC file date 2026-12-23.",
+  "note": "Screen-only log. No journal/H-20261224-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Ten searches turned up nine ideas or sources new to the journal. None gives a rule on one symbol's daily bars with a believable net annual Sharpe near 0.76 (journal/research-2026-12-15.json, unchanged because N is unchanged) and at least 100 round trips. The nearest was the pre-FOMC drift: with 8 meetings a year it would clear gate 2, but it needs a meeting calendar that is not in data/, and the researcher puts it at about 0.48 net at its original published size and below zero at its 2011-2019 size. The rest trade too rarely, need other data, or have no evidence of predicting an index's return.",
+  "screened_out": [
+    "Pre-FOMC drift on SPY (event), re-screened with new evidence. Kurov, Wolfe and Gilbert: mean pre-announcement return 49.2 bps for September 1994 to March 2011, but 4.7 bps (standard error 6.0) over all 70 announcements from April 2011 to December 2019, measured from the prior day's open, close to what this harness could hold. Quantseeker disagrees in part: SPY 1993-2024, close to close, Sharpe about 0.5 to 0.6, flat in 2016-2019 and gaining again since, with no figures by period. Hand calculation with the formula in journal/research-2026-12-15.json (k = 8, h = 2, s about 1.2%): 0.76 needs about 0.66% gross per meeting; 49 bps gives about 0.48; 4.7 bps is less than the 20 bps round trip. Out.",
+    "Day before the quarterly Treasury refunding announcement on TLT (event). The abstract claims a Sharpe above 4, with no return figures on the page read. Four events a year is at most about 84 round trips, so gate 2 fails by construction, and the dates are not in data/. Out.",
+    "Long SPY for the month after a negative last week (mean reversion; Graziani, July 2024 version). The idea was screened in journal/H-20261210-01.json run_notes; the long-only figures are new: Sharpe 0.439 gross and 0.394 net of 10 bps, 1975-2020, invested in about 41% of months. That is about half the hurdle, and about 60 round trips here. Out.",
+    "Average stock skewness as an S&P 500 futures predictor (mean reversion; Jondeau, Wang, Yan and Zhang 2020). The authors' 2019 draft reports a timing Sharpe of 0.47 against 0.24 for buy-and-hold, a difference 'not statistically different from 0'. The signal averages skewness across individual stocks, so it cannot be built from one ETF's bars, and it is monthly. It does not support a one-index skewness rule, so the entry in journal/research-2026-12-18.json stands. Out.",
+    "Abnormal volume as an index signal (mean reversion). The high-volume premium papers the search returned concern individual stocks (titles only, not read). The one index-level paper read (Chang, Cheng and Khorana 2004) links volume to the size of moves, not their direction, and tests no trading rule. Out.",
+    "Same-weekday momentum (trend; Da and co-author). A cross-section of individual stocks, 1963-2021; no index or ETF result in the part read. Out.",
+    "News sentiment on the S&P 500 (event/text). Bajgai and Zhou (2026), daily, 2008-2023: walk-forward AUC between 0.48 and 0.49 with the main model, strategy Sharpe -0.17 at 0.1% costs, and 'No strategy beats buy-and-hold'. No news feed is in data/ either. Out.",
+    "VIX term structure as an SPY switch (carry proxy). Needs VIX and VIX3M, which are not in data/. The one paper opened returned no text, so the size of any effect is unknown to the researcher. Not judged on evidence; out on data.",
+    "High-low range or close location as a weekly index signal (mean reversion). Search results only: by title, the papers forecast the high and low prices themselves. None was read, so this is absence of a lead, not evidence against the idea. The daily version (internal bar strength) was dropped in journal/research-2026-12-22.json. Out.",
+    "Gold calendar or weekly patterns on GLD (event). The search returned mostly sources already used in the journal and nothing with new magnitudes. Out."
+  ],
+  "carried_forward": [
+    "Price-path convexity on SPY (journal/research-2026-12-22.json closest_call): no new information, not written. If its 0.44 estimate is right, the researcher's hand calculation puts the chance of a measured 0.76 at about 2%, and such a pass would be mostly luck: the expected true Sharpe would still be below the 0.6304 of holding SPY (journal/H-20261211-02.json validator_notes).",
+    "Guo and Wachter rule (journal/research-2026-12-16.json) and mostly-long QQQ rules: no operator decision found in tonight's brief, ops, risk or trades files. Neither was run or re-specified.",
+    "All earlier screened-out lists: re-opened only where stated above."
+  ],
+  "flags_for_operator": [
+    "The 2026-12-22 bar is missing from all nine usable files in data/raw/ even after tonight's 22:14Z refresh: each goes from 2026-12-21 to 2026-12-23 (date-only search, no prices read). journal/risk-2026-12-23T202005Z.json reported the gap before the refresh. research/validate.py does not catch it: a file is compared with a reference file's sessions, and without a reference only gaps of more than 3 business days are flagged, so a single session missing everywhere passes. Until it is filled, the open-to-open return from 2026-12-21 spans two sessions.",
+    "Data gaps: an FOMC calendar on its own now looks less useful than earlier logs suggested, given the 2011-2019 figures above."
+  ],
+  "duplicate_check": "Read in full: the 11 tested entries with their run_notes and validator_notes, and journal/research-2026-12-12.json to journal/research-2026-12-22.json. Pattern searches of the H- and research- files found no 'Kurov', 'refunding', 'payment cycle', 'same weekday', 'abnormal volume', 'news sentiment', 'VIX3M' or 'term structure'.",
+  "searches_run": [
+    "pre-FOMC drift after 2015",
+    "pre-FOMC drift, updated samples 2020-2025",
+    "abnormal volume and index returns",
+    "within-month momentum and reversal, 2025-2026",
+    "high-low range or close location and weekly index returns",
+    "Treasury within-month seasonality and refunding",
+    "index skewness and index futures returns",
+    "GLD timing rules, 2026",
+    "daily news sentiment and S&P 500 returns",
+    "VIX term structure timing of SPY"
+  ],
+  "references": [
+    "READ through a fetch-and-summarise tool, so figures are as extracted: Kurov, Wolfe and Gilbert, The Disappearing Pre-FOMC Announcement Drift (September 2020 draft), https://www.skidmore.edu/economics/documents/KurovWolfeGilbert-TheDisappearingPre-FOMC-Announce-Drift-200914.pdf ; Quantseeker, Trading the Fed, https://www.quantseeker.com/p/trading-the-fed-the-pre-fomc-drift ; Zhang, Jondeau, Wang and Yan, Skewness and Index Futures Return (January 2019 draft), https://acfr.aut.ac.nz/__data/assets/pdf_file/0019/261622/SPFuturesAndSkew.pdf ; Bajgai and Zhou (2026), IJFS 14, 151, https://mdpi-res.com/d_attachment/ijfs/ijfs-14-00151/article_deploy/ijfs-14-00151.pdf",
+    "READ IN PART, same tool, end of text not reached: Graziani, Time Series Reversal: A Payment Cycle Friction (July 2024), https://afajof.org/management/viewp.php?n=133448 ; Same Weekday Momentum, https://academicweb.nd.edu/~zda/Same_Weekday_Momentum.pdf ; Chang, Cheng and Khorana (2004), https://repository.hku.hk/bitstream/10722/112202/1/Content.pdf ; Harvey, Mazzoleni and Melone (December 2025 version; already the source of journal/H-20261210-01.json, nothing new used), https://afajof.org/management/viewp.php?n=144452",
+    "READ, abstract page only: Pre-Refunding Announcement Gains in U.S. Treasurys, https://ideas.repec.org/p/osf/socarx/xucf8.html ; Skewness and index futures return (Journal of Futures Markets 40(11), 2020), https://ideas.repec.org/a/wly/jfutmk/v40y2020i11p1648-1664.html ; Anticipatory Market Behavior Around FOMC Press Conferences (thesis; no figures, not used), https://jyx.jyu.fi/handle/123456789/110990",
+    "OPENED, no text returned: https://english.phbs.pku.edu.cn/uploadfile/2024/0530/20240530092144610.pdf (VIX term structure)",
+    "SEARCH RESULTS ONLY, not read: Gervais, Kaniel and Mingelgrin (2001), https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:3:p:877-919 ; Predictability of the daily high and low of the S&P 500 index, https://ideas.repec.org/p/pra/mprapa/62664.html",
+    "RECOLLECTION ONLY: none relied on."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-23T221417Z.json). XLE is quarantined and was not read. data/universe.csv has no end dates, so no delisted symbol was left out. In data/raw/ only bar dates were searched; no price was read."
+}
