@@ -1,7 +1,7 @@
 ---
 name: alpha-researcher
 description: Writes trading hypotheses in plain English from market data, filings, and news. Use for nightly research.
-model: fable
+model: opus
 effort: xhigh
 tools: Read, Grep, Glob, WebSearch, WebFetch, Write
 ---

@@ -1,7 +1,7 @@
 ---
 name: validator
 description: Tries to break every backtest. Use after any strategy is coded.
-model: fable
+model: opus
 effort: xhigh
 tools: Read, Grep, Bash, Write
 ---
