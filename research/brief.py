@@ -28,10 +28,24 @@ def load_journal():
 
 
 def parse_ts(s):
-    try:
-        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-    except Exception:
-        return None
+    # journal files use both 2026-12-14T15:17:52Z and 2026-12-14T151752Z
+    for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H%M%SZ"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            continue
+    return None
+
+
+def current_breaches(js, now, since):
+    """Risk checks with a breach that are under 24 hours old, or that are the
+    latest check (Friday's breach must still show on Monday). A check whose
+    time cannot be read counts as current, so a breach is never hidden."""
+    risk = [(parse_ts(d.get("ts")), d) for d in js
+            if d.get("_file", "").startswith("risk-")]
+    latest = max((t for t, _ in risk if t), default=None)
+    return [d for t, d in risk if d.get("breaches")
+            and (t is None or t >= since or t == latest)]
 
 
 def data_age_bars(now):
@@ -68,8 +82,7 @@ def build(now=None, broker=True):
     approved = [d for d in tested if d.get("verdict") == "APPROVE"]
     rejects = Counter(d.get("failed_gate") for d in tested if d.get("verdict") == "REJECT")
     top = rejects.most_common(1)
-    breaches = [d for d in js if d.get("_file", "").startswith("risk-")
-                and d.get("breaches") and (parse_ts(d.get("ts", "")) or now) >= since]
+    breaches = current_breaches(js, now, since)
     quarantined = [d["_file"] for d in js if d.get("verdict") == "QUARANTINED"]
     reg_path = os.path.join(ROOT, "registry", "approved.json")
     reg = json.load(open(reg_path)) if os.path.exists(reg_path) else []
