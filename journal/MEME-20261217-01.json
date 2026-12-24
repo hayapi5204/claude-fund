@@ -1,0 +1,12 @@
+{
+  "id": "MEME-20261217-01",
+  "author": "thread: Build memecoin paper-trading bot",
+  "ts": "2026-12-17T02:00:00Z",
+  "hypothesis": "A Solana new-pair 1h-breakout bot (liquidity >= $15k, age <= 48h, 1h volume >= $10k, RugCheck filter, TP +60% / SL -35% / 6h time exit) has positive expectancy after costs, as claimed in an X post ($126.90 -> $9,358.10 overnight).",
+  "prior": "Low. The post's own numbers disagree (41W/19L = 60 trades vs '57 executed'; 71.93% = 41/57).",
+  "inputs": ["memebot/memebot.py", "memebot/config.json"],
+  "stage": "paper only, not a candidate for registry/approved.json",
+  "gates": "memebot/README.md (5 bot gates: >=30 closed, 2% exit stress > 0, top-3 removed > -10%, max DD <= 20%, complete logs); first verdict after 14 days and 30 closed trades",
+  "verdict": "OPEN",
+  "n_trials_to_date": "counted in memebot/runtime/state.json analyzed_total"
+}

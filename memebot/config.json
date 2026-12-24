@@ -1,0 +1,40 @@
+{
+  "_note": "Risk limits. The bot only reads this file; it never writes it. Edit by hand only.",
+  "start_balance_usd": 1000.0,
+  "position_pct_of_cash": 5.0,
+  "max_open_positions": 5,
+  "reentry_cooldown_hours": 12,
+  "max_price_impact_pct": 1.9,
+  "take_profit_pct": 60.0,
+  "stop_loss_pct": 35.0,
+  "max_hold_hours": 6.0,
+  "exit_slippage_pct": 1.0,
+
+  "min_liquidity_usd": 15000,
+  "max_pair_age_hours": 48,
+  "min_volume_h1_usd": 10000,
+  "fallback_h1_change_pct": 8.0,
+  "rug_max_score_normalised": 60,
+
+  "cycle_minutes": 10,
+  "max_candidates_per_cycle": 60,
+  "quote_slippage_bps": 300,
+  "jupiter_price_impact_is_fraction": true,
+  "timezone_offset_hours": 9,
+
+  "min_request_interval_seconds": {
+    "api.dexscreener.com": 1.2,
+    "api.geckoterminal.com": 2.5,
+    "lite-api.jup.ag": 1.2,
+    "api.rugcheck.xyz": 1.5
+  },
+
+  "gates": {
+    "min_days": 14,
+    "min_closed_trades": 30,
+    "stress_exit_slippage_pct": 2.0,
+    "outlier_top_n": 3,
+    "outlier_floor_pct_of_start": -10.0,
+    "max_drawdown_pct_of_start": 20.0
+  }
+}
