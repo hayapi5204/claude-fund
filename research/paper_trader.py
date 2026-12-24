@@ -20,6 +20,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from backtest import backtest
+from panel import load_panel, panel_path
 from sizing import ewma_vol, weight
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,7 +74,10 @@ def pre_trade(notional, gross, equity, c, halted):
 def load_strategy(path):
     spec = importlib.util.spec_from_file_location("s", os.path.join(ROOT, path))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m.signal
+    return m
+
+
+UNREADABLE = 999     # data age that makes required_action block trading
 
 
 def targets():
@@ -94,14 +98,47 @@ def data_age(bars, now):
     return max(int(np.busday_count(last + np.timedelta64(1, 'D'), today + np.timedelta64(1 if now.hour >= 21 else 0, 'D'))), 0)
 
 
+def plan_panel(t, mod, equity, now):
+    """Rows of `detail` and the data age for one multi-symbol target. If its
+    data cannot be used, nothing new is traded today, but the closes that can
+    be read are kept so that a flatten still works."""
+    closes, ages = {}, []
+    for s in mod.SYMBOLS:
+        p = panel_path(s, ROOT)
+        if os.path.exists(p):
+            b = pd.read_csv(p, index_col=0, parse_dates=True)
+            closes[s] = float(b["close"].iloc[-1]); ages.append(data_age(b, now))
+    try:
+        panel = load_panel(mod.SYMBOLS, ROOT)
+        weights = mod.signal(panel)
+        daily = backtest(panel, weights)
+    except (ValueError, FileNotFoundError) as e:
+        return [{"id": t["id"], "symbol": s, "signal": None, "target_notional": 0.0,
+                 "last_close": c, "error": str(e)} for s, c in closes.items()], UNREADABLE
+    sigma = float(ewma_vol(daily).iloc[-1])
+    mu = float(t.get("mu", daily.mean() * 252))
+    w = weight(sigma, mu)          # eq. (12) sizes the strategy as a whole
+    rows = [{"id": t["id"], "symbol": s, "signal": round(float(x), 4),
+             "sigma": round(sigma, 4), "mu": round(mu, 4), "weight": round(w, 4),
+             "target_notional": round(float(x) * w * equity, 2),
+             "last_close": closes[s]} for s, x in weights.iloc[-1].items()]
+    return rows, min(ages)         # a delisted symbol stops; load_panel rejects a stale one
+
+
 def plan(tgts, equity, now):
     """Target notional per symbol, plus the oldest data age seen."""
     want, ages, detail = {}, [0], []
     for t in tgts:
+        mod = load_strategy(t["strategy"])
+        if hasattr(mod, "SYMBOLS"):
+            rows, age = plan_panel(t, mod, equity, now)
+            for d in rows:
+                want[d["symbol"]] = want.get(d["symbol"], 0.0) + d["target_notional"]
+            ages.append(age); detail += rows
+            continue
         bars = pd.read_csv(os.path.join(ROOT, "data", "raw", f"{t['symbol']}_1d.csv"),
                            index_col=0, parse_dates=True)
-        sig_fn = load_strategy(t["strategy"])
-        sig = sig_fn(bars)
+        sig = mod.signal(bars)
         daily = backtest(bars, sig)
         sigma = float(ewma_vol(daily).iloc[-1])
         mu = float(t.get("mu", daily.mean() * 252))
