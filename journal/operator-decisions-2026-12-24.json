@@ -1,0 +1,22 @@
+{
+  "id": "operator-decisions-2026-12-24",
+  "author": "operator (recorded by the research thread)",
+  "ts": "2026-12-24T10:54:28Z",
+  "note": "Operator answers to questions the alpha-researcher kept raising in journal/research-2026-12-16.json .. journal/research-2026-12-23.json. This is a decision log, not a trial: it has no sr_daily, gates or verdict key, so research/gates.py journal_trials() does not count it. Do not raise these questions again unless the condition under revisit_if is met.",
+  "decisions": [
+    {
+      "question": "Allow mostly-long QQQ rules as hypotheses?",
+      "answer": "no",
+      "source": "Operator's own answer on a decision card, 2026-12-24T10:54:28Z.",
+      "reason": "Such rules could pass the seven gates mainly on QQQ's own rise during the test period, because the gates do not compare against buy-and-hold.",
+      "revisit_if": "A comparison against buy-and-hold of the same symbol is added to the gates (.claude/skills/backtest-gates/SKILL.md, research/gates.py)."
+    },
+    {
+      "question": "Spend a trial on the Guo and Wachter newsy-month rule for SPY (journal/research-2026-12-16.json)?",
+      "answer": "no",
+      "source": "Operator's answer on a decision card, 2026-12-24, as reported by the project coordinator (the card itself could not be attached to this thread).",
+      "reason": "Not given. The rule gets no trial.",
+      "revisit_if": "The operator raises it again."
+    }
+  ]
+}
