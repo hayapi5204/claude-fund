@@ -2,11 +2,14 @@
 
 A strategy file defines `signal(bars) -> pd.Series` (+1/0/-1, decided at
 the close). bars is a DataFrame indexed by UTC date with open/high/low/close/volume.
+A multi-symbol strategy defines `signal(panel) -> pd.DataFrame` of weights
+instead (research/panel.py) and goes through the same seven gates.
 """
 import glob, json, os
 import numpy as np
 import pandas as pd
 from backtest import backtest, deflated_sharpe
+from panel import truncate
 
 FEE, SLIP = 5, 5
 
@@ -17,6 +20,14 @@ def ann_sharpe(daily):
 
 
 def round_trips(signal):
+    """Units of capital bought and sold again. For a table of weights the
+    turnover is summed over symbols first, so moving everything from one symbol
+    to another is one round trip and splitting a trade over symbols adds none.
+    Daily rebalancing of drifted weights is not counted."""
+    if isinstance(signal, pd.DataFrame):
+        pos = signal.shift(1).fillna(0)
+        turnover = pos.diff().abs().fillna(pos.abs()).to_numpy().sum()
+        return int((turnover + 1e-9) // 2)
     pos = signal.shift(1).fillna(0)
     return int(pos.diff().abs().fillna(pos.abs()).sum() // 2)
 
@@ -25,6 +36,12 @@ def lookahead_ok(strategy, bars, checks=20):
     """Truncation test: the signal at date t must not change when every
     bar after t is removed."""
     full = strategy(bars)
+    if isinstance(bars, dict):
+        for i in np.linspace(len(full) // 4, len(full) - 2, checks).astype(int):
+            part = strategy(truncate(bars, i + 1))
+            if not np.allclose(part.iloc[-1], full.iloc[i], equal_nan=True):
+                return False
+        return True
     for i in np.linspace(len(bars) // 4, len(bars) - 2, checks).astype(int):
         part = strategy(bars.iloc[: i + 1])
         if not np.isclose(part.iloc[-1], full.iloc[i], equal_nan=True):
