@@ -1,0 +1,56 @@
+{
+  "id": "research-2026-12-24",
+  "author": "alpha-researcher",
+  "ts": "2026-12-24T22:50:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Written after journal/data-2026-12-24T221354Z.json. Project date 2026-12-25, UTC file date 2026-12-24.",
+  "note": "Screen-only log. No journal/H-20261225-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Thirteen searches turned up ten ideas or sources new to the journal. None gives a rule on one symbol's daily bars with a believable net annual Sharpe near 0.76 (journal/research-2026-12-15.json, unchanged because N is unchanged) and at least 100 round trips. The two nearest are a short-TLT rule for the first days of the month, at about 0.64 on its full in-sample size, and holding SPY except on days T-8 to T-4, at about 0.62. The first needs a second symbol. The second is a mostly-long SPY rule that does no better than holding SPY (0.6304, journal/H-20261211-02.json validator_notes). The rest are too small for a 20 bps round trip, too rare for gate 2, re-test trend, or need data that is not in data/.",
+  "screened_out": [
+    "Hold SPY except on days T-8 to T-4 before month-end (event). Dash for Cash, S&P 500, 1980-2013: -3.4% annualized on T-8 to T-4 against 17.5% on other days and 28.6% on T-3 to T+3; the paper calls the T-8 to T-4 returns indistinguishable from zero. Hand calculation, using SPY's mean of 4.72 bps a day (journal/H-20261210-01.json validator_notes) and daily sd of about 1.19% (journal/research-2026-12-21.json): about 12.7% a year gross on the 192 days held, less 2.4% for 12 round trips, at 16.5% volatility, or about 0.62 net. Shorting only those five days earns about 7 bps gross per event against a 20 bps cost. The rule also contains the window rejected in journal/H-20261208-04.json. Out.",
+    "Short TLT for the first five days of the month when stocks beat bonds over the first 15 sessions (event; Beyond Passive, TLT and VTI, August 2002 to June 2025). The reported shift is 0.68 points per trade, with fills at the close, slippage not modelled, and the window chosen in sample. With the formula in journal/research-2026-12-15.json (k about 7.3, h = 5, s about 0.9%), that full size gives about 0.64 net. It needs a second symbol, which signal() does not receive. The article's month-end long TLT leg is the idea already rejected in journal/H-20261209-02.json. Out.",
+    "Narrow-range (NR7) breakout on GLD (trend). A paywalled Quantified Strategies page reports 445 trades, 0.3% average gain and 21% time in market; rules, sample dates, fills and costs are not visible. If 0.3% is before costs, 20 bps leaves 0.1% a trade, or about 2% a year (about 0.25 net at the researcher's volatility estimate), and 40 bps at 2x costs fails gate 3. A second test (1,530 gold bars, 2021-2026) enters intraday and says its small edge may mostly reflect gold's rise. Out.",
+    "Fading gold's 2-sd days on the next day (mean reversion; CESifo working paper 8445, 2009-2020). 0.07% per trade after up days and 0.15% after down days, before costs, neither distinguishable from random trading. The profitable version enters during the abnormal day itself, which daily bars cannot do. Out.",
+    "Nonlinear or S-shaped trend, where moderate trends continue and extreme ones reverse (trend). Two sources, 53 and 50 futures markets. Neither gives a Sharpe ratio for the S&P 500, gold or a Treasury contract alone in the text read, and arXiv:2611.15646 says its market-level gains are not statistically confirmed. It is another trend estimator, so a re-test, like the entry in journal/research-2026-12-20.json. Out.",
+    "Speculation sentiment on SPY (mean reversion; monthly share changes in six leveraged ETFs). One sd is followed by a 1.14% move in the S&P 500 next month (t 2.57), or 1.19% after 2009 (t 1.93, R2 0.02). The sign convention was not checked. By the formula in journal/research-2026-12-16.json, the post-2009 R2 implies about 0.39 before costs. It needs shares outstanding, which are not in data/, and a monthly long/flat rule fails gate 2. Out.",
+    "Candlestick patterns on SPY (mean reversion). As summarised by CXO Advisory, Marshall, Young and Rose find no evidence that 28 signals predict prices (Dow stocks, 1992-2002). A 2023 working paper finds some patterns useful to a random forest on SPY, but shows it at $0.05 a trade and offers no fixed rule. Out.",
+    "Follow-through day on SPY or QQQ (trend). The one page read cites a 2008 study with success rates 'near a coin flip'; it gives no signal count or forward returns. Out.",
+    "Treasury futures roll on TLT or IEF (event). Search results only, no return study found. Four rolls a year is at most about 84 round trips, so gate 2 fails by construction. Out.",
+    "Serial dependence in SPY's intraday price changes (mean reversion; arXiv:2511.06177). Needs quote data and reports no trading result. Out."
+  ],
+  "carried_forward": [
+    "Trend rules generally: new evidence against re-opening them. A test of 6,406 simple technical rules on 41 national indices finds no developed market predictable in 2009-2016, and says gains are 'quickly offset by moderate transaction costs'.",
+    "Guo and Wachter rule (journal/research-2026-12-16.json): still not recommended and not run. An earlier draft (May 2025) reports 0.668% a month at 5% monthly volatility, about 0.46 a year by hand calculation, in line with the 0.4 already on file.",
+    "Price-path convexity (journal/research-2026-12-22.json) and mostly-long QQQ rules: nothing new. No operator decision on any of these was found.",
+    "All earlier screened-out lists: re-opened only where stated above."
+  ],
+  "flags_for_operator": [
+    "Resolved: the missing 2026-12-22 bar reported in journal/research-2026-12-23.json is now present in all nine usable files in data/raw/ (date-only search). The gap in research/validate.py that let it through was described there; the file was not re-checked for a fix.",
+    "Corrected by the nightly routine: the daytime runs of 2026-12-24 did happen (journal/brief-2026-12-24.json, journal/trades-2026-12-24T144908Z.json, journal/risk-2026-12-24T201945Z.json, journal/ops-2026-12-24T202003Z.json). The researcher's checkout was one trading day behind origin/main, so its searches did not cover those files. None of them carries sr_daily, so N stays 11.",
+    "Second symbol in signal(): the short-TLT rule above is the clearest example so far of an idea blocked only by this, but at its full in-sample size it still falls short of gates 6 and 7. This is an observation, not a request."
+  ],
+  "duplicate_check": "Read in full: journal/research-2026-12-12.json to journal/research-2026-12-23.json, and the hypothesis text, validator_notes and run_notes of journal/H-20261209-01.json, journal/H-20261210-01.json, journal/H-20261211-01.json and journal/H-20261211-02.json. For the other six H- files only the idea, family, symbol and headline result lines were read; journal/BH-SPY.json was not opened. Pattern searches of the H- and research- files found no 'speculation sentiment', 'Marshall', 'S-shaped', 'follow-through', 'candlestick', 'futures roll' or 'VTI'. 'NR7' appears only as a search term in journal/research-2026-12-19.json, and T-8 to T-4 only as background in journal/H-20261208-04.json.",
+  "searches_run": [
+    "Treasury futures roll and predictable returns",
+    "ETF flows and later S&P 500 returns",
+    "nonlinear time-series momentum on single markets",
+    "S&P 500 returns on T-8 to T-4 before month-end",
+    "candlestick patterns on ETFs and indices after costs",
+    "range contraction and breakout on daily bars",
+    "gold returns after extreme daily moves",
+    "follow-through day statistics",
+    "price-only S&P 500 timing papers, December 2026",
+    "Marshall, Young and Rose on candlesticks",
+    "TLT own-price timing rules, 2022-2026",
+    "S&P 500 weekly serial dependence, 2010-2025",
+    "utilities, small-cap and mid-month calendar rules, 2026"
+  ],
+  "references": [
+    "READ through a fetch-and-summarise tool, so figures are as extracted: Dash for Cash (working version), https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf ; Two Calendar Effects at the Month Boundary, https://beyondpassive.substack.com/p/two-calendar-effects-at-the-month ; CESifo working paper 8445, https://www.ifo.de/DocDL/cesifo1_wp8445.pdf ; technical rules on 41 indices, https://link.springer.com/10.1007/s11408-023-00433-2 ; Guo and Wachter, May 2025 draft, https://afajof.org/management/viewp.php?n=168756 ; arXiv:2511.06177, https://arxiv.org/pdf/2511.06177v1 ; gold NR7 blog test, https://www.mql5.com/en/blogs/post/785451 ; https://www.luxalgo.com/library/concept/follow-through-day/ ; Quantseeker on the turn of the month (results are images, no figure used), https://www.quantseeker.com/p/turn-of-the-month-strategies-do-they",
+    "READ IN PART, same tool, end of text not reached: arXiv:2611.15646, https://arxiv.org/pdf/2611.15646 ; Speculation Sentiment, https://cambridge.org/core/services/aop-cambridge-core/content/view/846E44374D60D2760DFE5CE4B291F4EA/S0022109022000291a.pdf/speculation-sentiment.pdf ; Technical analysis with machine learning classification algorithms (December 2023), https://www.aeaweb.org/conference/2024/program/paper/39bh2s45",
+    "READ, visible part of a paywalled page only: https://quantifiedstrategies.substack.com/p/price-compression-trading-strategy ; https://www.cxoadvisory.com/momentum-investing/s-shaped-time-series-momentum ; https://www.cxoadvisory.com/technical-trading/candlesticks-fiddlesticks/",
+    "SEARCH RESULTS ONLY, not read: Nonlinear Time Series Momentum, https://papers.ssrn.com/abstract=5933974 ; A descriptive study of US Treasury rolls, https://www.cmegroup.com/market-data/files/a-descriptive-study-of-us-treasury-rolls-aug-20-2018.pdf",
+    "RECOLLECTION ONLY: none relied on."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-24T221354Z.json). XLE is quarantined and was not read. By the earlier logs (journal/research-2026-12-23.json), data/universe.csv has no end dates, so no delisted symbol was left out; it was not re-opened tonight. In data/raw/ only bar dates and available_at stamps were searched; no price was read."
+}
