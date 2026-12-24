@@ -55,6 +55,42 @@ def check(df, actions=None, ref_index=None):
     return problems
 
 
+RATE_MIN, RATE_MAX = -1.0, 25.0   # annual %, sanity band for a T-bill yield
+
+
+def check_rate(df):
+    """Checks for a cash-rate file (columns rate, daily)."""
+    problems = []
+    if not df.index.is_monotonic_increasing or df.index.has_duplicates:
+        problems.append("timestamps do not only move forward")
+    if df["rate"].isna().any():
+        problems.append(f"missing rate on {int(df['rate'].isna().sum())} rows")
+    bad = df[(df["rate"] < RATE_MIN) | (df["rate"] > RATE_MAX)]
+    if len(bad):
+        problems.append(f"rate outside [{RATE_MIN}, {RATE_MAX}]% on {len(bad)} rows, "
+                        f"first {bad.index[0].date()}")
+    return problems
+
+
+def _quarantine(path, problems):
+    qdir = os.path.join(ROOT, "data", "quarantine"); os.makedirs(qdir, exist_ok=True)
+    shutil.move(path, os.path.join(qdir, os.path.basename(path)))
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rec = {"id": f"quarantine-{os.path.basename(path)}", "author": "data-pipeline",
+           "inputs": [os.path.relpath(path, ROOT)], "verdict": "QUARANTINED",
+           "problems": problems, "ts": ts}
+    with open(os.path.join(ROOT, "journal", f"quarantine-{ts.replace(':', '')}-"
+                           f"{os.path.basename(path)}.json"), "w") as f:
+        json.dump(rec, f, indent=2)
+
+
+def validate_rate_file(path):
+    problems = check_rate(pd.read_csv(path, index_col=0, parse_dates=True))
+    if problems:
+        _quarantine(path, problems)
+    return problems
+
+
 def validate_file(path, ref_path=None):
     df = pd.read_csv(path, index_col=0, parse_dates=True)
     act_path = path.replace("_1d.csv", "_actions.csv")
@@ -64,15 +100,7 @@ def validate_file(path, ref_path=None):
            if ref_path and os.path.abspath(ref_path) != os.path.abspath(path) else None)
     problems = check(df, actions, ref)
     if problems:
-        qdir = os.path.join(ROOT, "data", "quarantine"); os.makedirs(qdir, exist_ok=True)
-        shutil.move(path, os.path.join(qdir, os.path.basename(path)))
-        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        rec = {"id": f"quarantine-{os.path.basename(path)}", "author": "data-pipeline",
-               "inputs": [os.path.relpath(path, ROOT)], "verdict": "QUARANTINED",
-               "problems": problems, "ts": ts}
-        with open(os.path.join(ROOT, "journal", f"quarantine-{ts.replace(':', '')}-"
-                               f"{os.path.basename(path)}.json"), "w") as f:
-            json.dump(rec, f, indent=2)
+        _quarantine(path, problems)
     return problems
 
 

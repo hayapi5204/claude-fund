@@ -1,0 +1,18 @@
+{
+  "id": "baseline-XLU",
+  "author": "data-pipeline",
+  "kind": "buy-and-hold baseline",
+  "inputs": [
+    "data/raw/XLU_1d.csv"
+  ],
+  "first": "2006-01-03",
+  "last": "2026-12-11",
+  "years": 20.91,
+  "annual_sharpe": 0.5288,
+  "annual_sharpe_excess_cash": 0.4352,
+  "t": 2.4182,
+  "total_return": 4.3387,
+  "max_drawdown": -0.4661,
+  "held_out_sharpe": 0.6047,
+  "ts": "2026-12-15T09:05:34Z"
+}

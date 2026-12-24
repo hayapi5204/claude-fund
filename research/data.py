@@ -7,6 +7,12 @@
   A symbol whose history the free source no longer has is logged, not dropped
   silently, so survivorship bias stays visible.
 - Each file is validated before any agent reads it (research/validate.py).
+- Cash rate: the 13-week T-bill discount yield (Yahoo ^IRX, annual %) as
+  data/raw/RATE_IRX_1d.csv, with `daily` = rate / 100 / 252 for the cash
+  return of one session.
+- Market calendar: NYSE full-day closures (research/market_calendar.py) as
+  data/raw/calendar.csv. FOMC, CPI and payroll dates are pending: their
+  official sources are not reachable from the research environment yet.
 
 Usage: python research/data.py [start=2006-01-01]
 """
@@ -15,7 +21,8 @@ from datetime import datetime, timezone
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from validate import validate_file
+from validate import validate_file, validate_rate_file
+from market_calendar import market_closures
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
@@ -54,6 +61,26 @@ def fetch(symbol, start, end=None):
     return bars, actions
 
 
+def fetch_rate(start, end=None, ticker="^IRX"):
+    """Cash rate bars: annual % and the per-session cash return."""
+    import yfinance as yf
+    df = yf.Ticker(ticker).history(start=start, end=end, auto_adjust=False)
+    if df.empty:
+        return None
+    df = drop_unfinished(df)
+    df.index = pd.DatetimeIndex(df.index.date).tz_localize("UTC")
+    df.index.name = "date"
+    out = pd.DataFrame({"rate": df["Close"].astype(float)})
+    out["daily"] = out["rate"] / 100 / 252
+    return add_available_at(out)
+
+
+def write_calendar(start):
+    path = os.path.join(RAW, "calendar.csv")
+    market_closures(start).to_csv(path, index=False)
+    return path
+
+
 def main(start="2006-01-01"):
     os.makedirs(RAW, exist_ok=True)
     uni = pd.read_csv(os.path.join(ROOT, "data", "universe.csv"))
@@ -73,6 +100,20 @@ def main(start="2006-01-01"):
             report["quarantined"][s] = problems
         else:
             report["fetched"].append(s)
+    rate = fetch_rate(start)
+    if rate is None:
+        report["unavailable"].append("RATE_IRX")
+    else:
+        path = os.path.join(RAW, "RATE_IRX_1d.csv"); rate.to_csv(path)
+        problems = validate_rate_file(path)
+        if problems:
+            report["quarantined"]["RATE_IRX"] = problems
+        else:
+            report["fetched"].append("RATE_IRX")
+    write_calendar(start)
+    report["calendar"] = {"file": "data/raw/calendar.csv",
+                          "events": ["market_holiday", "market_closure"],
+                          "pending": ["fomc", "cpi", "payrolls"]}
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(os.path.join(ROOT, "journal", f"data-{ts.replace(':', '')}.json"), "w") as f:
         json.dump({"id": "data-refresh", "author": "data-pipeline", **report, "ts": ts}, f, indent=2)
