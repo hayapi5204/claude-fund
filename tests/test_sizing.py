@@ -1,9 +1,9 @@
-import os, sys
+import os, sys, tomllib
 import numpy as np
 import pandas as pd
 import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "research"))
-from sizing import weight, ewma_vol
+from sizing import CAP, weight, ewma_vol
 
 
 def test_worked_example():
@@ -13,7 +13,13 @@ def test_worked_example():
 
 
 def test_cap_binds():
-    assert weight(0.05, 0.20) == 0.30
+    assert weight(0.05, 0.20) == 0.29
+
+
+def test_cap_leaves_room_below_the_risk_limit():
+    path = os.path.join(os.path.dirname(__file__), "..", "risk", "limits.toml")
+    with open(path, "rb") as f:
+        assert CAP < tomllib.load(f)["max_strategy_weight"]
 
 
 def test_vol_target_binds():

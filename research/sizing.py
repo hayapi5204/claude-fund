@@ -1,18 +1,19 @@
 """Position sizing of Section V-A, equations (8)-(12).
 
-w_t = min( sigma* / sigma_hat_t,  f* / 4,  0.30 )
+w_t = min( sigma* / sigma_hat_t,  f* / 4,  0.29 )
   sigma*      target volatility, 12% a year                       (8)
   sigma_hat_t EWMA volatility, RiskMetrics lambda = 0.94          (9)
   f*          Kelly fraction mu / sigma^2                         (10)
   f*/4        quarter Kelly                                       (11)
-  0.30        max_strategy_weight from risk/limits.toml           (12)
+  0.29        max_strategy_weight (0.30, risk/limits.toml) less   (12)
+              a 0.01 buffer, so price drift does not breach it
 """
 import numpy as np
 import pandas as pd
 
 TARGET_VOL = 0.12
 LAMBDA = 0.94
-CAP = 0.30
+CAP = 0.29  # sizing target; the hard limit stays 0.30 in risk/limits.toml
 
 
 def ewma_vol(daily_returns, lam=LAMBDA):
