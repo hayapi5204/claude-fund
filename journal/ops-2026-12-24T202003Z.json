@@ -1,0 +1,76 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-24T202003Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-24T201945Z.json",
+    "journal/risk-2026-12-24T151951Z.json",
+    "journal/ops-2026-12-24T152005Z.json",
+    "journal/data-2026-12-24T201924Z.json",
+    "journal/equity_peak.json",
+    "data/raw/SPY_1d.csv",
+    "data/raw/QQQ_1d.csv",
+    "data/raw/IWM_1d.csv",
+    "data/raw/TLT_1d.csv",
+    "data/raw/IEF_1d.csv",
+    "data/raw/GLD_1d.csv",
+    "data/raw/EFA_1d.csv",
+    "data/raw/EEM_1d.csv",
+    "data/raw/XLU_1d.csv"
+  ],
+  "last_bar_by_symbol": {
+    "SPY": "2026-12-23",
+    "QQQ": "2026-12-23",
+    "IWM": "2026-12-23",
+    "TLT": "2026-12-23",
+    "IEF": "2026-12-23",
+    "GLD": "2026-12-23",
+    "EFA": "2026-12-23",
+    "EEM": "2026-12-23",
+    "XLU": "2026-12-23"
+  },
+  "data_age_bars_by_symbol": {
+    "SPY": 1,
+    "QQQ": 1,
+    "IWM": 1,
+    "TLT": 1,
+    "IEF": 1,
+    "GLD": 1,
+    "EFA": 1,
+    "EEM": 1,
+    "XLU": 1
+  },
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "Last bar in every data/raw/*_1d.csv is 2026-12-23 (available_at 2026-12-23T21:00:00Z). Data was refreshed at 20:19:24Z (journal/data-2026-12-24T201924Z.json). The 2026-12-24 session is an early close at 18:00Z and is complete, but its bar is absent in every file, so it counts as missing. Completed New York sessions after 2026-12-23: 1, so age = 1, within max_data_age_bars = 2 (risk/limits.toml). Consistent with journal/risk-2026-12-24T201945Z.json (data_age observed 1). XLE is quarantined per the data journal; data/quarantine/ was not read."
+    },
+    "risk_limits_this_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-24T201945Z.json: max_strategy_weight FAIL. SPY weight observed 0.30153 vs cap 0.30 (over by 0.00153, about 153.91 USD notional; a -0.725 percent SPY move, qty and cash unchanged, returns it to the cap). Scale-down action not taken by that check. All other checks pass: broker_api, max_gross_exposure 0.30153 vs 1.00, daily_loss_halt 0.002184 vs -0.02, max_drawdown 0.0 vs -0.15, max_data_age_bars 1 vs 2, kill_switch_file absent before this run."
+    },
+    "risk_limits_previous_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-24T151951Z.json: max_strategy_weight FAIL. SPY weight observed 0.301496 vs cap 0.30 (over by 0.001496, about 150.44 USD notional). Other six checks pass. Same check as this run, so the two-consecutive-failure rule is met."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "Not tested by this check. No engine process was inspected and no liveness probe was run. The broker was not called, per the operator instruction."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "Not tested by this check. No backtest return range was read in this run, so live returns were not compared to a predicted range. Same-run daily_loss observed 0.002184 vs halt -0.02 (from journal/risk-2026-12-24T201945Z.json), no halt."
+    }
+  },
+  "failed_checks_this_run": [
+    "risk_limits_this_run (max_strategy_weight, SPY 0.30153 vs 0.30)"
+  ],
+  "previous_run_failed_checks": [
+    "risk_limits_previous_run (max_strategy_weight, SPY 0.301496 vs 0.30; from journal/risk-2026-12-24T151951Z.json and journal/ops-2026-12-24T152005Z.json)"
+  ],
+  "failed_in_both_runs": [
+    "max_strategy_weight (SPY): 0.30153 vs 0.30 in journal/risk-2026-12-24T201945Z.json; 0.301496 vs 0.30 in journal/risk-2026-12-24T151951Z.json"
+  ],
+  "kill_decision": "KILL created in repository root (empty file). The same check, max_strategy_weight, failed in two consecutive runs: journal/risk-2026-12-24T151951Z.json and journal/risk-2026-12-24T201945Z.json, both recorded in failed checks of journal/ops-2026-12-24T152005Z.json and this run. The two-consecutive-failure rule in the operator instruction is met. Scale-down was not performed by this check and no order was placed. Operator must review SPY weight (0.30153 vs cap 0.30) and clear KILL before trading resumes."
+}
