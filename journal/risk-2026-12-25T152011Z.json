@@ -1,0 +1,89 @@
+{
+  "ts": "2026-12-25T152011Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "data/raw/SPY_1d.csv",
+    "journal/data-2026-12-25T151932Z.json",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 100609.34,
+    "last_equity": 100609.34,
+    "peak": 100609.34,
+    "positions": [
+      {
+        "symbol": "SPY",
+        "qty": 41.0,
+        "market_value": 30349.43,
+        "unrealized_pl": 616.609988
+      }
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {
+      "value": 0.3,
+      "observed": 0.301656,
+      "headroom": -0.001656,
+      "action_if_breached": "scale down"
+    },
+    "max_gross_exposure": {
+      "value": 1.0,
+      "observed": 0.301656,
+      "headroom": 0.698344,
+      "action_if_breached": "reject order"
+    },
+    "daily_loss_halt": {
+      "value": -0.02,
+      "observed": 0.0,
+      "headroom": 0.02,
+      "action_if_breached": "halt new orders"
+    },
+    "max_drawdown": {
+      "value": -0.15,
+      "observed": 0.0,
+      "headroom": 0.15,
+      "action_if_breached": "flatten, alert operator"
+    },
+    "max_data_age_bars": {
+      "value": 2,
+      "observed": 0,
+      "headroom": 2,
+      "action_if_breached": "block trading"
+    },
+    "kill_switch_file": {
+      "value": "KILL",
+      "observed": "absent",
+      "headroom": null,
+      "action_if_breached": "cancel all, stop"
+    }
+  },
+  "notes": {
+    "strategy_weight": "SPY weight 30349.4300/100609.34 = 0.30165619 vs the 0.30 cap: STILL OVER (also failed in journal/risk-2026-12-24T201945Z.json) by 0.00165619, 166.6280 USD notional over the cap of 30182.8020 USD (headroom -166.63 USD, negative means over). SPY price move that returns it to the cap, qty and cash unchanged: -0.7843 percent, from 740.2300 to about 734.4241. The action (scale down) was not taken by this check. journal/trades-2026-12-25T144934Z-dry.json (dry run, no order sent) shows a 0.29 target and a sell of 2 SPY; the next session is Monday 2026-12-28.",
+    "daily_loss": "(equity - last_equity)/last_equity = (100609.34-100609.34)/100609.34 = 0.000000. No session today (Christmas, 2026-12-25).",
+    "peak": "Effective peak = max(stored 100539.23 from journal/equity_peak.json, live 100609.34) = 100609.34; drawdown = 0.000000. journal/equity_peak.json was NOT modified.",
+    "data_age": "Latest SPY bar 2026-12-24 (available_at 2026-12-24T21:00:00Z) in data/raw/SPY_1d.csv, refreshed per journal/data-2026-12-25T151932Z.json; completed New York sessions after it: 0 (2026-12-25 is a market holiday). Within the limit of 2. XLE quarantined (per journal/data-2026-12-25T151932Z.json), not read by this check.",
+    "broker_api": "account HTTP 200, positions HTTP 200 (GET only). Status ACTIVE, trading_blocked false, account_blocked false."
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "fail",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": [
+    {
+      "limit": "max_strategy_weight",
+      "symbol": "SPY",
+      "observed": 0.30165618818292617,
+      "limit_value": 0.3,
+      "excess": 0.001656188182926177,
+      "excess_usd": 166.62800000000425,
+      "action": "scale down"
+    }
+  ]
+}

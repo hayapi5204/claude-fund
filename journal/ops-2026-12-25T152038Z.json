@@ -1,0 +1,84 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-25T152038Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-25T152011Z.json",
+    "journal/risk-2026-12-24T201945Z.json",
+    "journal/ops-2026-12-24T202003Z.json",
+    "journal/data-2026-12-25T151932Z.json",
+    "journal/trades-2026-12-25T144934Z-dry.json",
+    "journal/equity_peak.json",
+    "data/raw/SPY_1d.csv",
+    "data/raw/QQQ_1d.csv",
+    "data/raw/IWM_1d.csv",
+    "data/raw/TLT_1d.csv",
+    "data/raw/IEF_1d.csv",
+    "data/raw/GLD_1d.csv",
+    "data/raw/EFA_1d.csv",
+    "data/raw/EEM_1d.csv",
+    "data/raw/XLU_1d.csv",
+    "git log (commits 9f3ec2a, 4b4c714, 035a101)"
+  ],
+  "last_bar_by_symbol": {
+    "SPY": "2026-12-24",
+    "QQQ": "2026-12-24",
+    "IWM": "2026-12-24",
+    "TLT": "2026-12-24",
+    "IEF": "2026-12-24",
+    "GLD": "2026-12-24",
+    "EFA": "2026-12-24",
+    "EEM": "2026-12-24",
+    "XLU": "2026-12-24"
+  },
+  "data_age_bars_by_symbol": {
+    "SPY": 0,
+    "QQQ": 0,
+    "IWM": 0,
+    "TLT": 0,
+    "IEF": 0,
+    "GLD": 0,
+    "EFA": 0,
+    "EEM": 0,
+    "XLU": 0
+  },
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "Last bar in every data/raw/*_1d.csv (XLE excluded, quarantined) is 2026-12-24 (available_at 2026-12-24T21:00:00Z). Data refreshed 2026-12-25T15:19:32Z per journal/data-2026-12-25T151932Z.json. 2026-12-25 is a US market holiday, so completed New York sessions after 2026-12-24: 0, age = 0, within max_data_age_bars = 2 (risk/limits.toml). Consistent with journal/risk-2026-12-25T152011Z.json (data_age observed 0). Note: the previous ops file (journal/ops-2026-12-24T202003Z.json) recorded last bar 2026-12-23; the 2026-12-24 bars are now present in every file. data/quarantine/ was not read."
+    },
+    "risk_limits_this_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-25T152011Z.json: max_strategy_weight FAIL. SPY weight observed 0.301656 vs cap 0.30 (over by 0.001656, about 166.63 USD notional; SPY position 41 shares, market value 30349.43 of equity 100609.34). Scale-down action not taken by that check. Other checks in that file pass: broker_api, max_gross_exposure 0.301656 vs 1.00, daily_loss_halt 0.0 vs -0.02, max_drawdown 0.0 vs -0.15, max_data_age_bars 0 vs 2, kill_switch_file absent."
+    },
+    "risk_limits_previous_run": {
+      "result": "fail",
+      "detail": "journal/risk-2026-12-24T201945Z.json: max_strategy_weight FAIL. SPY weight observed 0.30153 vs cap 0.30 (over by 0.00153, about 153.91 USD notional). Other six checks pass. Same check as this run, so the two-consecutive-failure rule is met."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "Not tested. No liveness probe is defined for this check and no engine process was confirmed. A name-based process search returned no matching process, which is inconclusive. The broker was not called, per the operator instruction."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "Not tested. No backtest predicted return range was read in this run, so live returns were not compared to a predicted range. Reference only: daily_loss observed 0.0 in journal/risk-2026-12-25T152011Z.json (no session today), vs halt -0.02."
+    }
+  },
+  "failed_checks_this_run": [
+    "risk_limits_this_run (max_strategy_weight, SPY 0.301656 vs 0.30)"
+  ],
+  "previous_run_failed_checks": [
+    "risk_limits_previous_run (max_strategy_weight, SPY 0.30153 vs 0.30; from journal/risk-2026-12-24T201945Z.json and journal/ops-2026-12-24T202003Z.json)"
+  ],
+  "failed_in_both_runs": [
+    "max_strategy_weight (SPY): 0.301656 vs 0.30 in journal/risk-2026-12-25T152011Z.json; 0.30153 vs 0.30 in journal/risk-2026-12-24T201945Z.json"
+  ],
+  "not_verified": [
+    "engine_alive: no liveness probe defined or run",
+    "live_returns_vs_backtest: no backtest predicted range read or compared",
+    "broker state: not called in this run; account and position figures are cited from journal/risk-2026-12-25T152011Z.json, not re-fetched",
+    "data/quarantine/ and XLE: not read"
+  ],
+  "kill_decision": "KILL NOT created by this run. The same check, max_strategy_weight (SPY), failed in both consecutive runs: journal/risk-2026-12-24T201945Z.json and journal/risk-2026-12-25T152011Z.json. The operator asked for the repeat to be reported, not acted on, so the decision is left to the operator. Facts verified against git log and the files: (1) commit 9f3ec2a (PR 8, 2026-12-24T22:39:33Z, after the previous risk file) deleted the KILL file (git status D KILL), and its message reads 'Remove KILL: operator approved resuming paper trading'. KILL had been added in commit 035a101 (Risk check 2026-12-24T201945Z). KILL is absent from the repository root now. (2) The market has not opened since that commit: 2026-12-25 is a holiday and the last session was 2026-12-24, so the SPY position (41 shares, 30.17 percent weight) could not be trimmed. (3) journal/trades-2026-12-25T144934Z-dry.json is a dry run (no order sent) with target weight 0.29 and a planned sell of 2 SPY (est_notional 1480.46). (4) The next session is 2026-12-28."
+}
