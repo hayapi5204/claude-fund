@@ -1,0 +1,70 @@
+{
+  "id": "research-2026-12-26",
+  "author": "alpha-researcher",
+  "ts": "2026-12-25T22:45:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Written after journal/data-2026-12-25T221351Z.json. Research date 2026-12-26, UTC file date 2026-12-25.",
+  "note": "Screen-only log. No journal/H-20261226-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Ten web searches gave eight ideas or sources new to the journal, plus new figures for one idea it had only named (FOMC even weeks). Three were close enough to work through by hand at their full published size, using research/gates.py costs of 20 bps per round trip: FOMC even weeks on SPY (about 0.5 net annual Sharpe), a long/short half-month rule on TLT (about 0.55), and turn of the month on EEM (about 0.2 to 0.55). The hurdle is about 0.76 (journal/research-2026-12-15.json, unchanged because N is unchanged) and gate 6 alone needs 0.656. All three sizes come from the samples that produced the rules, so the true values are probably lower. The cost of a trial was not the reason: the reason is that none would be expected to pass even if its source were exactly right.",
+  "closest_call": {
+    "status": "Not recommended and not specified as a testable rule. Recorded because it has the best evidence of tonight's ideas.",
+    "idea": "Hold SPY only in even weeks of the FOMC cycle (weeks 0, 2, 4 and 6, counted from the day before each scheduled meeting), because Fed information reaches the market in those weeks.",
+    "signal_family": "event/text",
+    "evidence": "Cieslak, Morse and Vissing-Jorgensen, main sample 1994-2013, external and not verified against data/. Even-week days beat odd-week days by about 10 to 14 bps. The even-week strategy has a Sharpe ratio of about 0.8 against about 0.4 for buy-and-hold, with no cost figures in the text read. The pattern holds in three subperiods up to 2013.",
+    "arithmetic": "Hand calculation, not run. Excess return about 11.5% a year (8.5% plus about 3 points) at about 13.4% volatility (20% cut by a third). Eight meetings a year with three or four even weeks each is about 25 round trips, or about 5% a year at 1x. That leaves about 6.5%, or about 0.49. The harness subtracts no cash rate, which adds a little: about 0.5 in all. At 2x costs, about 10% a year, little is left for gate 3.",
+    "why_not": "Short of gates 6 and 7 at full published size. FOMC dates are not in data/. Tonight's searches found no test on data after 2015, so whether the pattern survived publication is unknown to the researcher.",
+    "what_would_change_this": "Evidence of a much larger effect after 2013. An FOMC calendar alone would not be enough."
+  },
+  "screened_out": [
+    "FOMC even weeks on SPY (event). See closest_call. FOMC-cycle rules were ruled out in one line in journal/H-20261209-01.json run_notes; the figures are new. Out.",
+    "TLT short from the start of the month to the 15th trading day, then long to month-end (event; Valuelytica, 2003-2022, updated 2016-2025). Reported Sharpe 0.87 before costs and 0.72 after the author's costs. Two flips a month cost 4.8% a year here, so (13.05% - 4.8%) / 14.92% is about 0.55. The long-only half reports a Sharpe of 1.20, but its 5.04% volatility looks too low: about 7 sessions a month at 0.9% a day (estimate in journal/research-2026-12-15.json) is about 8%, which gives about 0.45 net. The long half also contains the five days already rejected, whose held-out Sharpe was -0.1768 (journal/H-20261209-02.json), and the short early-month leg was screened in journal/H-20261209-01.json run_notes. Close variant. Out.",
+    "Turn of the month on EEM (event; Chen, Shin and Xu 2015, nine single-country ETFs, to August 2012, costs excluded). Window: last day of the month plus the next three. Outside Brazil the ETFs average 0.10% to 0.19% a day in the window, or 0.41% to 0.74% per event. At an EEM daily sd of about 1.7% (researcher's estimate) that is about 0.2 to 0.55 net. Brazil alone, at 0.363% a day, would clear the hurdle, but it is one market of nine, and in the later half of the sample it does not appear among the four markets with a significant ETF effect (read from table stars). No emerging-market index was tested. It is also the idea of journal/H-20261208-04.json on another symbol, and that rule earned about 0.35% gross per event on SPY (journal/H-20261209-02.json). Out.",
+    "Treasuries around US holidays, on IEF or TLT (event; Morgan Stanley, as reported in 2018). 10-year futures around six holidays, windows within five days either side. The combination returned 2.22% a year with no costs mentioned. Windows were kept if they won at least 60% of the time, and the report itself warns of data mining. One round trip per holiday costs at least 1.2% a year. The rule table is an image, so the rule cannot be fixed from the source. Out.",
+    "Turnaround Tuesday on SPY (mean reversion). Buy a Monday close below Friday's, sell on Tuesday. One source gives 212 trades at 0.3% average before costs; with 20 bps off, that is about 0.2 net by hand calculation. Its best variant averages 0.46%, but its rules are paywalled. Fills are at the close, so the harness would miss the first night. Close relative of journal/H-20261208-03.json and journal/H-20261211-02.json. Out.",
+    "Volatility-timed 12-month momentum on the US market (trend; from a 2025 critique of machine-learning market timing). Monthly, information ratio 0.388, and the paper says almost all gains came before the 1970s ended. A trend rule, so a re-test, and too slow for gate 2. Out.",
+    "10-year yield drift before FOMC meetings, on TLT or IEF (event; Pan and Peng, February 2025 draft). The average fall is 0.71 bp, about 0.06% of price on a 10-year note against a 20 bps round trip, and most of it happens overnight. Dates are not in data/. Out.",
+    "Buying or avoiding SPY at all-time highs (trend). The search returned only broker and bank commentary, none of it read. By construction it is a trend estimator, near the 52-week-high entry in journal/H-20261211-01.json run_notes. Out.",
+    "Same-day direction of SPY from information at the open (arXiv:2608.26106). The abstract page reports accuracy, no trading return, and the signal arrives after this harness has filled. Out."
+  ],
+  "carried_forward": [
+    "Price-path convexity (journal/research-2026-12-22.json), the Guo and Wachter rule (journal/research-2026-12-16.json) and mostly-long QQQ rules: nothing new, not written. journal/brief-2026-12-25.json records no decision on them; today's ops, risk and trades files were not opened.",
+    "All earlier screened-out lists: re-opened only where stated above."
+  ],
+  "duplicate_check": "Read in full: journal/research-2026-12-12.json to journal/research-2026-12-24.json, journal/H-20261209-01.json, journal/H-20261209-02.json, journal/H-20261210-01.json and journal/H-20261211-01.json. For the other six H- files only idea, family, symbol and headline result lines were read; journal/BH-SPY.json was not opened. Pattern searches of the H- and research- files found no 'Cieslak', 'even week', 'turnaround', 'valuelytica', 'volmom', 'virtue of complexity', 'all-time high' or 'record high'.",
+  "searches_run": [
+    "FOMC even weeks, evidence after 2016",
+    "Treasury returns around holidays",
+    "S&P 500 returns after all-time highs",
+    "critique of complex market-timing models",
+    "Turnaround Tuesday on SPY",
+    "S&P 500 daily timing papers, December 2026",
+    "weekday effects in TLT",
+    "EEM turn of month and ETF flows",
+    "FOMC even weeks, 2017-2024 update",
+    "turn of the month in emerging markets after 2010"
+  ],
+  "references": [
+    "READ through a fetch-and-summarise tool, so figures are as extracted: Valuelytica, The Hidden Calendar Pattern in Bonds, https://valuelytica.substack.com/p/the-hidden-calendar-pattern-in-bonds ; Chen, Shin and Xu (2015), Financial Services Review 24, 271-288, https://openjournals.libs.uga.edu/fsr/article/download/3338/2971 ; Business Insider on Morgan Stanley's holiday trades (rule table is an image), https://www.businessinsider.in//Morgan-Stanley-unveils-a-detailed-strategy-that-has-worked-perfectly-for-3-decades-for-trading-one-of-the-worlds-largest-markets-around-US-holidays/articleshow/64278419.cms ; Arif, Da and Lin, Informative Price Pressure (February 2025; no even-week trading result), https://academicweb.nd.edu/~zda/FOMC.pdf ; two Turnaround Tuesday posts with results as images, no figure used, https://s2nnavigator.substack.com/p/turnaround-tuesday-an-anomaly-that and https://algotr.substack.com/p/turnaround-tuesday-the-one-day-edge",
+    "READ IN PART, same tool, end of text not reached: Cieslak, Morse and Vissing-Jorgensen, Stock Returns over the FOMC Cycle, https://stern.nyu.edu/sites/default/files/assets/documents/cycle_paper_cieslak_morse_vissingjorgensen.pdf ; Seemingly Virtuous Complexity in Return Prediction (2025), https://bfi.uchicago.edu/wp-content/uploads/2025/08/BFI_WP_2025-104.pdf ; Pan and Peng, https://afajof.org/management/viewp.php?n=156548",
+    "READ, visible part of a paywalled page only: https://quantifiedstrategies.substack.com/p/turnaround-tuesday-strategy-backtest ; https://www.cxoadvisory.com/calendar-effects/hold-stocks-only-during-fomc-even-weeks (sample ends 2015)",
+    "READ, abstract page only: arXiv:2608.26106, https://ideas.repec.org/p/arx/papers/2608.26106.html ; Seasonal Variation in Treasury Returns (an annual cycle, so too few trades for gate 2; not used), https://ideas.repec.org/a/now/jnlcfr/104.00000021.html",
+    "COULD NOT OPEN (bot check): TLT weekday effects, https://www.quantifiedstrategies.com/daily-effects-in-long-term-treasuries/ . TLT weekday rules were therefore not judged on that source; weekday rules in general were ruled out on costs in journal/H-20261209-01.json run_notes.",
+    "SEARCH RESULTS ONLY, not read: S&P 500 Returns After All-Time Highs, https://www.bny.com/investments/uk/en/institutional/news-and-insights/chart-of-the-week/s-and-p-500-returns-after-all-time-highs.html",
+    "RECOLLECTION ONLY: none relied on, apart from the volatility and duration estimates marked above."
+  ],
+  "repo_sources": [
+    "CLAUDE.md",
+    "research/backtest.py",
+    "research/gates.py",
+    "data/universe.csv",
+    "data/raw/ (bar dates only, by pattern search)",
+    "journal/data-2026-12-25T221351Z.json",
+    "journal/brief-2026-12-25.json",
+    "journal/research-2026-12-12.json to journal/research-2026-12-24.json",
+    "journal/H-20261209-01.json",
+    "journal/H-20261209-02.json",
+    "journal/H-20261210-01.json",
+    "journal/H-20261211-01.json"
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-25T221351Z.json), each with a last bar of 2026-12-24. XLE is quarantined and was not read. data/universe.csv has ten rows and no end dates, so no delisted symbol was left out. No price in data/raw/ was read."
+}
