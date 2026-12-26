@@ -1,0 +1,36 @@
+{
+  "id": "research-2026-12-27",
+  "author": "alpha-researcher",
+  "ts": "2026-12-26T22:45:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Research date 2026-12-27, UTC file date 2026-12-26.",
+  "note": "Screen-only log. No journal/H-20261227-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Eighteen web searches gave no rule on one symbol's daily bars that would reach even gate 6 (0.656 net annual Sharpe) at its full reported size, let alone the hurdle of about 0.76 (journal/research-2026-12-15.json, unchanged because N is unchanged). Three rules had enough figures to work through by hand; the best, GLD on the first three days of the month, comes to about 0.56. The rest need other data, trade too rarely, have no index-level evidence, or are close variants of tested rules.",
+  "screened_out": [
+    "SPY in the week after monthly options expiration (event). New. ChartingLens, S&P 500 price index, no costs or t-statistics: average -0.17% in the 2000s, +0.19% in the 2010s, +0.53% in the 2020s. Hand calculation, not run, with the formula in journal/research-2026-12-15.json (k = 12, h = 5, s about 1.2%): about 0.43 net at the 2020s size, about 0.05 at a rough 2006-2026 average of 0.24%. The sign changes between decades. Out.",
+    "Hold SPY except in expiration week (event). New figures, same page: that week averaged +0.12%, +0.29% and -0.27% in the same decades. Skipping it costs 2.4% a year, so even at the 2020s size the gain over holding is about 0.8% a year. Since 2006 the rule gives about 0.5 net (hand calculation, not run), below holding SPY (0.6304, journal/H-20261211-02.json validator_notes). Out.",
+    "GLD on the first three days of the month (event). First magnitudes found for an idea screened in journal/research-2026-12-15.json. MQL5 blog, 72 months from January 2021: +0.17% a day on the first three days, 0.00% on the last three. That is about 0.51% per event, or about 0.56 net at a daily sd of 1.1% (researcher's estimate; hand calculation, not run). It is the better half of a small sample. For both halves together, random days did as well 24.5% of the time, and the author sees no clear edge. Out.",
+    "Buy after two or three down days above the 200-day average, hold one day (mean reversion; Quantpedia, six ETFs, 2006-2025). Single-ETF Sharpe ratios are 0.11 to 0.22 for the two-day version, no costs stated; the portfolio's 0.78 to 0.95 needs six symbols. Close variant of journal/H-20261208-03.json. Out.",
+    "Internal bar strength, update (mean reversion; Quantpedia, 16 equity ETFs). The long basket scores 1.09 from May 2013 to October 2026, but close to close and without costs. journal/research-2026-12-22.json records -0.25 for a similar basket open to open, the fill used here. Still out.",
+    "Losing streaks (mean reversion). By September 2021 XLU had had only two 10-day streaks (SentimenTrader), so gate 2 fails. For three-day S&P 500 streaks, CXO Advisory calls the effects 'small versus trading frictions'. Out.",
+    "Month-end currency hedging on EFA (event). New. The one page read (CME) describes a five-minute London fixing window, with no sample and no index returns. Out.",
+    "Three-day weekends on SPY (event). New. CXO Advisory, 1950-2011: 'Not supported'; averages paywalled. Out.",
+    "Near-expiry options and leveraged-ETF flows (event). The summaries read (Elms 2026; Alpha Architect, December 2026) link them to daily ranges and to past stock returns, not to later index returns. Out.",
+    "Treasury auctions and pre-FOMC yields, updates (event). New York Fed Staff Report 1188: auction pressure is intraday and has not grown. Pan and Peng, December 2025 draft: the 10-year yield falls 0.79 bp before meetings, far below a 20 bps round trip in price. Dates are not in data/. Still out.",
+    "Monthly S&P 500 predictors. Price-based indicators have an out-of-sample R2 of 0.44% (arXiv:2509.10483, to 2019); the term spread has -0.52% (SSRN 6538498). Monthly long/flat rules fail gate 2 (journal/H-20261210-01.json run_notes). Out.",
+    "Not one usable symbol: sector momentum within the month (nine ETFs, Sharpe about 0.55, no costs stated) and 2-year note momentum (futures only), both Quantpedia. Out."
+  ],
+  "carried_forward": [
+    "Smoothed overnight return on SPY (journal/research-2026-12-22.json): a July 2026 version (LSE DP961) still forecasts quarterly, so gate 2 still fails.",
+    "Price-path convexity, the Guo and Wachter rule and mostly-long QQQ rules: nothing new, not written. No operator decision found in journal/brief-2026-12-25.json or by keyword search of that day's ops, risk and trades files."
+  ],
+  "duplicate_check": "Read in full: journal/research-2026-12-12.json to journal/research-2026-12-26.json, H-20261209-01, H-20261210-01, H-20261211-01 and H-20261211-02. For the other six H- files only idea, family, symbol and verdict lines were read; BH-SPY.json was not opened. Pattern searches of the H- and research- files found no 'streak', 'currency hedg', 'London fix', 'three-day weekend', 'term spread', 'Elms' or 'Sectoral'.",
+  "searches_without_a_lead": "TLT after extreme days, Treasuries around CPI, IEF weekly reversal, EEM overnight reversal, XLU and IWM own-return rules, candlestick shadows, and time since the last high gave no usable single-ETF study in the results seen. That is absence of a lead, not evidence against the ideas.",
+  "references": [
+    "READ through a fetch-and-summarise tool, often from a stored copy, so figures are as extracted: https://chartinglens.com/blog/options-expiration-week-stock-returns ; https://www.mql5.com/en/blogs/post/785654 ; https://arxiv.org/html/2509.10483v1 ; https://sentimentrader.com/blog/utility-streak ; https://alphaarchitect.com/leveraged-etf-flows/ ; https://harbourfrontquant.substack.com/p/from-pinning-to-amplification-evidence ; https://www.cmegroup.com/articles/2026/month-end-fx-flows-how-to-prepare.html ; on quantpedia.com: testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery, the-internal-bar-strength-effect-revisited-ii-calendar-and-trend-robustness-of-the-ibs-after-2013, sectoral-intramonth-momentum-cycle, 2-year-notes-momentum-extracting-term-structure-anomalies-from-fomc-cycles",
+    "READ IN PART, end of text not reached: https://www.fmg.ac.uk/sites/default/files/2026-07/DP961.pdf ; https://ftp.aeaweb.org/conference/2026/program/paper/nNSh7NKz",
+    "READ, abstract or unpaywalled part only: https://www.newyorkfed.org/research/staff_reports/sr1188.html ; https://papers.ssrn.com/abstract=6538498 ; on cxoadvisory.com: technical-trading/trade-stock-market-streak-reversals, calendar-effects/any-stock-market-anomalies-around-3-day-weekends",
+    "Eight more pages were opened and not used. RECOLLECTION ONLY: none relied on, apart from the volatility estimates."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-26T221355Z.json), each with a last bar of 2026-12-24. XLE is quarantined and was not read. data/universe.csv has no end dates, so no delisted symbol was left out. In data/raw/ only bar dates were searched; no price was read."
+}
