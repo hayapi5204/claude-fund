@@ -1,0 +1,66 @@
+{
+  "id": "research-2026-12-28",
+  "author": "alpha-researcher",
+  "ts": "2026-12-27T22:45:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Research date 2026-12-28, UTC file date 2026-12-27.",
+  "note": "Screen-only log. No journal/H-20261228-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Eleven web searches. One rule, a statistical jump model on the S&P 500, would clear the Sharpe hurdle of about 0.76 (journal/research-2026-12-15.json, unchanged because N is unchanged) at its full published size. It makes about 9 round trips in this sample against the 100 of gate 2, and its published setup needs about 20 years of data before its first trade. Every other idea is smaller than the 20 bps round trip, falls short of gate 6 (0.656), is a re-test, or has no single-index evidence in the sources read.",
+  "closest_call": {
+    "status": "Not recommended and not specified as a testable rule. Recorded because, of the price-based rules in these logs, it is the first the researcher finds credible whose published size, at costs like the harness's, would clear gates 6 and 7. (The gold system in journal/research-2026-12-21.json reported more, but at 0.7 bps per round trip and with figures that did not fit together.)",
+    "idea": "Hold the S&P 500 while a two-state statistical jump model, fitted to its own downside deviation and Sortino ratios, says the regime is favourable, and hold cash otherwise.",
+    "evidence": "Shu, Yu and Mulvey, arXiv:2402.05272v3, external and not verified against data/. Test period 1990-2023, 10 bps one-way, one-day delay. Sharpe over T-bills: S&P 500 0.68 (buy-and-hold 0.48), DAX 0.44 (0.30), Nikkei 0.31 (0.12). The S&P 500 figure is 0.71 and 0.70 with delays of 5 and 10 days. No sub-period results were found in the text read.",
+    "arithmetic": "Hand calculation, not run. The harness subtracts no cash rate and pays none when flat. 0.68 x 13.1% volatility is 8.9% a year; adding back a T-bill return of about 3% (inferred from the paper's buy-and-hold row) on the 80% invested gives about 11.3% / 13.1%, or about 0.86.",
+    "why_not": [
+      "Gate 2 fails by construction. Turnover of 44% a year is about 0.44 round trips a year, or about 9 in 20.9 years. DAX turnover (170%) gives about 36 and Nikkei (72%) about 15.",
+      "Data. The model trains on 3,000 days and picks its penalty on 8 further years, about 20 years in all, and the bars start in 2006 (journal/BH-SPY.json note). It also needs a T-bill rate, which signal() does not receive.",
+      "Speeding it up removes the method. At a penalty of zero the paper counts 9.7 regime shifts a year, about 101 round trips here, but the penalty is what defines the model, and no performance was found for that setting. What is left is a volatility and trend filter, a blend of two rejected rules (journal/H-20261208-01.json, journal/H-20261208-02.json)."
+    ],
+    "what_would_change_this": "An operator decision on how slow rules should be judged. This is an observation, not a request to change gate 2."
+  },
+  "screened_out": [
+    "Statistical jump model on SPY (trend and volatility regime). New. See closest_call. Out.",
+    "Jump models on other asset classes. arXiv:2406.09578 runs 0/1 rules on twelve classes, including small caps, EAFE, emerging markets, Treasuries and gold (2007-2023, 5 bps one-way). Its forecasts add VIX, Treasury yields and the stock-bond correlation, which are not in data/. The per-asset results table was not in the text returned, so those sizes are unknown to the researcher. Out on data, not on evidence.",
+    "Holding SPY only on macro announcement days (event). First magnitudes for the idea in journal/research-2026-12-13.json. NBER w31923, 1961-2023: 10.68 bps on about 44 announcement days a year against 0.93 bps on other days; 16.33 bps from January 2020 to August 2023; FOMC days 17.61 bps. All are below the 20 bps round trip, so the rule loses about 4% a year (hand calculation, not run). Payroll days alone beat non-announcement days by about 7 bps (Knox and co-authors, June 2025). Out.",
+    "The same on TLT or IEF (event). Savor and Wilson draft, 1961-2009: announcement days beat other days by 3.4 bps for the 10-year and 4.5 bps for the 30-year. Out.",
+    "Lunar cycle on SPY (event). First figures read; journal/H-20261211-01.json run_notes gave 0.4 to 0.5 from recollection. Yuan, Zheng and Zhu, 1973-2001: the US full-moon effect is -1.89 bps a day (t -0.78) with controls, not significant. Holding the new-moon half, with SPY's mean of 4.72 bps (journal/H-20261210-01.json validator_notes) and 12.4 round trips a year, gives about 0.35 net (hand calculation, not run). CXO Advisory, 1990-2018, calls the effects 'small relative to volatility and inconsistent across subperiods'. Out.",
+    "Stop-loss with re-entry on SPY (trend). Sources now read; journal/research-2026-12-21.json relied on recollection. City University paper, S&P 500 daily, 1988-2011, 20 bps per trade: the best trailing stop on a 200-day breakout scores 0.54 against 0.56 without it, and the authors write 'there is no value in stop loss rules'. An AUT study of US stocks, 1926-2016, finds lower Sharpe ratios with trailing stops. Out.",
+    "Log-periodic (LPPLS) bubble signals (trend). New. Both sources trade individual stocks. One reports 0.50 against 0.40 for SPY, with no costs stated and a 51.7% drawdown; the other covers 32 real-estate stocks. No single-index result. Out.",
+    "Long TLT around Treasury auctions (event). New figures, same idea as earlier logs. A paywalled post reports 0.06% a day while held against 0.02% on random days; the window was optimised and is not shown, nor are sample dates or costs. If the hold were 10 days, once a month, that is about 0.5 net (hand calculation, daily sd 0.9%, not run). Auction dates are not in data/. Out.",
+    "Time-series foundation models as a daily signal (no fixed family). New. arXiv:2511.18578 covers individual stocks; zero-shot out-of-sample R2 is negative (-1.37% and -2.80%). No single-index result in the part read, and signal() cannot carry a trained model. Out.",
+    "Gold on payroll, CPI and FOMC days (event). New. The one source read measures the size of moves within 30 minutes, not direction, over about 17 months. Out.",
+    "Spread or tail-risk estimates from daily high, low and close as an index signal (mean reversion). New. The search returned estimator papers and stock-level pricing papers, with no index-timing result in those opened. That is absence of a lead, not evidence against the idea. Out.",
+    "Regime rotation among SPY, TLT and GLD (arXiv:2605.27848). Three symbols, zero costs, and its 0.83 only ties equal weighting. Out.",
+    "Overnight-to-intraday reversal (2026 Turku thesis). Individual stocks, net alpha 'clearly negative' after costs, and the signal arrives at the open, after this harness has filled. Out."
+  ],
+  "carried_forward": [
+    "Smoothed overnight return on SPY (journal/research-2026-12-22.json): an April 2022 version was opened. It is still a quarterly forecast, so gate 2 still fails.",
+    "Price-path convexity, the Guo and Wachter rule and mostly-long QQQ rules: nothing new, not written. A keyword search of the brief, ops, risk and trades files dated 2026-12-24 to 2026-12-27 found no operator decision."
+  ],
+  "flags_for_operator": [
+    "Correction to journal/research-2026-12-13.json, which says a one-session hold misses the 08:30 payroll release. That is true only for a signal set at Thursday's close. research/backtest.py earns open to next open, so a signal at Wednesday's close holds Thursday's open to Friday's open and does include the release. The idea stays out on size, not on timing.",
+    "Gate 2 has now blocked what the researcher judges the two best-evidenced single-symbol rules found by these screens: the overnight-return predictor (journal/research-2026-12-22.json) and tonight's jump model. Both trade too rarely for 100 round trips in 21 years."
+  ],
+  "duplicate_check": "Read in full: the 11 tested entries, journal/research-2026-12-12.json to journal/research-2026-12-24.json, journal/research-2026-12-26.json and journal/research-2026-12-27.json. No log is dated 2026-12-25. Pattern searches of the H- and research- files found no 'jump model', 'Mulvey', 'Sortino', 'LPPL', 'bubble', 'foundation model', 'Corwin', 'tail risk' or 'auction week'. 'Lunar' appeared only as one line in journal/H-20261211-01.json and as festival calendars in journal/research-2026-12-20.json.",
+  "searches_run": [
+    "macro announcement-day premium in stocks and Treasuries",
+    "LPPLS bubble indicator as a trading rule",
+    "lunar phases and index returns",
+    "statistical jump model 0/1 strategy on the S&P 500",
+    "time-series foundation models on daily returns",
+    "gold returns on macro announcement days",
+    "high-low spread or tail risk as an index predictor",
+    "regime 0/1 rules on single ETFs, 2025-2026",
+    "trailing stop-loss with re-entry on the S&P 500",
+    "intraday against overnight signals for the next day",
+    "TLT and IEF around auctions and month-end"
+  ],
+  "references": [
+    "READ through a fetch-and-summarise tool, often from a stored copy, so figures are as extracted: https://arxiv.org/html/2402.05272v3 ; https://www.nber.org/system/files/working_papers/w31923/w31923.pdf ; https://personal.lse.ac.uk/yuan/papers/lunar.pdf ; https://openaccess.city.ac.uk/id/eprint/17842/8/BLACKBOX%20%20%20SSRN-id2126476.pdf ; https://arxiv.org/html/2510.10878v1 ; https://www.quantconnect.com/research/20262/lppls-for-bubbles-in-speculative-markets/ ; https://arxiv.org/pdf/2605.27848.pdf ; https://www.mql5.com/en/blogs/post/786266 ; https://conference.nber.org/conf_papers/f169495/f169495.pdf",
+    "READ IN PART, end of text or key tables not reached: https://arxiv.org/html/2406.09578v1 ; https://conference.nber.org/conf_papers/f218782/f218782.pdf ; https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Draft20111128p_edited.pdf ; https://arxiv.org/html/2511.18578v1 ; https://www.utupub.fi/bitstreams/88057d2a-1ee8-4c05-9592-c535a21b502c/download ; https://www.alexandria.unisg.ch/server/api/core/bitstreams/dfb85399-5bcf-465c-8b63-9bfc97ad2ee0/content",
+    "READ, abstract, summary or free part only: https://ideas.repec.org/a/cup/jfinqa/v48y2013i02p343-375_00.html ; https://ideas.repec.org/a/oup/rfinst/v34y2021i4p2101-2123..html ; https://acfr.aut.ac.nz/research/using-trailing-stop-loss-rules-to-reduce-risk ; https://www.cxoadvisory.com/calendar-effects/lunar-cycle-and-stock-returns/ ; https://trademachine.substack.com/p/anomalies-in-us-treasury-bond-prices",
+    "OPENED, not used: https://web3.arxiv.org/pdf/2410.14841 (style-factor indices). COULD NOT OPEN: https://studylib.net/doc/28584823/5807282 (intraday time series reversal).",
+    "RECOLLECTION ONLY: none relied on, apart from the volatility estimates."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-27T221351Z.json), each with a last bar of 2026-12-24 (date-only search). XLE is quarantined and was not read. data/universe.csv has ten rows and no end dates, so no delisted symbol was left out. No price in data/raw/ was read."
+}
