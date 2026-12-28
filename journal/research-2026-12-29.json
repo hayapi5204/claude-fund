@@ -1,0 +1,48 @@
+{
+  "id": "research-2026-12-29",
+  "author": "alpha-researcher",
+  "ts": "2026-12-28T22:40:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Research date 2026-12-29, UTC file date 2026-12-28.",
+  "note": "Screen-only log. No journal/H-20261229-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Eleven web searches gave one rule whose full reported size could clear the hurdle of about 0.76 (journal/research-2026-12-15.json, unchanged because N is unchanged): buying GLD at its lower Bollinger band. It was not written because it would probably make fewer than 100 round trips, its source picked it from 856 tests on almost the same dates without mentioning overlapping returns, and a similar daily gold test for 2021-2026 finds no effect. Every other idea is too small after costs, too rare, needs other data, or has no visible rule.",
+  "closest_call": {
+    "status": "Not recommended and not specified as a testable rule.",
+    "idea": "Buy GLD after a touch of its lower Bollinger band and hold 20 sessions (mean reversion).",
+    "evidence": "Reigraph Research blog, May 2026, no named author, not verified against data/. Five ETFs, 2004-2024, before costs. GLD: 236 signal days, next 20 days +131 bps against all other days, effect size 0.279. It is the only Bollinger result shown among the 50 that passed the author's correction for 856 tests.",
+    "arithmetic": "Hand calculation, not run. 131 bps / 0.279 gives a 20-day sd of about 4.7%. GLD's own drift is about 0.8% per 20 sessions (from +563.1% in journal/H-20261209-01.json validator_notes). At 3 to 4.8 trades a year and 20 bps each, net annual Sharpe is about 0.7 to 0.9 at full size and about 0.27 with no effect.",
+    "why_not": [
+      "Gate 2. If touches never clustered, there would be about 125 separate 20-session holds. They do cluster, so 60 to 100 is likelier (rough estimate). The source shows no Bollinger result at shorter holds, so choosing one would be tuning.",
+      "Significance. Counting 60 to 100 separate episodes instead of overlapping days gives t of about 2.2 to 2.8 (hand calculation), far short of the author's own threshold of p < 0.000058.",
+      "Selection. About 19 of the fund's 21 years are in the source's sample, so a test here would mostly repeat it. Gate 7 would count one trial, not 856. At about 867 trials with the same spread, the hurdle would be about 1.1 (hand calculation), above the rule's full size.",
+      "Contrary evidence. An MQL5 blog test of daily gold, January 2021 to December 2026, finds +0.49% in the 10 sessions after a 20-day closing low against +0.46% after other days. That period is most of the held-out 30%.",
+      "The page does not define its bands or a touch."
+    ],
+    "what_would_change_this": "An independent daily test on gold before 2004 or on other precious metals, with the rule stated and overlap handled."
+  },
+  "screened_out": [
+    "FOMC even weeks on SPY (event). Answers the open question in journal/research-2026-12-26.json. FEDS paper 2026-023: even-week days beat odd-week days by 11.48 bps in 1994-2016 but trailed by 12.01 bps (t -1.84) in 2017-2021. The stronger version, after a weak prior week, adds a reversal filter close to journal/H-20261211-02.json. Dates are not in data/. Out.",
+    "On-balance volume below its average on SPY (mean reversion). New. Reigraph: 2,159 signal days, +99 bps over 20 days, averaging window not stated. About 0.43 net with a 20-day window, 0.5 with 50 days; t about 1.7 after overlap (hand calculations, not run). Out.",
+    "Other Reigraph results. SPY with the Money Flow Index below 20 has 76 signal days, so gate 2 fails by construction. SPY with RSI below 30 is too rare by the researcher's estimate, and a relative of journal/H-20261208-03.json. TLT with RSI below 30 is followed by -92 bps. Out.",
+    "True Strength Index on GLD. New. Quantified Strategies: 232 trades, 0.77% average, 40% winners, half the time in the market. About 0.52 net if that excludes costs (hand calculation, not run). Rules paywalled; few but large winners suggest momentum, so probably a re-test of journal/H-20261209-01.json. Out.",
+    "'RSI Drop' on the S&P 500 (mean reversion). Same page: 244 trades, 0.7% average, rules paywalled. It cannot be specified. Out.",
+    "Volatility control on TLT, IEF or GLD (carry proxy). Devanathan, Tzikas and Boyd (2026) apply it only to stock/bond/gold mixes, so it stays a re-test of journal/H-20261208-01.json. Out.",
+    "GLD overnight and daytime legs, update (event). The best zero-cost rule loses its lead over buy-and-hold at about 0.52 bps of cost, and needs legs this harness cannot hold separately. Out.",
+    "Opening gaps with a multi-day hold on SPY. The two pages read cover intraday moves only; one is paywalled. Out.",
+    "Foreign index returns as a signal for SPY (arXiv:2504.07855) need 47 other markets. SentimenTrader's small-cap calendar switches between two indices. Out."
+  ],
+  "searches_without_a_lead": "Largest recent daily return, and entropy measures, as index signals: no single-index trading result in the results seen. That is absence of a lead, not evidence against the ideas.",
+  "flags_for_operator": [
+    "Gate 7 counts only trials in journal/, so a rule taken from someone else's large scan on the same dates enters as one trial. If one is ever tested, the source's test count should be recorded beside the result. An observation, not a request to change the gate.",
+    "Mostly-long QQQ rules and the Guo and Wachter rule (journal/research-2026-12-16.json): no decision found by keyword search of the brief, ops, risk and trades files dated 2026-12-28. Not written."
+  ],
+  "duplicate_check": "Read in full: the 11 tested entries and all research logs from 2026-12-12 to 2026-12-28 (none is dated 2026-12-25). Pattern searches of them found no 'on-balance', 'Money Flow', 'entropy', 'True Strength' or 'Reigraph'. 'Bollinger' appears in journal/H-20261211-01.json run_notes as an IWM rule with a different exit and no published figures.",
+  "searches_run": "Single-ETF timing papers; opening gaps; largest daily return; volatility timing on bonds or gold; Fed blackout periods; a 2026 Risks paper (not found); IWM-only rules; entropy signals; RSI on TLT, IEF and GLD; FOMC even weeks after 2016; GLD below its lower band.",
+  "references": [
+    "READ through a fetch-and-summarise tool, often a stored copy, so figures are as extracted: https://reigraph-blog.pages.dev/do-technical-indicators-actually-work ; https://www.mql5.com/en/blogs/post/786217 ; https://www.federalreserve.gov/econres/feds/files/2026023pap.pdf ; https://stanford.edu/~boyd/papers/pdf/stock_bond_gold_portfolios.pdf ; https://sentimentrader.com/blog/the-large-capsmall-cap-calendar/",
+    "READ IN PART: https://www.mdpi.com/2813-2432/5/4/26 ; https://arxiv.org/pdf/2504.07855 ; https://mdpi.com/1911-8074/18/3/132 . Free part only: https://quantifiedstrategies.substack.com/p/3-technical-indicator-strategies ; https://cxoadvisory.com/technical-trading/gap-reversal-or-continuation",
+    "COULD NOT OPEN (fetch limit, tried twice): https://github.com/Usubillaga/InvestorAce/pull/212 ; https://github.com/8W9aG/open-familyoffice/pull/4193 . Six other pages were opened and not used.",
+    "RECOLLECTION ONLY: none relied on, apart from volatility and signal-frequency estimates."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-28T221345Z.json), last bar 2026-12-28 (date-only search). XLE is quarantined and was not read. data/universe.csv has no end dates, so no delisted symbol was left out. No price in data/raw/ was read."
+}
