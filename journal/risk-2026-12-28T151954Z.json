@@ -1,0 +1,82 @@
+{
+  "ts": "2026-12-28T151954Z",
+  "source_files": [
+    "risk/limits.toml",
+    "journal/equity_peak.json",
+    "journal/risk-2026-12-25T201955Z.json",
+    "journal/trades-2026-12-28T144910Z.json",
+    "data/raw/SPY_1d.csv",
+    "journal/data-2026-12-28T151925Z.json",
+    "GET https://paper-api.alpaca.markets/v2/account",
+    "GET https://paper-api.alpaca.markets/v2/positions"
+  ],
+  "account": {
+    "equity": 100480.67,
+    "last_equity": 100609.34,
+    "peak": 100609.34,
+    "positions": [
+      {
+        "symbol": "SPY",
+        "qty": 39.0,
+        "market_value": 28748.46,
+        "unrealized_pl": 466.021452
+      }
+    ]
+  },
+  "limits": {
+    "max_strategy_weight": {
+      "value": 0.3,
+      "observed": 0.286109,
+      "headroom": 0.013891,
+      "action_if_breached": "scale down"
+    },
+    "max_gross_exposure": {
+      "value": 1.0,
+      "observed": 0.286109,
+      "headroom": 0.713891,
+      "action_if_breached": "reject order"
+    },
+    "daily_loss_halt": {
+      "value": -0.02,
+      "observed": -0.001279,
+      "headroom": 0.018721,
+      "action_if_breached": "halt new orders"
+    },
+    "max_drawdown": {
+      "value": -0.15,
+      "observed": -0.001279,
+      "headroom": 0.148721,
+      "action_if_breached": "flatten, alert operator"
+    },
+    "max_data_age_bars": {
+      "value": 2,
+      "observed": 0,
+      "headroom": 2,
+      "action_if_breached": "block trading"
+    },
+    "kill_switch_file": {
+      "value": "KILL",
+      "observed": "absent",
+      "headroom": null,
+      "action_if_breached": "cancel all, stop"
+    }
+  },
+  "notes": {
+    "strategy_weight": "SPY weight 28748.46/100480.67 = 0.28610936 vs the 0.30 cap: under by 0.01389064, 1395.74 USD below the cap of 30144.20 USD. SPY qty is 39. The breach recorded in journal/risk-2026-12-25T201955Z.json (qty 41) is no longer present.",
+    "order": "journal/trades-2026-12-28T144910Z.json records a paper sell of 2 SPY with status pending_new. Observed qty 39 equals 41 (journal/risk-2026-12-25T201955Z.json) minus 2, so it is inferred filled; the order endpoint was not queried. This check placed and cancelled no orders.",
+    "daily_loss": "(equity - last_equity)/last_equity = (100480.67-100609.34)/100609.34 = -0.00127891. Intraday value; the 2026-12-28 session is in progress.",
+    "peak": "Effective peak = max(stored 100539.23 from journal/equity_peak.json, live 100480.67, highest equity in earlier journal/risk-*.json 100609.34) = 100609.34; drawdown = -0.00127891. journal/equity_peak.json was NOT modified.",
+    "data_age": "Latest SPY bar 2026-12-24 (available_at 2026-12-24T21:00:00Z) in data/raw/SPY_1d.csv, refreshed per journal/data-2026-12-28T151925Z.json; completed New York sessions after it: 0 (2026-12-25 is a market holiday; 2026-12-28 is not complete). XLE quarantined per journal/data-2026-12-28T151925Z.json, not read by this check.",
+    "broker_api": "account HTTP 200, positions HTTP 200 (GET only). Status ACTIVE, trading_blocked false, account_blocked false. Account long_market_value 28749.24 differs slightly from the positions market_value (separate requests); weights use the positions value."
+  },
+  "checks": {
+    "broker_api": "pass",
+    "max_strategy_weight": "pass",
+    "max_gross_exposure": "pass",
+    "daily_loss_halt": "pass",
+    "max_drawdown": "pass",
+    "max_data_age_bars": "pass",
+    "kill_switch_file": "pass"
+  },
+  "breaches": []
+}
