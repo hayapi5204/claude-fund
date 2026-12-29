@@ -1,0 +1,76 @@
+{
+  "id": "ops-hourly-check",
+  "author": "ops-monitor",
+  "ts": "2026-12-29T201959Z",
+  "inputs": [
+    "risk/limits.toml",
+    "journal/risk-2026-12-29T201948Z.json",
+    "journal/risk-2026-12-29T151958Z.json",
+    "journal/data-2026-12-29T201924Z.json",
+    "journal/ops-2026-12-29T152030Z.json",
+    "data/raw/EEM_1d.csv",
+    "data/raw/EFA_1d.csv",
+    "data/raw/GLD_1d.csv",
+    "data/raw/IEF_1d.csv",
+    "data/raw/IWM_1d.csv",
+    "data/raw/QQQ_1d.csv",
+    "data/raw/SPY_1d.csv",
+    "data/raw/TLT_1d.csv",
+    "data/raw/XLU_1d.csv",
+    "KILL (existence check only)"
+  ],
+  "last_bar_by_symbol": {
+    "EEM": "2026-12-28",
+    "EFA": "2026-12-28",
+    "GLD": "2026-12-28",
+    "IEF": "2026-12-28",
+    "IWM": "2026-12-28",
+    "QQQ": "2026-12-28",
+    "SPY": "2026-12-28",
+    "TLT": "2026-12-28",
+    "XLU": "2026-12-28"
+  },
+  "data_age_bars_by_symbol": {
+    "EEM": 0,
+    "EFA": 0,
+    "GLD": 0,
+    "IEF": 0,
+    "IWM": 0,
+    "QQQ": 0,
+    "SPY": 0,
+    "TLT": 0,
+    "XLU": 0
+  },
+  "checks": {
+    "data_freshness": {
+      "result": "pass",
+      "detail": "Final row of each data/raw/*_1d.csv except XLE (all nine end 2026-12-28, available_at 2026-12-28T21:00:00Z). Age = completed New York sessions after last row date, through 2026-12-28; the 2026-12-29 session closes 21:00 UTC and is not counted. Compared to max_data_age_bars = 2 in risk/limits.toml. XLE and data/quarantine/ not read."
+    },
+    "risk_limits_this_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-29T201948Z.json: failed checks []; breaches []."
+    },
+    "risk_limits_previous_run": {
+      "result": "pass",
+      "detail": "journal/risk-2026-12-29T151958Z.json: failed checks []; breaches []."
+    },
+    "engine_alive": {
+      "result": "not_verified",
+      "detail": "Not tested. No liveness probe run. Broker not called."
+    },
+    "live_returns_vs_backtest": {
+      "result": "not_verified",
+      "detail": "Not tested. No backtest predicted range read or compared."
+    }
+  },
+  "failed_checks_this_run": [],
+  "previous_run_failed_checks": [],
+  "failed_in_both_runs": [],
+  "not_verified": [
+    "engine_alive: no liveness probe run",
+    "live_returns_vs_backtest: no backtest predicted range read or compared",
+    "broker state: not called in this run; figures from journal/risk-2026-12-29T201948Z.json",
+    "data/quarantine/ and XLE: not read"
+  ],
+  "kill_decision": "KILL NOT created. No check failed in both risk runs (failed this run: []; previous run: []). Previous ops run journal/ops-2026-12-29T152030Z.json also had failed_checks_this_run []."
+}
