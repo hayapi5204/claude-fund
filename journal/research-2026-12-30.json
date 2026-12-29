@@ -1,0 +1,48 @@
+{
+  "id": "research-2026-12-30",
+  "author": "alpha-researcher",
+  "ts": "2026-12-29T22:50:00Z",
+  "ts_note": "Approximate; the seat has no clock tool. Research date 2026-12-30, UTC file date 2026-12-29.",
+  "note": "Screen-only log. No journal/H-20261230-*.json was written. N stays 11: a key search of journal/ tonight finds the same 11 files with sr_daily.",
+  "hypotheses_written": 0,
+  "reason": "Twelve web searches gave no rule on one symbol's daily bars that reaches gate 6 (0.656 net annual Sharpe) at its full reported size, let alone the hurdle of about 0.76. The one new idea that fits the harness and could make 100 round trips, holding EFA over US-only holidays, comes to about 0.3 at a generous size.",
+  "hurdle_check": "Re-derived by hand from research/gates.py, research/backtest.py and the 11 logged sr_daily values, not run. Trial 12: expected-max factor 1.665, cross-trial sd 0.0151 with the new trial included, so 0.0251 + 1.645 / sqrt(5267) = 0.0478 a day, or about 0.76 a year. Agrees with journal/research-2026-12-15.json.",
+  "closest_call": {
+    "status": "Not recommended and not specified as a testable rule.",
+    "idea": "Hold EFA over the holidays that close New York but not most foreign markets, because European indices have risen more than usual on those days (event).",
+    "evidence": "Conference version (2011) of 'The effect of US holidays on the European markets: when the cat's away', 1991-2008, external and not verified against data/. Mean close-to-close return on six US holidays a year: CAC 0.22%, DAX 0.42%, Euro Stoxx 0.28%, FTSE 0.35%, IBEX 0.32%, against 0.01% to 0.03% on all days. No subperiods and no post-2008 data in the text read.",
+    "arithmetic": "Hand calculation, not run, with the formula in journal/research-2026-12-15.json. Six holidays a year plus Juneteenth from 2022 is about 131 round trips. EFA daily sd is about 1.27% (20.1% a year, journal/H-20261211-01.json validator_notes). Reaching 0.76 needs about 0.59% gross per event. The five-index average of 0.32% plus a normal EFA day of about 0.03% gives about 0.3 net, or about 0.1 if only the European two-thirds of EFA (recollection) moves.",
+    "why_not": [
+      "Size: about 60% of the gross edge needed, and at 2x costs (40 bps) it loses money.",
+      "The strong version cannot be traded here. For most of the indices the effect is significant only after New York closes up the day before (futures 0.47% to 0.74%). That is known at the last close before the holiday, and research/backtest.py fills at the next open, after it. It would also leave too few trades for gate 2.",
+      "EFA is priced in dollars and is part Asia-Pacific; the source covers neither."
+    ],
+    "what_would_change_this": "Post-2008 evidence on EFA itself of about 0.6% per holiday, unconditional."
+  },
+  "screened_out": [
+    "Pre-holiday sessions on the S&P 500 (event), new figures after 2000 for an idea in journal/research-2026-12-15.json. Nova SBE thesis (2026), no costs: 1.60% a year, Sharpe 0.41, about 18.2 days a year in two-day holds. About 9 round trips cost 1.8% a year here, so nothing is left. Still out.",
+    "Day-of-year seasonality on the S&P 500 (event). New. Same thesis: long on dates whose recency-weighted past return exceeds 0.2%. Sharpe 0.37 after 2000, before costs. Lookback and decay are not given. Out.",
+    "Turn of the month, update (event). Same thesis: Sharpe 0.99 before 2000 and 0.30 after, before costs. Consistent with the rejection in journal/H-20261208-04.json.",
+    "Day-of-month and other calendar forecasts (event). New. arXiv:2611.15657, 50 futures markets, tested 1995 to June 2026: the day-of-month portfolio scores about 0.75 gross and about -0.50 net. No single-market figures could be read. Out.",
+    "DeMark Sequential, Combo and Setup Trend on GLD (mean reversion or trend). New. The abstract page (21 commodity futures, ten years) says signals mostly come one to five times a year per market, so about 21 to 105 here and gate 2 probably fails. Per-market results are paywalled. Out.",
+    "Stochastic oscillator with Williams %R on SPY (mean reversion). New. JRFM 17(11), 501: ten round trips in 2010-2023, with 2x and 3x leverage. Gate 2 fails. Out.",
+    "Daily S&P 500 reversal scaled by implied variance (mean reversion). New. Jones, Pyun and Wang (2016 draft): about 12 bps a day gross. Flipping on about half of days costs about 10 bps a day at 1x and 20 bps at 2x, so gate 3 fails (hand calculation, not run). Needs VIX, which is not in data/. Out.",
+    "Noise-area intraday momentum on SPY (trend). New. Zarattini, Aziz and Barbon: Sharpe 1.33 net of about 0.45 cents a share, 7,668 trades, 2007 to early 2024. It needs 1-minute bars and closes out daily. Out on data, not on evidence.",
+    "Volume-price-adjusted MACD on the S&P 500 or Nasdaq-100 (trend). New. arXiv:2604.26063, abstract only, no figures. A trend estimator, so a re-test. Out.",
+    "Market-level capital gains overhang (trend) and price-volatility cojumps (carry proxy). New. The papers opened cover individual stocks and volatility forecasts, not index returns. Out."
+  ],
+  "searches_without_a_lead": "Williams VIX Fix, high-low against close-to-close volatility, index price-volume correlation and share of up days gave no usable single-index result. That is absence of a lead, not evidence against the ideas.",
+  "carried_forward": "Price-path convexity, the Guo and Wachter rule, GLD at its lower band and mostly-long QQQ rules: nothing new, not written. A keyword search of the brief, ops, risk and trades files dated 2026-12-28 and 2026-12-29 found no operator decision.",
+  "flags_for_operator": [
+    "journal/brief-2026-12-29.json reports 6 breaches, but the four risk files dated 2026-12-28 and 2026-12-29 list none. Possibly the timestamp fault described in journal/research-2026-12-21.json; research/brief.py was not re-checked."
+  ],
+  "duplicate_check": "Read in full: the ten H- files and all research logs from 2026-12-12 to 2026-12-29 (none is dated 2026-12-25). journal/BH-SPY.json was not opened; its sr_daily is from journal/research-2026-12-15.json. Pattern searches found none of the ideas marked New.",
+  "references": [
+    "READ through a fetch-and-summarise tool, often a stored copy, so figures are as extracted: https://www.efmaefm.org/0efmameetings/EFMA%20ANNUAL%20MEETINGS/2011-Braga/papers/0465.pdf ; https://run.unl.pt/bitstreams/e4f74902-309f-431d-b4f7-17ea2d328e42/download ; https://arxiv.org/pdf/2611.15657 ; https://sjpyun.github.io/Rev.pdf ; https://alexandria.unisg.ch/server/api/core/bitstreams/a99aba00-f967-49b3-aceb-f544dc386e0b/content ; https://orca.cardiff.ac.uk/id/eprint/185806/1/fut.70091.pdf",
+    "READ IN PART: https://mdpi.com/1911-8074/17/11/501 ; Li An, 'Asset Pricing When Traders Sell Extreme Winners and Losers' (pbcsf.tsinghua.edu.cn)",
+    "ABSTRACT ONLY: https://risk.net/journal-of-investment-strategies/5293521/statistical-testing-of-demark-technical-indicators-on-commodity-futures ; https://arxiv.org/abs/2604.26063",
+    "COULD NOT OPEN: http://ssrn.com/abstract=2696155 (DeMark). Six other pages were opened; no figure from them was used.",
+    "RECOLLECTION ONLY: the European share of EFA."
+  ],
+  "universe_note": "Nine symbols usable (journal/data-2026-12-29T221403Z.json), each with bars for 2026-12-28 and 2026-12-29 (date-only count). XLE is quarantined and was not read. data/universe.csv has no end dates, so no delisted symbol was left out. No price in data/raw/ was read."
+}
